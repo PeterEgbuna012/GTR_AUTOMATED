@@ -155,12 +155,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 13
  await testRunner.AndAsync("I open application Depot Management (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table715 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table756 = new global::Reqnroll.Table(new string[] {
                             "Yard Asset"});
-                table715.AddRow(new string[] {
+                table756.AddRow(new string[] {
                             "BATTERSEA-STWRT-YARD"});
 #line 14
- await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table715, "And ");
+ await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table756, "And ");
 #line hidden
 #line 17
  await testRunner.AndAsync("I select no.1 record Yard Asset table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -189,24 +189,15 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 25
  await testRunner.AndAsync("I select value lookup of Arrival Road field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table716 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table757 = new global::Reqnroll.Table(new string[] {
                             "Arrival Road"});
-                table716.AddRow(new string[] {
+                table757.AddRow(new string[] {
                             "SL-04-RD"});
 #line 26
- await testRunner.AndAsync("I filter Arrival Road:", ((string)(null)), table716, "And ");
+ await testRunner.AndAsync("I filter Arrival Road:", ((string)(null)), table757, "And ");
 #line hidden
 #line 29
  await testRunner.AndAsync("I select no.1 record from Arrival Road table", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 30
- await testRunner.AndAsync("I set Arrived", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 31
- await testRunner.AndAsync("I set Accepted", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 32
- await testRunner.AndAsync("I set Yard", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 33
  await testRunner.AndAsync("I select dialog Arrive Service button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

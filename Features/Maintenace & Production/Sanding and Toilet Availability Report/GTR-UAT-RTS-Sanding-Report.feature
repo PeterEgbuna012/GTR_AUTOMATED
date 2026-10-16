@@ -28,4 +28,4 @@ Scenario: Sanding Report
 
 	 Examples:
       | role |
-      | maxadmin |
+      | fam user |

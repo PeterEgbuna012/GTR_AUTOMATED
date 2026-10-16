@@ -18,7 +18,7 @@ Scenario: Work Order List Report
 		| =EM | =SCHEDULED | =BATTERSEA-STWRT-LN |
        And I select action Run Reports
 	   And I filter Report table:
-		| Report | 
+		| Reports | 
 		| Work Order List Report |
 	  And I select no. 1 record from Reports table records
 	  And I set (Radio) field to "Immediate"

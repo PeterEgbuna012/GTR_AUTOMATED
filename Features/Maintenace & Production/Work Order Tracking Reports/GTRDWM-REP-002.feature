@@ -18,7 +18,7 @@ Scenario: Compliance Overview
 	  #And I wait for Report page to load
 	  And I select action Run Reports
 	  And I filter Report table:
-		| Report | 
+		| Reports | 
 		| Campaign Overview |
 	  And I select no. 1 record from Reports table records
 	  And I enter period count:

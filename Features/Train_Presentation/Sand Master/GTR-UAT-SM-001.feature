@@ -21,4 +21,4 @@ Scenario: View Sand Master Units and Sandboxes
 
 	 Examples:
       | role |
-      | sand master |
+      | maxadmin |

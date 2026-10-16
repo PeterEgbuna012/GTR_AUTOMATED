@@ -158,22 +158,22 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table499 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table539 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table499.AddRow(new string[] {
+                table539.AddRow(new string[] {
                             "Inventory ABC Analysis Report"});
 #line 16
-   await testRunner.AndAsync("I filter table Reports:", ((string)(null)), table499, "And ");
+   await testRunner.AndAsync("I filter table Reports:", ((string)(null)), table539, "And ");
 #line hidden
 #line 19
    await testRunner.AndAsync("I select no. 1 record from Reports table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table500 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table540 = new global::Reqnroll.Table(new string[] {
                             "Storeroom"});
-                table500.AddRow(new string[] {
+                table540.AddRow(new string[] {
                             "=BI-VALUE"});
 #line 20
-   await testRunner.AndAsync("I enter Storeroom:", ((string)(null)), table500, "And ");
+   await testRunner.AndAsync("I enter Storeroom:", ((string)(null)), table540, "And ");
 #line hidden
 #line 23
    await testRunner.AndAsync("I submit Inventory ABC Analysis Report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

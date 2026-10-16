@@ -27,4 +27,4 @@ Scenario: Assigning a Work Order to a Labour Record - Qualification Match
 
 	Examples:
       | role |
-      | cms team leader |
+      | fault person |

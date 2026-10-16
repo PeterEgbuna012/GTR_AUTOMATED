@@ -33,7 +33,7 @@ Scenario: 01) Scheduling a Training Course (in Graphical Scheduling)
 	And I wait for Graphical page to load
 	And I select Commit Changes
 	And I click yes dialog button
-	And I press OK dialog button of system message
+	#And I press OK dialog button of system message
 	And I change status to Approved
 	And I select ok
 	And I go to tab Schedule

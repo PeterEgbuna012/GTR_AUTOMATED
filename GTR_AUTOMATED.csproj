@@ -20,50 +20,54 @@
 		<PackageReference Include="Allure.NUnit" Version="3.0.0-preview.1" />
 		<PackageReference Include="Allure.Reqnroll" Version="3.0.0-preview.1" />
 		<PackageReference Include="ClosedXML" Version="0.105.1" />
-		<PackageReference Include="Gherkin" Version="42.0.1" />
+		<PackageReference Include="Gherkin" Version="43.0.0" />
 
 		<!-- Azure -->
-		<PackageReference Include="Microsoft.Azure.WebJobs.Core" Version="3.0.47" />
-		<PackageReference Include="Microsoft.Azure.WebJobs.Extensions.OpenApi.Core" Version="2.0.0-preview2" />
-		<PackageReference Include="Microsoft.Azure.WebJobs.Rpc.Core" Version="3.0.47" />
+		<PackageReference Include="Microsoft.Azure.WebJobs.Core" Version="3.0.48" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
 
 		<!-- Entity Framework -->
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.10" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Abstractions" Version="11.0.0-rc.1.26425.128" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.10" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Abstractions" Version="11.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.0">
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		  <PrivateAssets>all</PrivateAssets>
+		</PackageReference>
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-		<PackageReference Include="NuGet.CommandLine" Version="7.9.0">
+		<PackageReference Include="NuGet.CommandLine" Version="8.0.0">
 		  <PrivateAssets>all</PrivateAssets>
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="NuGet.Frameworks" Version="7.9.0" />
-		<PackageReference Include="NUnit" Version="5.0.0-beta.1" />
-		<PackageReference Include="QuestPDF" Version="2026.9.1" />
+		<PackageReference Include="NuGet.Frameworks" Version="8.0.0" />
+		<PackageReference Include="NUnit" Version="5.0.0" />
+		<PackageReference Include="QuestPDF" Version="2026.9.2" />
+		<PackageReference Include="QuestPDF.Markdown" Version="1.53.0" />
 		<PackageReference Include="ReportPortal.Reqnroll" Version="1.6.0" />
 
 		<!-- Reqnroll -->
 		<PackageReference Include="Reqnroll" Version="3.3.4" />
+		<PackageReference Include="Reqnroll.Assist.Dynamic" Version="3.3.4" />
 		<PackageReference Include="Reqnroll.CustomPlugin" Version="3.3.4" />
+		<PackageReference Include="Reqnroll.ExternalData" Version="3.3.4" />
 		<PackageReference Include="Reqnroll.NUnit" Version="3.3.4" />
 		<PackageReference Include="Reqnroll.Tools.MsBuild.Generation" Version="3.3.4" />
 		<PackageReference Include="ScottPlot" Version="5.1.59" />
 		
 
 		<!-- Selenium -->
-		<PackageReference Include="Selenium.WebDriver" Version="4.49.0" />
-		<PackageReference Include="Selenium.Support" Version="4.49.0" />
-		<PackageReference Include="Selenium.WebDriver.ChromeDriver" Version="154.0.8037-beta" />
+		<PackageReference Include="Selenium.WebDriver" Version="4.54.0" />
+		<PackageReference Include="Selenium.Support" Version="4.54.0" />
+		<PackageReference Include="Selenium.WebDriver.ChromeDriver" Version="159.0.8154.3300-beta" />
 
 		<!-- NUnit -->
-		<PackageReference Include="NUnit3TestAdapter" Version="6.3.0" />
-		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+		<PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
 
 		<!-- Configuration -->
-		<PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.0-rc.1.26425.128" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0-rc.1.26425.128" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0-rc.1.26425.128" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="11.0.0-rc.1.26425.128" />
-		<PackageReference Include="ServiceStack.Text" Version="10.4.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="11.0.0" />
+		<PackageReference Include="ServiceStack.Text" Version="10.5.0" />
 
 	</ItemGroup>
 
@@ -78,6 +82,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Folder Include="Features\Maintenace &amp; Production\Asset Lifecycle Management\" />
 	  <Folder Include="Features\Maintenace &amp; Production\Sanding and Toilet Availability Report\" />
 	  <Folder Include="Features\Train_Presentation\Slots\" />
 	</ItemGroup>

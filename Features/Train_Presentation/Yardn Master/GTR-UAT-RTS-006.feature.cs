@@ -152,17 +152,17 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             {
                 await this.ScenarioStartAsync();
 #line 13
- await testRunner.GivenAsync("I sign as Panel Operations Manager", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+ await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 14
  await testRunner.AndAsync("I open application Depot Management (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table686 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table726 = new global::Reqnroll.Table(new string[] {
                             "Yard Asset"});
-                table686.AddRow(new string[] {
+                table726.AddRow(new string[] {
                             "SELHURST-YARD"});
 #line 15
- await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table686, "And ");
+ await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table726, "And ");
 #line hidden
 #line 18
  await testRunner.AndAsync("I select no.1 record Yard Asset table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -173,12 +173,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 20
  await testRunner.AndAsync("I Add Road Comment", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table687 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table727 = new global::Reqnroll.Table(new string[] {
                             "Comment"});
-                table687.AddRow(new string[] {
+                table727.AddRow(new string[] {
                             "COMMENT TESTING"});
 #line 21
- await testRunner.AndAsync("I enter Comment:", ((string)(null)), table687, "And ");
+ await testRunner.AndAsync("I enter Comment:", ((string)(null)), table727, "And ");
 #line hidden
 #line 24
  await testRunner.AndAsync("I click OK dialog button of Add Comment dialog", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -189,20 +189,23 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 26
  await testRunner.AndAsync("I Modify Road Comment", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table688 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table728 = new global::Reqnroll.Table(new string[] {
                             "Comment"});
-                table688.AddRow(new string[] {
+                table728.AddRow(new string[] {
                             "COMMENT TESTING UPDATED"});
 #line 27
- await testRunner.AndAsync("I Modify Comment:", ((string)(null)), table688, "And ");
+ await testRunner.AndAsync("I Modify Comment:", ((string)(null)), table728, "And ");
 #line hidden
 #line 30
     await testRunner.AndAsync("I click OK dialog button of Modify Comment dialog", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 31
- await testRunner.AndAsync("I remove Road Comment", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I take screenshot of Modified Comment", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 32
+ await testRunner.AndAsync("I remove Road Comment", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 33
  await testRunner.AndAsync("I take screenshot of Deleted Comment", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }

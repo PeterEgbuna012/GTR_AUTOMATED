@@ -119,7 +119,7 @@ namespace GTR_AUTOMATED.Features.MaterialsManagement.DefectiveAssetManagement
         [global::NUnit.Framework.CategoryAttribute("allure.label.layer:e2e")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTRDWM-REG-0.0.4")]
-        [global::NUnit.Framework.TestCaseAttribute("stores person hornsey", "0", null)]
+        [global::NUnit.Framework.TestCaseAttribute("fam user", "0", null)]
         public async global::System.Threading.Tasks.Task ReturningAssetsOnADespatchRecord(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -154,37 +154,37 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 13
      await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 14
-  await testRunner.AndAsync("I open application Despatches (MXR) from Fav Menu", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line 15
+  await testRunner.AndAsync("I open application Despatches (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table406 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table446 = new global::Reqnroll.Table(new string[] {
                             "Despatches",
                             "Status"});
-                table406.AddRow(new string[] {
+                table446.AddRow(new string[] {
                             "MAT-HE-DIRTY",
                             "=DESPATCHED"});
-#line 15
-  await testRunner.AndAsync("I filter table Despatches:", ((string)(null)), table406, "And ");
-#line hidden
-#line 18
-     await testRunner.AndAsync("I select no. 3 record from Despatches table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line 16
+  await testRunner.AndAsync("I filter table Despatches:", ((string)(null)), table446, "And ");
 #line hidden
 #line 19
-  await testRunner.AndAsync("I select action Return Despatched Assets", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+     await testRunner.AndAsync("I select no. 3 record from Despatches table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 20
-  await testRunner.AndAsync("I set (Radio) field Return Asset True", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+  await testRunner.AndAsync("I select action Return Despatched Assets", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 21
-  await testRunner.AndAsync("I select the OK dialog button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+  await testRunner.AndAsync("I set (Radio) field Return Asset True", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 22
-  await testRunner.AndAsync("I select Ok dialog system message", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+  await testRunner.AndAsync("I select the OK dialog button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 23
-  await testRunner.AndAsync("I verify status changed to RETURNED", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+  await testRunner.AndAsync("I select Ok dialog system message", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 24
+  await testRunner.AndAsync("I verify status changed to RETURNED", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 25
   await testRunner.AndAsync("I take screenshot of Returning assets on a Despatch record test", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }

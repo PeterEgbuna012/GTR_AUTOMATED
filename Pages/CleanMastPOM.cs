@@ -492,25 +492,27 @@ namespace GTR_AUTOMATED.Pages
             AllureLogger.LogStep("I remove labor assignments", () =>
             {
                 WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(30));
-                By toggleImageLocator = By.Id("m6798a95d_tdrow_[C:7]_toggleimage-ti[R:0]_img");
 
-                // Wait until element is visible and clickable
-                IWebElement element = wait.Until(SeleniumWaits.ElementToBeClickable(toggleImageLocator));
+                By toggleImageLocator =
+                    By.CssSelector("img[alt='Mark Row for Delete']");
 
-                // Scroll the element into view using JavaScript
-                ((IJavaScriptExecutor)driver).ExecuteScript("arguments[0].scrollIntoView(true);", element);
+                IWebElement element =
+                    wait.Until(SeleniumWaits.ElementToBeClickable(toggleImageLocator));
 
-                // Optionally wait a little after scrolling
+                ((IJavaScriptExecutor)driver)
+                    .ExecuteScript("arguments[0].scrollIntoView({block: 'center'});", element);
+
                 Thread.Sleep(1000);
 
-                // Now click the element using SafeActions
-                SafeActions.Click(driver, toggleImageLocator, "I remove labor assignments");
+                SafeActions.Click(
+                    driver,
+                    toggleImageLocator,
+                    "I remove labor assignments");
             });
         }
 
 
-
-           public void TakeScreenshotOfCleanMasterRemoveLabourActualsFromCleanMasterWorkOrderTest() =>
+        public void TakeScreenshotOfCleanMasterRemoveLabourActualsFromCleanMasterWorkOrderTest() =>
         AllureLogger.LogStep("Capture Screenshot for GTR-UAT-CM-004", () =>
         {
              try

@@ -106,29 +106,31 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.YardnMaster
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Train_Presentation/Yardn Master/GTR-UAT-RTS-033.feature.ndjson", 3);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Train_Presentation/Yardn Master/GTR-UAT-RTS-033.feature.ndjson", 4);
         }
         
         [global::NUnit.Framework.TestAttribute()]
-        [global::NUnit.Framework.DescriptionAttribute("Verifying a Unit After its Arrival")]
+        [global::NUnit.Framework.DescriptionAttribute("01) Add Unit to the Depot")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.epic:YardMaster")]
-        [global::NUnit.Framework.CategoryAttribute("allure.label.feature:DepotView")]
-        [global::NUnit.Framework.CategoryAttribute("allure.label.story:VerifyingaUnitAfteritsArrival")]
+        [global::NUnit.Framework.CategoryAttribute("allure.label.feature:DepotViewTab")]
+        [global::NUnit.Framework.CategoryAttribute("allure.label.story:AddUnittotheDepot")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.severity:critical")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.layer:e2e")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTR-UAT-RTS-033")]
-        [global::NUnit.Framework.TestCaseAttribute("Panel Operations Manager", "0", null)]
-        public async global::System.Threading.Tasks.Task VerifyingAUnitAfterItsArrival(string role, string @__pickleIndex, string[] exampleTags)
+        [global::NUnit.Framework.CategoryAttribute("allure.label.suite.scenario01.AddUnittotheDepot")]
+        [global::NUnit.Framework.TestCaseAttribute("fam user", "0", null)]
+        public async global::System.Threading.Tasks.Task _01AddUnitToTheDepot(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
                     "allure.label.epic:YardMaster",
-                    "allure.label.feature:DepotView",
-                    "allure.label.story:VerifyingaUnitAfteritsArrival",
+                    "allure.label.feature:DepotViewTab",
+                    "allure.label.story:AddUnittotheDepot",
                     "allure.label.severity:critical",
                     "allure.label.layer:e2e",
                     "allure.label.owner:Peter",
-                    "allure.label.suite:GTR-UAT-RTS-033"};
+                    "allure.label.suite:GTR-UAT-RTS-033",
+                    "allure.label.suite.scenario01.AddUnittotheDepot"};
             if ((exampleTags != null))
             {
                 @__tags = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(@__tags, exampleTags));
@@ -137,10 +139,10 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.YardnMaster
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             argumentsOfScenario.Add("role", role);
             string pickleIndex = @__pickleIndex;
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Verifying a Unit After its Arrival", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("01) Add Unit to the Depot", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 11
+#line 12
 this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -150,38 +152,129 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 12
+#line 13
  await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 13
- await testRunner.AndAsync("I open application Depot Management (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-                global::Reqnroll.Table table837 = new global::Reqnroll.Table(new string[] {
-                            "Yard Asset"});
-                table837.AddRow(new string[] {
-                            "BATTERSEA-STWRT-YARD"});
 #line 14
- await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table837, "And ");
+ await testRunner.AndAsync("I open application Road (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 17
- await testRunner.AndAsync("I select no.1 record Yard Asset table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+                global::Reqnroll.Table table875 = new global::Reqnroll.Table(new string[] {
+                            "Road"});
+                table875.AddRow(new string[] {
+                            "SELHURST-YARD"});
+#line 15
+ await testRunner.AndAsync("I filter table Roads:", ((string)(null)), table875, "And ");
 #line hidden
 #line 18
- await testRunner.AndAsync("I go to Depot View Tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I select no.2 record Roads table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 19
- await testRunner.AndAsync("I select Unit on Roads", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I click button Select Existing Rail Unit", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 20
- await testRunner.AndAsync("I Add Unit Attributes", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I click Filter Table option", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
+                global::Reqnroll.Table table876 = new global::Reqnroll.Table(new string[] {
+                            "Status"});
+                table876.AddRow(new string[] {
+                            "AFS"});
 #line 21
+ await testRunner.AndAsync("I filter table Existing Rail Unit:", ((string)(null)), table876, "And ");
+#line hidden
+#line 24
+ await testRunner.AndAsync("I select no.1 record Rail Units table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 25
+ await testRunner.AndAsync("I click Select button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 26
+ await testRunner.AndAsync("I verify Rail unit", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 27
+ await testRunner.AndAsync("I take Screenshot of Add Unit to the Depot Test", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::NUnit.Framework.TestAttribute()]
+        [global::NUnit.Framework.DescriptionAttribute("02) Verifying a Unit After its Arrival")]
+        [global::NUnit.Framework.CategoryAttribute("allure.label.epic:YardMaster")]
+        [global::NUnit.Framework.CategoryAttribute("allure.label.feature:DepotView")]
+        [global::NUnit.Framework.CategoryAttribute("allure.label.story:VerifyingaUnitAfteritsArrival")]
+        [global::NUnit.Framework.CategoryAttribute("allure.label.severity:critical")]
+        [global::NUnit.Framework.CategoryAttribute("allure.label.layer:e2e")]
+        [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
+        [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTR-UAT-RTS-033")]
+        [global::NUnit.Framework.CategoryAttribute("allure.label.suite.scenario02.VerifyingaUnitAfteritsArrival")]
+        [global::NUnit.Framework.TestCaseAttribute("Panel Operations Manager", "1", null)]
+        public async global::System.Threading.Tasks.Task _02VerifyingAUnitAfterItsArrival(string role, string @__pickleIndex, string[] exampleTags)
+        {
+            string[] @__tags = new string[] {
+                    "allure.label.epic:YardMaster",
+                    "allure.label.feature:DepotView",
+                    "allure.label.story:VerifyingaUnitAfteritsArrival",
+                    "allure.label.severity:critical",
+                    "allure.label.layer:e2e",
+                    "allure.label.owner:Peter",
+                    "allure.label.suite:GTR-UAT-RTS-033",
+                    "allure.label.suite.scenario02.VerifyingaUnitAfteritsArrival"};
+            if ((exampleTags != null))
+            {
+                @__tags = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(@__tags, exampleTags));
+            }
+            string[] tagsOfScenario = @__tags;
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            argumentsOfScenario.Add("role", role);
+            string pickleIndex = @__pickleIndex;
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("02) Verifying a Unit After its Arrival", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 46
+this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 47
+ await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line hidden
+#line 48
+ await testRunner.AndAsync("I open application Depot Management (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+                global::Reqnroll.Table table877 = new global::Reqnroll.Table(new string[] {
+                            "Yard Asset"});
+                table877.AddRow(new string[] {
+                            "SELHURST-YARD"});
+#line 49
+ await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table877, "And ");
+#line hidden
+#line 52
+ await testRunner.AndAsync("I select no.1 record Yard Asset table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 53
+ await testRunner.AndAsync("I go to Depot View Tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 54
+ await testRunner.AndAsync("I select Unit on Roads", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 55
+ await testRunner.AndAsync("I click Verify by Engineer", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 56
  await testRunner.AndAsync("I select Unit Attributes", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 22
+#line 57
  await testRunner.AndAsync("I select dialog button Continue", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 23
+#line 58
+ await testRunner.AndAsync("I verify the unit", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 59
  await testRunner.AndAsync("I take screenshot of verified unit", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }

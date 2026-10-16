@@ -96,11 +96,15 @@ namespace GTR_Automated_Tests.Pages
 
 
 
-        public void ClickCreateNewRecord() =>
-            AllureLogger.LogStep("Click [New Record]", () =>
-                SafeActions.Click(driver,
-                    By.Id("toolactions_INSERT-tbb_anchor"),
-                    "Click [New Record]"));
+           public void ClickCreateNewRecord() =>
+        AllureLogger.LogStep("Click [New Record]", () =>
+        {
+            SafeActions.Click(
+                driver,
+                By.Id("toolactions_INSERT-tbb_anchor"),
+                "Click [New Record]");
+                Task.Delay(5000).Wait();
+        });
 
         public void DetailMenuOfLocationField() =>
            AllureLogger.LogStep("Detail Menu Of Location Field", () =>
@@ -2441,6 +2445,7 @@ namespace GTR_Automated_Tests.Pages
 
                 SafeActions.Click(driver, By.Id(selector),
                     $"I Select No {recordNumber} Record From Location Table Records");
+                 Task.Delay(5000).Wait();
              });
           }
 
@@ -2664,6 +2669,7 @@ namespace GTR_Automated_Tests.Pages
               filterField.Clear();
               filterField.SendKeys(measurementPoint);
               filterField.SendKeys(Keys.Enter);
+              Task.Delay(3000).Wait();
           });
 
 

@@ -15,7 +15,7 @@ Scenario: Work Undertaken by Individual
 	  And I open application Work Order Tracking (BRDA)
 	  And I select action Run Reports
 	  And I filter Report table:
-		| Report | 
+		| Reports | 
 		| Work Undertaken by Individual |
 	  And I select no. 1 record from Reports table records
 	  And I set report start date and end date:

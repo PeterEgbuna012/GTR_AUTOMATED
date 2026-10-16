@@ -120,7 +120,7 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.CleanMaster_ViewCleanMasterW
         [global::NUnit.Framework.CategoryAttribute("allure.label.layer:e2e")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTRDWM-REG-0.0.3")]
-        [global::NUnit.Framework.TestCaseAttribute("clean master", "0", null)]
+        [global::NUnit.Framework.TestCaseAttribute("fault person", "0", null)]
         public async global::System.Threading.Tasks.Task CleanMaster_AutomaticallyCloseACleanMasterWorkOrder(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -153,24 +153,24 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             {
                 await this.ScenarioStartAsync();
 #line 16
-  await testRunner.GivenAsync("I sign as clean master", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+  await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-                global::Reqnroll.Table table599 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table639 = new global::Reqnroll.Table(new string[] {
                             "Application"});
-                table599.AddRow(new string[] {
+                table639.AddRow(new string[] {
                             "Escalations"});
 #line 17
-  await testRunner.AndAsync("I filter Application Search field:", ((string)(null)), table599, "And ");
+  await testRunner.AndAsync("I filter Application Search field:", ((string)(null)), table639, "And ");
 #line hidden
 #line 20
   await testRunner.AndAsync("I select no. 1 record from Search field table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table600 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table640 = new global::Reqnroll.Table(new string[] {
                             "Escalations"});
-                table600.AddRow(new string[] {
+                table640.AddRow(new string[] {
                             "MXRCLWOREGEN"});
 #line 21
-  await testRunner.AndAsync("I filter table Escalations:", ((string)(null)), table600, "And ");
+  await testRunner.AndAsync("I filter table Escalations:", ((string)(null)), table640, "And ");
 #line hidden
 #line 24
   await testRunner.AndAsync("I select no. 1 record from Escalations table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -178,12 +178,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 25
   await testRunner.AndAsync("I set escalations active", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table601 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table641 = new global::Reqnroll.Table(new string[] {
                             "Time"});
-                table601.AddRow(new string[] {
+                table641.AddRow(new string[] {
                             "2"});
 #line 26
-  await testRunner.AndAsync("I enter Escalations time:", ((string)(null)), table601, "And ");
+  await testRunner.AndAsync("I enter Escalations time:", ((string)(null)), table641, "And ");
 #line hidden
 #line 29
   await testRunner.AndAsync("I click ok dailog button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -197,14 +197,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 32
   await testRunner.AndAsync("I open application Clean Master Application (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table602 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table642 = new global::Reqnroll.Table(new string[] {
                             "Clean Master",
                             "Description"});
-                table602.AddRow(new string[] {
+                table642.AddRow(new string[] {
                             "",
                             "Clean Master - Work Order regeneration"});
 #line 33
-  await testRunner.AndAsync("I filter table clean master:", ((string)(null)), table602, "And ");
+  await testRunner.AndAsync("I filter table clean master:", ((string)(null)), table642, "And ");
 #line hidden
 #line 36
   await testRunner.AndAsync("I return to Maintainer Start Center", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -212,12 +212,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 37
   await testRunner.AndAsync("I open application Work Order Tracking (BRDA)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table603 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table643 = new global::Reqnroll.Table(new string[] {
                             "Description"});
-                table603.AddRow(new string[] {
+                table643.AddRow(new string[] {
                             "Clean Master - Work Order regeneration"});
 #line 38
-  await testRunner.AndAsync("I filter table Work Order Tracking (BRDA):", ((string)(null)), table603, "And ");
+  await testRunner.AndAsync("I filter table Work Order Tracking (BRDA):", ((string)(null)), table643, "And ");
 #line hidden
 #line 41
   await testRunner.AndAsync("I take screenshot of Clean Master - Automatically Close a Clean Master Work Order" +

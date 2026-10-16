@@ -10,7 +10,7 @@ I want to create a move request for the POMs to action. I also want to be able t
 @allure.label.suite:GTR-UAT-RTS-009
 @allure.label.suite.scenario01.AddUnittotheDepot
 Scenario: 01) Add Unit to the Depot
-	Given I sign as Panel Operations Manager
+	Given I sign as <role>
 	And I open application Road (BRDF)
 	And I filter table Roads:
        | Road | 
@@ -29,7 +29,7 @@ Scenario: 01) Add Unit to the Depot
 
 	Examples:
       | role |
-      | Panel Operations Manager |
+      | fam user |
 
 
 @allure.label.epic:YardMaster
@@ -41,7 +41,7 @@ Scenario: 01) Add Unit to the Depot
 @allure.label.suite:GTR-UAT-RTS-009
 @allure.label.suite.scenario02.CreateaMoveRequest
 Scenario: 02) Create a Move Request
-	Given I sign as Panel Operations Manager
+	Given I sign as <role>
 	And I open application Depot Management (BRDF)
 	And I filter table Yard Asset:
        | Yard Asset | 
@@ -56,6 +56,7 @@ Scenario: 02) Create a Move Request
 	And I select no.1 record from Road table
 	And I set Move By Date
 	And I click ok dailog button of Create Move Request
+	And I veryfy Move Request created
 	And I take screenshot of Create Move Request
 	And I go to Tab Move Request
 	And I take screenshot of Move Request Details

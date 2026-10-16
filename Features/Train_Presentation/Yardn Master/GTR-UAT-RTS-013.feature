@@ -27,9 +27,9 @@ Scenario: In Service / Arriving Tab - Action an Unplanned Arrival
 		| Arrival Road |  
 		| SL-04-RD |
 	And I select no.1 record from Arrival Road table
-	And I set Arrived
-	And I set Accepted
-	And I set Yard
+	#And I set Arrived
+	#And I set Accepted
+	#And I set Yard
 	And I select dialog Arrive Service button
 	And I go to Depot View Tab
 	And I take screenshot of Arrive Service

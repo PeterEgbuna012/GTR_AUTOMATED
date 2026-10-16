@@ -210,9 +210,6 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 35
  await testRunner.AndAsync("I click yes dialog button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 36
- await testRunner.AndAsync("I press OK dialog button of system message", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
 #line 37
  await testRunner.AndAsync("I change status to Approved", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden

@@ -19,7 +19,7 @@ Scenario: In Service / Arriving Tab Mark as Delayed
 	And I select action Manage Delay
 	And I set Expected Arrival Time:
 	   | Expected Arrival Time |
-	   | 22/07/26 20:00:00 |
+	   | 17/11/26 16:00:00 |
 	And I select value lookup of Arrival Delay Code field
 	And I filter table Arrival Delay Code:
 	   | Arrival Delay Code |

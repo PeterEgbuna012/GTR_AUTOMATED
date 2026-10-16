@@ -160,22 +160,22 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table358 = new global::Reqnroll.Table(new string[] {
-                            "Report"});
-                table358.AddRow(new string[] {
+                global::Reqnroll.Table table398 = new global::Reqnroll.Table(new string[] {
+                            "Reports"});
+                table398.AddRow(new string[] {
                             "717 Frequency Based Maintenance Plan"});
 #line 16
-   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table358, "And ");
+   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table398, "And ");
 #line hidden
 #line 19
    await testRunner.AndAsync("I select no. 1 record from Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table359 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table399 = new global::Reqnroll.Table(new string[] {
                             "Next Work Type"});
-                table359.AddRow(new string[] {
+                table399.AddRow(new string[] {
                             "==A1,=A2"});
 #line 20
-   await testRunner.AndAsync("I enter Next Work Type:", ((string)(null)), table359, "And ");
+   await testRunner.AndAsync("I enter Next Work Type:", ((string)(null)), table399, "And ");
 #line hidden
 #line 23
    await testRunner.AndAsync("I submit frequency based maintenance plan report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

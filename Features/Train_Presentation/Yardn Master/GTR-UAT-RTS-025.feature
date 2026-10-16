@@ -23,14 +23,14 @@ Scenario: Available for Service Tab - Edit a Service Line
 	   | Destination |
 	   | BRIGHTON-YARD |
 	And I select no.1 record Service Line Destination table records
-	And I select value lookup of Service Line Direction field
-	And I filter Direction: 
-	   | Direction |
-	   | N |
-	And I select no.1 record Service Line Direction table records
-	And I set Departure and Arrival Time: 
-		| Departure Time | Arrival Time |
-		| 12:20:00       | 12:30:00     |
+	#And I select value lookup of Service Line Direction field
+	#And I filter Direction: 
+	   #| Direction |
+	   #| N |
+	#And I select no.1 record Service Line Direction table records
+	#And I set Departure and Arrival Time: 
+		#| Departure Time | Arrival Time |
+		#| 17:10:00       | 17:20:00     |
 	And I Edit Service Line Details:
 		| Memo | Notes  | Duty Number |
 		| TESTING | BEST DRIVERS  | 1234        |

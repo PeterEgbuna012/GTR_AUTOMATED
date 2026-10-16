@@ -1,4 +1,5 @@
-﻿using GTR_AUTOMATED.Utilities;
+﻿using DocumentFormat.OpenXml.ExtendedProperties;
+using GTR_AUTOMATED.Utilities;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 using System;
@@ -49,6 +50,10 @@ namespace GTR_Automated_Tests.Pages
 
                 case "stores person":
                     LoginAsStoresPerson();
+                    break;
+
+                case "asset manager":
+                    LoginAsAssetManager();
                     break;
 
                 case "fault analyst":
@@ -171,7 +176,7 @@ namespace GTR_Automated_Tests.Pages
 
         /* ---------- Role-specific one-liners ---------- */
 
-        public void LoginAsStoresPerson() => LoginAs("PHIL.STEVENS@GTRAILWAY.COM", "arcad1s2026");
+        public void LoginAsStoresPerson() => LoginAs("PHIL.STEVENS@GTRAILWAY.COM", "maximo");
 
         public void LoginAsFaultAnalyst() => LoginAs("MARK.TICKNER@GTRAILWAY.COM", "arcad1s2026");
 
@@ -181,23 +186,23 @@ namespace GTR_Automated_Tests.Pages
 
         public void LoginAsTeamLeader() => LoginAs("IAN.SCOTT@GTRAILWAY.COM", "arcad1s2026");
 
-        public void LoginAsStoresPersonHornsey() => LoginAs("STEVE.DARANJO@GTRAILWAY.COM", "arcad1s2026");
+        public void LoginAsStoresPersonHornsey() => LoginAs("PHIL.STEVENS@GTRAILWAY.COM", "maximo");
 
-        public void LoginAsSandMaster() => LoginAs("ANDREW.BOLTON@GTRAILWAY.COM", "arcad1s2026");
+        public void LoginAsSandMaster() => LoginAs("PEGBUNA", "maximo");
 
         public void LoginAsStore() => LoginAs("GARY.HENDLEY@GTRAILWAY.COM", "arcad1s2026");
 
         public void LoginAsFaultPerson() => LoginAs("ANDREW.BOLTON@GTRAILWAY.COM", "arcad1s2026");
 
-        public void LoginAsAdmin() => LoginAs("PETER.REED@GTRAILWAY.COM", "arcad1s2026");
+        public void LoginAsAdmin() => LoginAs("PEGBUNA", "maximo");
 
         public void LoginAsMaxAdmin() => LoginAs("MAXADMIN", "4Jre*LXEir4C");
 
-        public void LoginAsCMSADMIN() => LoginAs("ANDY.RICHARDS@GTRAILWAY.COM", "arcad1s2026");
+        public void LoginAsCMSADMIN() => LoginAs("PEGBUNA", "maximo");
 
-        public void LoginAsCMSADMINTEAMLEADER() => LoginAs("ANDY.RICHARDS@GTRAILWAY.COM", "arcad1s2026");
+        public void LoginAsCMSADMINTEAMLEADER() => LoginAs("PEGBUNA", "maximo");
 
-        public void LoginAsCMSManager() => LoginAs("ANDY.RICHARDS@GTRAILWAY.COM", "arcad1s2026");
+        public void LoginAsCMSManager() => LoginAs("PEGBUNA", "maximo");
 
         public void LoginAsTrainingManager() => LoginAs("PEGBUNA", "maximo");
 
@@ -211,7 +216,7 @@ namespace GTR_Automated_Tests.Pages
 
         public void LoginAsMaterialsDepotManager() => LoginAs("GRAEME.TAYLOR@GTRAILWAY.COM", "arcad1s2026");
 
-        public void LoginAsCleanMaster() => LoginAs("ANDREW.BOLTON@GTRAILWAY.COM", "arcad1s2026");
+        public void LoginAsCleanMaster() => LoginAs("PEGBUNA", "maximo");
 
         public void PanelOperationsManager() => LoginAs("PEGBUNA", "maximo");
 
@@ -219,11 +224,13 @@ namespace GTR_Automated_Tests.Pages
 
         public void FamUser() => LoginAs("PEGBUNA", "maximo");
 
+        public void LoginAsAssetManager() => LoginAs("PEGBUNA", "maximo");
+
         public void LoginAsCleanMasterTeamLeader() => LoginAs("PEGBUNA", "maximo");
 
-        public void LoginAsMaximoAdministrator() => LoginAs("PETER.REED@GTRAILWAY.COM", "arcad1s2026");
+        public void LoginAsMaximoAdministrator() => LoginAs("MAXADMIN", "4Jre*LXEir4C");
                
-        public void LoginAsCmsTeamLeader() => LoginAs("ANDY.RICHARDS@GTRAILWAY.COM", "arcad1s2026");
+        public void LoginAsCmsTeamLeader() => LoginAs("PEGBUNA", "maximo");
 
         public void LoginAsWarrantyManager() => LoginAs("BARRY.BRIDGES@GTRAILWAY.COM", "arcad1s2026");
 

@@ -118,7 +118,7 @@ namespace GTR_AUTOMATED.Features.Administration.CMSScripts
         [global::NUnit.Framework.CategoryAttribute("allure.label.layer:e2e")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTRDWM-REG-0.0.010a")]
-        [global::NUnit.Framework.TestCaseAttribute("cms team leader", "0", null)]
+        [global::NUnit.Framework.TestCaseAttribute("fault person", "0", null)]
         public async global::System.Threading.Tasks.Task AssigningAWorkOrderToALabourRecord_QualificationMatch(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {

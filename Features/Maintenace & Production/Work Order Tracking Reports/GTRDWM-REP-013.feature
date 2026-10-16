@@ -14,7 +14,7 @@ Scenario: Work Orders Awaiting Material
 	  And I open application Work Order Tracking (BRDA)
 	  And I select action Run Reports
 	  And I filter Report table:
-		| Report | 
+		| Reports | 
 		| Number of Work Orders Awaiting Materials and Average Time Open |
 	  And I select no. 1 record from Reports table records
 	  And I enter report Start and End Date:

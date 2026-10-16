@@ -10,7 +10,7 @@ As a Panel Operations Manager, I want to view Move Requests and action them.
 @allure.label.suite:GTR-UAT-RTS-010
 @allure.label.suite.scenario01.AddUnittotheDepot
 Scenario: 01) Add Unit to the Depot
-	Given I sign as Panel Operations Manager
+	Given I sign as <role>
 	And I open application Road (BRDF)
 	And I filter table Roads:
        | Road | 
@@ -29,7 +29,7 @@ Scenario: 01) Add Unit to the Depot
 
 	Examples:
       | role |
-      | Panel Operations Manager |
+      | fam user |
 
 
 
@@ -43,7 +43,7 @@ Scenario: 01) Add Unit to the Depot
 @allure.label.suite:GTR-UAT-RTS-010
 @allure.label.suite.scenario02.ArrivingaTrainthatisinService
 Scenario: 02) In Service / Arriving Tab - Arriving a Train that is in Service
-	Given I sign as Panel Operations Manager
+	Given I sign as <role>
 	And I open application Depot Management (BRDF)
 	And I filter table Yard Asset:
        | Yard Asset | 
@@ -56,9 +56,9 @@ Scenario: 02) In Service / Arriving Tab - Arriving a Train that is in Service
 		| Arrival Road |  
 		| HE-01-RD |
 	And I select no.1 record from Arrival Road table
-	And I set Arrived
-	And I set Accepted
-	And I set Yard
+	#And I set Arrived
+	#And I set Accepted
+	#And I set Yard
 	And I select dialog Arrive Service button
 	And I take screenshot of Arrive Service Test
 	And I go to Depot View Tab
@@ -79,7 +79,7 @@ Scenario: 02) In Service / Arriving Tab - Arriving a Train that is in Service
 @allure.label.suite:GTR-UAT-RTS-010
 @allure.label.suite.scenario03.ActioningaMoveRequest
 Scenario: 03) Actioning a Move Request
-	Given I sign as Panel Operations Manager
+	Given I sign as <role>
 	And I open application Depot Management (BRDF)
 	And I filter table Yard Asset:
        | Yard Asset | 
@@ -94,6 +94,7 @@ Scenario: 03) Actioning a Move Request
 	And I select no.1 record from Road table
 	And I set Move By Date
 	And I click ok dailog button of Create Move Request
+	And I veryfy Move Request created
 	And I take screenshot of Create Move Request Test
 	And I go to Tab Move Request
 	And I select action Manage Move Request

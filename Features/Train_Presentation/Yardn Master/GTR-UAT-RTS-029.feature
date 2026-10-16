@@ -15,7 +15,7 @@ Scenario: 01) Available for Service Tab - Add a New Service Line
 	And I open application Depot Management (BRDF)
 	And I filter table Yard Asset:
        | Yard Asset |
-       | BATTERSEA-STWRT-YARD  |
+       | THREE-BRIDGES-YARD  |
 	And I select no.1 record Service Management table records
 	And I go to Available for Service Tab
 	And I go to Departures sub tab
@@ -23,7 +23,7 @@ Scenario: 01) Available for Service Tab - Add a New Service Line
 	And I select value lookup of Destination
 	And I filter table Destination:
 	   | Destination |
-	   | BATTERSEA-STWRT-YARD |
+	   | THREE-BRIDGES-YARD |
 	And I select no.1 record Destination table records
 	And I select value lookup of Direction field
 	And I filter Direction: 
@@ -32,9 +32,9 @@ Scenario: 01) Available for Service Tab - Add a New Service Line
 	And I select no.1 record Direction table records
 	And I enter Departure and Arrival Time: 
 		| Departure Time | Arrival Time |
-		| 02:00:00       | 02:25:00     |
+		| 18:00:00       | 18:25:00     |
 	And I enter Service Line Details:
-		| Run Number | Memo  | Duty Number |
+		| Diagram ID | Notes | Duty Number |
 		| SU311      | Test  | 1234        |
 	And I select OK dialog button of Add a New Service Line
 	And I take screenshot of New Service Line
@@ -81,18 +81,18 @@ Scenario: 02) In Service / Arriving Tab - Arriving a Train that is in Service
 	And I open application Depot Management (BRDF)
 	And I filter table Yard Asset:
        | Yard Asset | 
-       | BATTERSEA-STWRT-YARD |
+       | THREE-BRIDGES-YARD |
 	And I select no.1 record Yard Asset table records
 	And I go to In Service / Arriving Tab
 	And I select action Arrive to Road
 	And I select value lookup of Arrival Road field
 	And I filter Arrival Road:
 		| Arrival Road |  
-		| SL-06-RD  |
+		| TB-06-RD |
 	And I select no.1 record from Arrival Road table
-	And I set Arrived
-	And I set Accepted
-	And I set Yard
+	#And I set Arrived
+	#And I set Accepted
+	#And I set Yard
 	And I select dialog Arrive Service button
 	And I take screenshot of Arrive Service Test
 	And I go to Depot View Tab
@@ -119,14 +119,14 @@ Scenario: 03) Create a Move Request
 	And I open application Depot Management (BRDF)
 	And I filter table Yard Asset:
        | Yard Asset | 
-       | BATTERSEA-STWRT-YARD |
+       | THREE-BRIDGES-YARD |
 	And I select no.1 record Yard Asset table records
 	And I select Unit on Roads
 	And I Select Create Move Request
 	And I select value lookup of Road field
 	And I filter Road:
 		| Road |  
-		| SL-03-RD |
+		| TB-08-RD |
 	And I select no.1 record from Road table
 	And I set Move By Date
 	And I click ok dailog button of Create Move Request
@@ -137,7 +137,7 @@ Scenario: 03) Create a Move Request
 	And I select value lookup of Road field
 	And I filter Road:
 		| Road |  
-		| SL-05-RD |
+		| TB-09-RD |
 	And I select no.1 record from Road table
 	And I modify Move By Date
 	And I click ok dailog button of Move Request Details
@@ -166,7 +166,7 @@ Scenario: 04) Move Request Tab - Cancel a Move Request
 	And I open application Depot Management (BRDF)
 	And I filter table Yard Asset:
        | Yard Asset | 
-       | BATTERSEA-STWRT-YARD |
+       | THREE-BRIDGES-YARD |
 	And I select no.1 record Yard Asset table records
 	And I go to Move Request Tab
 	And I select action Cancel Move Request

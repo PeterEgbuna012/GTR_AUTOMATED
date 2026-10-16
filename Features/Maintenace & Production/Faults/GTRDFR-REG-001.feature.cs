@@ -162,12 +162,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 16
     await testRunner.AndAsync("I choose Select Value from Detail Menu of Location field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table269 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table309 = new global::Reqnroll.Table(new string[] {
                             "Location"});
-                table269.AddRow(new string[] {
+                table309.AddRow(new string[] {
                             "387113"});
 #line 17
-    await testRunner.AndAsync("I filter table location:", ((string)(null)), table269, "And ");
+    await testRunner.AndAsync("I filter table location:", ((string)(null)), table309, "And ");
 #line hidden
 #line 20
     await testRunner.AndAsync("I select no. 1 record from Location table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -202,21 +202,21 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 30
     await testRunner.AndAsync("I select no. 1 record from Reported Priority table", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table270 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table310 = new global::Reqnroll.Table(new string[] {
                             "Headcode"});
-                table270.AddRow(new string[] {
+                table310.AddRow(new string[] {
                             "TAUTO"});
 #line 31
-    await testRunner.AndAsync("I enter following data to Headcode:", ((string)(null)), table270, "And ");
+    await testRunner.AndAsync("I enter following data to Headcode:", ((string)(null)), table310, "And ");
 #line hidden
-                global::Reqnroll.Table table271 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table311 = new global::Reqnroll.Table(new string[] {
                             "Summary",
                             "Details"});
-                table271.AddRow(new string[] {
+                table311.AddRow(new string[] {
                             "Raising a Fault Test",
                             "Raising a Fault Auto Test"});
 #line 34
-    await testRunner.AndAsync("I enter following data:", ((string)(null)), table271, "And ");
+    await testRunner.AndAsync("I enter following data:", ((string)(null)), table311, "And ");
 #line hidden
 #line 40
     await testRunner.AndAsync("I route the workflow", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

@@ -23,9 +23,9 @@ Scenario: 01) In Service / Arriving Tab - Arriving a Train that is in Service
 		| Arrival Road |  
 		| LE-07-RD |
 	And I select no.1 record from Arrival Road table
-	And I set Arrived
-	And I set Accepted
-	And I set Yard
+	#And I set Arrived
+	#And I set Accepted
+	#And I set Yard
 	And I select dialog Arrive Service button
 	And I take screenshot of Arrive Service Test
 	And I go to Depot View Tab

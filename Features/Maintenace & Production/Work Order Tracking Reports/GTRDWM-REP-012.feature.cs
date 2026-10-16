@@ -159,33 +159,33 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table369 = new global::Reqnroll.Table(new string[] {
-                            "Report"});
-                table369.AddRow(new string[] {
+                global::Reqnroll.Table table409 = new global::Reqnroll.Table(new string[] {
+                            "Reports"});
+                table409.AddRow(new string[] {
                             "New WO vs Close WO over time"});
 #line 16
-   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table369, "And ");
+   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table409, "And ");
 #line hidden
 #line 19
    await testRunner.AndAsync("I select no. 1 record from Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table370 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table410 = new global::Reqnroll.Table(new string[] {
                             "Start Date",
                             "End Date"});
-                table370.AddRow(new string[] {
+                table410.AddRow(new string[] {
                             "01/01/2026",
                             "01/08/2026"});
 #line 20
-   await testRunner.AndAsync("I set report Start and End Date:", ((string)(null)), table370, "And ");
+   await testRunner.AndAsync("I set report Start and End Date:", ((string)(null)), table410, "And ");
 #line hidden
-                global::Reqnroll.Table table371 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table411 = new global::Reqnroll.Table(new string[] {
                             "Work Type",
                             "Location"});
-                table371.AddRow(new string[] {
+                table411.AddRow(new string[] {
                             "=EM",
                             "=HORNSEY"});
 #line 23
-  await testRunner.AndAsync("I enter report details:", ((string)(null)), table371, "And ");
+  await testRunner.AndAsync("I enter report details:", ((string)(null)), table411, "And ");
 #line hidden
 #line 26
    await testRunner.AndAsync("I submit new WO vs close WO over time report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

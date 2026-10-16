@@ -119,7 +119,7 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.YardnMaster
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTR-UAT-RTS-009")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite.scenario01.AddUnittotheDepot")]
-        [global::NUnit.Framework.TestCaseAttribute("Panel Operations Manager", "0", null)]
+        [global::NUnit.Framework.TestCaseAttribute("fam user", "0", null)]
         public async global::System.Threading.Tasks.Task _01AddUnitToTheDepot(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -153,17 +153,17 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             {
                 await this.ScenarioStartAsync();
 #line 13
- await testRunner.GivenAsync("I sign as Panel Operations Manager", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+ await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 14
  await testRunner.AndAsync("I open application Road (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table700 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table741 = new global::Reqnroll.Table(new string[] {
                             "Road"});
-                table700.AddRow(new string[] {
+                table741.AddRow(new string[] {
                             "LITTLEHAMPTON-YARD"});
 #line 15
- await testRunner.AndAsync("I filter table Roads:", ((string)(null)), table700, "And ");
+ await testRunner.AndAsync("I filter table Roads:", ((string)(null)), table741, "And ");
 #line hidden
 #line 18
  await testRunner.AndAsync("I select no.2 record Roads table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -174,12 +174,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 20
  await testRunner.AndAsync("I click Filter Table option", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table701 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table742 = new global::Reqnroll.Table(new string[] {
                             "Status"});
-                table701.AddRow(new string[] {
+                table742.AddRow(new string[] {
                             "AFS"});
 #line 21
- await testRunner.AndAsync("I filter table Existing Rail Unit:", ((string)(null)), table701, "And ");
+ await testRunner.AndAsync("I filter table Existing Rail Unit:", ((string)(null)), table742, "And ");
 #line hidden
 #line 24
  await testRunner.AndAsync("I select no.1 record Rail Units table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -241,17 +241,17 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             {
                 await this.ScenarioStartAsync();
 #line 44
- await testRunner.GivenAsync("I sign as Panel Operations Manager", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+ await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 45
  await testRunner.AndAsync("I open application Depot Management (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table702 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table743 = new global::Reqnroll.Table(new string[] {
                             "Yard Asset"});
-                table702.AddRow(new string[] {
+                table743.AddRow(new string[] {
                             "LITTLEHAMPTON-YARD"});
 #line 46
- await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table702, "And ");
+ await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table743, "And ");
 #line hidden
 #line 49
  await testRunner.AndAsync("I select no.1 record Yard Asset table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -265,12 +265,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 52
  await testRunner.AndAsync("I select value lookup of Road field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table703 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table744 = new global::Reqnroll.Table(new string[] {
                             "Road"});
-                table703.AddRow(new string[] {
+                table744.AddRow(new string[] {
                             "LH-P1"});
 #line 53
- await testRunner.AndAsync("I filter Road:", ((string)(null)), table703, "And ");
+ await testRunner.AndAsync("I filter Road:", ((string)(null)), table744, "And ");
 #line hidden
 #line 56
  await testRunner.AndAsync("I select no.1 record from Road table", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -282,12 +282,15 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
  await testRunner.AndAsync("I click ok dailog button of Create Move Request", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 59
- await testRunner.AndAsync("I take screenshot of Create Move Request", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I veryfy Move Request created", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 60
- await testRunner.AndAsync("I go to Tab Move Request", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I take screenshot of Create Move Request", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 61
+ await testRunner.AndAsync("I go to Tab Move Request", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 62
  await testRunner.AndAsync("I take screenshot of Move Request Details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }

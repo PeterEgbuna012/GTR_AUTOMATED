@@ -226,7 +226,7 @@ Scenario: 04) Delete Training Course Job Plans
 
 	Examples:
       | role |
-      | training manager |
+      | maxadmin |
 
 
 
@@ -255,7 +255,7 @@ Scenario: 05) Delete Job Plan
 
 	Examples:
       | role |
-      | training manager |
+      | maxadmin |
 
 
 

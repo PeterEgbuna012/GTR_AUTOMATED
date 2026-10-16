@@ -159,31 +159,31 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 16
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table384 = new global::Reqnroll.Table(new string[] {
-                            "Report"});
-                table384.AddRow(new string[] {
+                global::Reqnroll.Table table424 = new global::Reqnroll.Table(new string[] {
+                            "Reports"});
+                table424.AddRow(new string[] {
                             "Work Undertaken by Individual"});
 #line 17
-   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table384, "And ");
+   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table424, "And ");
 #line hidden
 #line 20
    await testRunner.AndAsync("I select no. 1 record from Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table385 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table425 = new global::Reqnroll.Table(new string[] {
                             "Start Date",
                             "End Date"});
-                table385.AddRow(new string[] {
+                table425.AddRow(new string[] {
                             "01/01/2026",
                             "01/08/2026"});
 #line 21
-   await testRunner.AndAsync("I set report start date and end date:", ((string)(null)), table385, "And ");
+   await testRunner.AndAsync("I set report start date and end date:", ((string)(null)), table425, "And ");
 #line hidden
-                global::Reqnroll.Table table386 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table426 = new global::Reqnroll.Table(new string[] {
                             "Maintainer"});
-                table386.AddRow(new string[] {
+                table426.AddRow(new string[] {
                             "=ISCOTT"});
 #line 24
-     await testRunner.AndAsync("I enter maintainer:", ((string)(null)), table386, "And ");
+     await testRunner.AndAsync("I enter maintainer:", ((string)(null)), table426, "And ");
 #line hidden
 #line 27
    await testRunner.AndAsync("I submit Work Undertaken by Individual Report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

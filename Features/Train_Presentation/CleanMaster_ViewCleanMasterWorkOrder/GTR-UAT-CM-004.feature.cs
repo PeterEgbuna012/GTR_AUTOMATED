@@ -118,7 +118,7 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.CleanMaster_ViewCleanMasterW
         [global::NUnit.Framework.CategoryAttribute("allure.label.layer:e2e")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTRDWM-REG-0.0.4")]
-        [global::NUnit.Framework.TestCaseAttribute("maxadmin", "0", null)]
+        [global::NUnit.Framework.TestCaseAttribute("fault person", "0", null)]
         public async global::System.Threading.Tasks.Task CleanMaster_RemoveLabourActualsFromCleanMasterWorkOrder(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -151,17 +151,17 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             {
                 await this.ScenarioStartAsync();
 #line 13
-  await testRunner.GivenAsync("I sign as maxadmin", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+  await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 14
      await testRunner.AndAsync("I open application Clean Master Application (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table604 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table644 = new global::Reqnroll.Table(new string[] {
                             "Work Type"});
-                table604.AddRow(new string[] {
+                table644.AddRow(new string[] {
                             "=CWM"});
 #line 15
-      await testRunner.AndAsync("I filter Work Type field:", ((string)(null)), table604, "And ");
+      await testRunner.AndAsync("I filter Work Type field:", ((string)(null)), table644, "And ");
 #line hidden
 #line 18
      await testRunner.AndAsync("I select no. 1 record from Clean Master table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

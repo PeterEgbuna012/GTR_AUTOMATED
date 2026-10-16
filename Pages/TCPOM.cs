@@ -426,6 +426,20 @@ namespace GTR_AUTOMATED.Pages
                 Task.Delay(8000).Wait();
           });
 
+        public void SelectDialogYesButton()
+        {
+            AllureLogger.LogStep("I select dialog Yes button", () =>
+            {
+                SafeActions.Click(
+                    driver,
+                    By.XPath("//button[@ctype='pushbutton' and normalize-space(.)='Yes']"),
+                    "I select dialog Yes button"
+                );
+
+                Task.Delay(8000).Wait();
+            });
+        }
+
 
         public void EnterFollowingToiletCheckerData(string Comment) =>
       AllureLogger.LogStep($"I enter following Toilet Checker data '{Comment}'", () =>
@@ -1228,8 +1242,8 @@ namespace GTR_AUTOMATED.Pages
         AllureLogger.LogStep($"I enter Area Details: {area}", () =>
         {
              WebDriverWait wait = new(driver, TimeSpan.FromSeconds(50));
-             By areaFieldLocator = By.XPath(
-             "//input[@role='textbox' and contains(@class,'queryField') and @aria-required='true']");
+             By areaFieldLocator = By.CssSelector(
+             "#mef6a0702-tb");
 
              IWebElement areaField = wait.Until(
              SeleniumWaits.ElementExists(areaFieldLocator));

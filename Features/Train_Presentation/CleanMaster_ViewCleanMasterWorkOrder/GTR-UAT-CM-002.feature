@@ -10,7 +10,7 @@ The user needs to complete a train presentation related work order
 @allure.label.owner:Peter
 @allure.label.suite:GTRDWM-REG-0.0.2
 Scenario: Clean Master - Complete a Clean Master Work Order
-   Given I sign as clean master
+  Given I sign as <role>
   And I open application Clean Master Application (MXR)
   And I filter table clean master:
 		| Clean Master | Description   |
@@ -24,4 +24,4 @@ Scenario: Clean Master - Complete a Clean Master Work Order
 
   Examples:
       | role |
-      | clean master |
+      | fault person |

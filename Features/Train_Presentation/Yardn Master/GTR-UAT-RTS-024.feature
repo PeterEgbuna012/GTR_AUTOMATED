@@ -30,9 +30,9 @@ Scenario: Available for Service Tab - Add a New Service Line
 	And I select no.1 record Direction table records
 	And I enter Departure and Arrival Time: 
 		| Departure Time | Arrival Time |
-		| 10:00:00       | 10:25:00     |
+		| 16:55:00       | 17:00:00     |
 	And I enter Service Line Details:
-		| Run Number | Memo  | Duty Number |
+		| Diagram ID | Notes  | Duty Number |
 		| SU311      | Test  | 1234        |
 	And I select OK dialog button of Add a New Service Line
 	And I take screenshot of New Service Line

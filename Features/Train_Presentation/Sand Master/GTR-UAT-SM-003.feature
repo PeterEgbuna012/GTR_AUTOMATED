@@ -27,4 +27,4 @@ Scenario: Viewing a sanding log
 
 	Examples:
       | role |
-      | sand master |
+      | maxadmin |

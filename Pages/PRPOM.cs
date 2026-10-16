@@ -85,6 +85,7 @@ namespace GTR_AUTOMATED.Pages
             DescriptionFilter.Clear();
             DescriptionFilter.SendKeys(Description);
             DescriptionFilter.SendKeys(Keys.Enter);
+            Task.Delay(3000).Wait();
 
         });
 
@@ -100,6 +101,7 @@ namespace GTR_AUTOMATED.Pages
 
                 SafeActions.Click(driver, By.Id(selector),
                     $"I Select No {recordNumber} Record From Company Table Records");
+                Task.Delay(5000).Wait();
             });
 
         }
@@ -122,6 +124,7 @@ namespace GTR_AUTOMATED.Pages
 
                   SafeActions.Click(driver, By.Id(selector),
                     $"I Select No {recordNumber} Record From Contact Table Records");
+                   Task.Delay(5000).Wait();
               });
 
           }
@@ -157,6 +160,7 @@ namespace GTR_AUTOMATED.Pages
              filterField.Clear();
              filterField.SendKeys(VendorItems);
              filterField.SendKeys(Keys.Enter);
+             Task.Delay(3000).Wait();
         });
 
         public void SelectNoRecordFromVendorItemsTableRecord(int recordNumber)
@@ -171,6 +175,7 @@ namespace GTR_AUTOMATED.Pages
 
                 SafeActions.Click(driver, By.Id(selector),
                   $"I Select No {recordNumber} Record From Vendor Items Table Records");
+                Task.Delay(5000).Wait();
             });
 
         }
@@ -720,7 +725,7 @@ namespace GTR_AUTOMATED.Pages
             AllureLogger.LogStep("I wait for page to load", () =>
             {
 
-                Task.Delay(150000).Wait();
+                Task.Delay(80000).Wait();
                 // Store the original window handle
                 string originalWindow = driver.CurrentWindowHandle;
 

@@ -20,5 +20,5 @@ Scenario: Available for Service Tab - View the Units that are Available for Serv
 
 
 Examples:
-	| role                     |
-	| Panel Operations Manager |
+	| role |
+	| fleet control |

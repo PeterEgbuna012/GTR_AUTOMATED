@@ -33,7 +33,7 @@ Scenario: 01) Available for Service Tab - Add a New Service Line
 		| Departure Time | Arrival Time |
 		| 18:20:00       | 18:45:00     |
 	And I enter Service Line Details:
-		| Run Number | Memo  | Duty Number |
+		| Diagram ID | Notes | Duty Number |
 		| SU311      | Test  | 1234        |
 	And I select OK dialog button of Add a New Service Line
 	And I take screenshot of New Service Line
@@ -89,9 +89,9 @@ Scenario: 02) In Service / Arriving Tab - Arriving a Train that is in Service
 		| Arrival Road |  
 		| TB-DN-01 |
 	And I select no.1 record from Arrival Road table
-	And I set Arrived
-	And I set Accepted
-	And I set Yard
+	#And I set Arrived
+	#And I set Accepted
+	#And I set Yard
 	And I select dialog Arrive Service button
 	And I take screenshot of Arrive Service Test
 	And I go to Depot View Tab

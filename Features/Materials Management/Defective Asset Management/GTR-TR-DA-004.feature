@@ -11,7 +11,8 @@ Defective goods have been returned/replaced by the supplier and need to be broug
 @allure.label.suite:GTRDWM-REG-0.0.4
 Scenario: Returning assets on a Despatch record
 	    Given I sign as <role>
-		And I open application Despatches (MXR) from Fav Menu
+		#And I open application Despatches (MXR) from Fav Menu
+		And I open application Despatches (MXR)
 		And I filter table Despatches:
 		| Despatches   | Status      |
 		| MAT-HE-DIRTY | =DESPATCHED |
@@ -25,4 +26,4 @@ Scenario: Returning assets on a Despatch record
 
 		Examples:
       | role |
-      | stores person hornsey |
+      | fam user |

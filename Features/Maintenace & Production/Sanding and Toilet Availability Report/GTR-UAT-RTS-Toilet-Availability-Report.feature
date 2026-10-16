@@ -28,4 +28,4 @@ Scenario: Toilet Availability Report
 
 	 Examples:
       | role |
-      | maxadmin |
+      | fam user |

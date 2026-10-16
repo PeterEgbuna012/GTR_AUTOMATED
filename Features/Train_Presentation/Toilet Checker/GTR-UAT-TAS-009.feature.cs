@@ -158,12 +158,12 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.ToiletChecker
 #line 14
  await testRunner.AndAsync("I open application Toilet Checker (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table634 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table674 = new global::Reqnroll.Table(new string[] {
                             "Toilet Checker"});
-                table634.AddRow(new string[] {
+                table674.AddRow(new string[] {
                             "377101"});
 #line 15
- await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table634, "And ");
+ await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table674, "And ");
 #line hidden
 #line 18
  await testRunner.AndAsync("I select change toilet asset statuse button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -174,12 +174,12 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.ToiletChecker
 #line 20
  await testRunner.AndAsync("I select unavailable", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table635 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table675 = new global::Reqnroll.Table(new string[] {
                             "Toilet Checker"});
-                table635.AddRow(new string[] {
+                table675.AddRow(new string[] {
                             "Water Tank Empty"});
 #line 21
- await testRunner.AndAsync("I filter table Toilet Unavailable Reason:", ((string)(null)), table635, "And ");
+ await testRunner.AndAsync("I filter table Toilet Unavailable Reason:", ((string)(null)), table675, "And ");
 #line hidden
 #line 24
  await testRunner.AndAsync("I press button ok", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -255,12 +255,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 48
  await testRunner.AndAsync("I open application Toilet Checker (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table636 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table676 = new global::Reqnroll.Table(new string[] {
                             "Toilet Checker"});
-                table636.AddRow(new string[] {
+                table676.AddRow(new string[] {
                             "377101"});
 #line 49
- await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table636, "And ");
+ await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table676, "And ");
 #line hidden
 #line 52
  await testRunner.AndAsync("I select View Details arrow", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -268,23 +268,23 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 53
  await testRunner.AndAsync("I press button Lock/Unlock a Toilet Asset", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table637 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table677 = new global::Reqnroll.Table(new string[] {
                             "Comment"});
-                table637.AddRow(new string[] {
+                table677.AddRow(new string[] {
                             "Lock/Unlock a Toilet Asset Test"});
-#line 54
- await testRunner.AndAsync("I enter following Toilet Checker data:", ((string)(null)), table637, "And ");
-#line hidden
-#line 57
- await testRunner.AndAsync("I press ok button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line 55
+ await testRunner.AndAsync("I enter following Toilet Checker data:", ((string)(null)), table677, "And ");
 #line hidden
 #line 58
- await testRunner.AndAsync("I verify toilet locked", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I press ok button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 59
- await testRunner.AndAsync("I verify toilet Status", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I verify toilet locked", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 60
+ await testRunner.AndAsync("I verify toilet Status", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 61
  await testRunner.AndAsync("I take screenshot of toilet Status Unlock", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
@@ -324,7 +324,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("03) Calculate Risk When “Days Left = 1”", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 75
+#line 76
 this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -334,145 +334,151 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 76
+#line 77
  await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 77
+#line 78
  await testRunner.AndAsync("I open application Toilet Checker (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table638 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table678 = new global::Reqnroll.Table(new string[] {
                             "Toilet Checker"});
-                table638.AddRow(new string[] {
+                table678.AddRow(new string[] {
                             "377101"});
-#line 78
- await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table638, "And ");
-#line hidden
-#line 81
-    await testRunner.AndAsync("I select no. 1 record from Toilet Checker table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line 79
+ await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table678, "And ");
 #line hidden
 #line 82
- await testRunner.AndAsync("I select View Details arrow", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+    await testRunner.AndAsync("I select no. 1 record from Toilet Checker table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 83
- await testRunner.AndAsync("I verify toilet number", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 84
- await testRunner.AndAsync("I verify toilet description", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 85
- await testRunner.AndAsync("I verify toilet Status", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 86
- await testRunner.AndAsync("I verify toilet unavailability reason", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 87
- await testRunner.AndAsync("I verify toilet checked date", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 88
- await testRunner.AndAsync("I verify toilet locked", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 89
- await testRunner.AndAsync("I verify toilet locked Comments", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 90
- await testRunner.AndAsync("I take screenshot of Toliet Checker Details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 91
- await testRunner.AndAsync("I open application Clean Master Application (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-                global::Reqnroll.Table table639 = new global::Reqnroll.Table(new string[] {
-                            "Location",
-                            "Work Type"});
-                table639.AddRow(new string[] {
-                            "377101",
-                            "CET,WTF"});
-#line 92
- await testRunner.AndAsync("I filter clean master:", ((string)(null)), table639, "And ");
-#line hidden
-#line 95
- await testRunner.AndAsync("I verify CET Days Left", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 96
- await testRunner.AndAsync("I verify WTF Days Left", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 97
- await testRunner.AndAsync("I take screenshot of Clean Master Details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 98
- await testRunner.AndAsync("I open application Toilet Checker (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-                global::Reqnroll.Table table640 = new global::Reqnroll.Table(new string[] {
-                            "Toilet Checker"});
-                table640.AddRow(new string[] {
-                            "377101"});
-#line 99
- await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table640, "And ");
-#line hidden
-#line 102
-    await testRunner.AndAsync("I select no. 1 record from Toilet Checker table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 103
  await testRunner.AndAsync("I select View Details arrow", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 104
+#line 84
+ await testRunner.AndAsync("I verify toilet number", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 85
+ await testRunner.AndAsync("I verify toilet description", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 86
+ await testRunner.AndAsync("I verify toilet Status", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 87
+ await testRunner.AndAsync("I verify toilet unavailability reason", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 88
  await testRunner.AndAsync("I verify toilet checked date", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 105
- await testRunner.AndAsync("I open application Rail Units (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line 89
+ await testRunner.AndAsync("I verify toilet locked", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table641 = new global::Reqnroll.Table(new string[] {
-                            "Rail Units"});
-                table641.AddRow(new string[] {
-                            "377101"});
-#line 106
- await testRunner.AndAsync("I filter table Rail Units:", ((string)(null)), table641, "And ");
+#line 90
+ await testRunner.AndAsync("I verify toilet locked Comments", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 109
-    await testRunner.AndAsync("I select no. 1 record from Rail Units table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line 91
+ await testRunner.AndAsync("I take screenshot of Toliet Checker Details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 110
- await testRunner.AndAsync("I verify unit in service", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line 92
+ await testRunner.AndAsync("I open application Clean Master Application (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 111
- await testRunner.AndAsync("I take screenshot of Rail Units Details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+                global::Reqnroll.Table table679 = new global::Reqnroll.Table(new string[] {
+                            "Location",
+                            "Work Type"});
+                table679.AddRow(new string[] {
+                            "377101",
+                            "CET,WTF"});
+#line 93
+ await testRunner.AndAsync("I filter clean master:", ((string)(null)), table679, "And ");
 #line hidden
-#line 112
+#line 96
+ await testRunner.AndAsync("I verify CET Days Left", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 97
+ await testRunner.AndAsync("I verify WTF Days Left", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 98
+ await testRunner.AndAsync("I take screenshot of Clean Master Details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 99
  await testRunner.AndAsync("I open application Toilet Checker (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table642 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table680 = new global::Reqnroll.Table(new string[] {
                             "Toilet Checker"});
-                table642.AddRow(new string[] {
+                table680.AddRow(new string[] {
                             "377101"});
-#line 113
- await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table642, "And ");
+#line 100
+ await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table680, "And ");
 #line hidden
-#line 116
+#line 103
     await testRunner.AndAsync("I select no. 1 record from Toilet Checker table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
+#line 104
+ await testRunner.AndAsync("I select View Details arrow", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 105
+ await testRunner.AndAsync("I verify toilet checked date", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 106
+ await testRunner.AndAsync("I open application Rail Units (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+                global::Reqnroll.Table table681 = new global::Reqnroll.Table(new string[] {
+                            "Rail Units"});
+                table681.AddRow(new string[] {
+                            "377101"});
+#line 107
+ await testRunner.AndAsync("I filter table Rail Units:", ((string)(null)), table681, "And ");
+#line hidden
+#line 110
+    await testRunner.AndAsync("I select no. 1 record from Rail Units table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 111
+ await testRunner.AndAsync("I verify unit in service", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 112
+ await testRunner.AndAsync("I take screenshot of Rail Units Details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 113
+ await testRunner.AndAsync("I open application Toilet Checker (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+                global::Reqnroll.Table table682 = new global::Reqnroll.Table(new string[] {
+                            "Toilet Checker"});
+                table682.AddRow(new string[] {
+                            "377101"});
+#line 114
+ await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table682, "And ");
+#line hidden
 #line 117
+    await testRunner.AndAsync("I select no. 1 record from Toilet Checker table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 118
  await testRunner.AndAsync("I select Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table643 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table683 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table643.AddRow(new string[] {
+                table683.AddRow(new string[] {
                             "Train Toilet Availability Report"});
-#line 119
- await testRunner.AndAsync("I filter table Toilet Checker Reports:", ((string)(null)), table643, "And ");
+#line 120
+ await testRunner.AndAsync("I filter table Toilet Checker Reports:", ((string)(null)), table683, "And ");
 #line hidden
-                global::Reqnroll.Table table644 = new global::Reqnroll.Table(new string[] {
+#line 123
+    await testRunner.AndAsync("I select no. 1 record from Toilet Checker Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+                global::Reqnroll.Table table684 = new global::Reqnroll.Table(new string[] {
                             "Area"});
-                table644.AddRow(new string[] {
-                            "=SOUTHERN"});
-#line 122
- await testRunner.AndAsync("I enter Area Details:", ((string)(null)), table644, "And ");
-#line hidden
-#line 126
- await testRunner.AndAsync("I submit report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 127
- await testRunner.AndAsync("I wait for page to load", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+                table684.AddRow(new string[] {
+                            "SOUTHERN"});
+#line 124
+ await testRunner.AndAsync("I enter Area Details:", ((string)(null)), table684, "And ");
 #line hidden
 #line 128
+ await testRunner.AndAsync("I set (Radio) field to \"Immediate\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 129
+ await testRunner.AndAsync("I submit report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 130
+ await testRunner.AndAsync("I wait for page to load", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 131
  await testRunner.AndAsync("I take screenshot of Toilet Checker Report test", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }

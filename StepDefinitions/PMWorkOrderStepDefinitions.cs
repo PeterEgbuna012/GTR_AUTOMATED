@@ -45,7 +45,6 @@ namespace GTR_AUTOMATED.StepDefinitions
         public void WhenIEnterDescription(Table table)
         {
             string Description = table.Rows[0]["Description"];
-
             pom.EnterDescription(Description);
         }
          

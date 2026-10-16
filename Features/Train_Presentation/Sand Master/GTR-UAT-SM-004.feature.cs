@@ -117,7 +117,7 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.SandMaster
         [global::NUnit.Framework.CategoryAttribute("allure.label.layer:e2e")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTRDWM-REG-0.0.4")]
-        [global::NUnit.Framework.TestCaseAttribute("sand master", "0", null)]
+        [global::NUnit.Framework.TestCaseAttribute("maxadmin", "0", null)]
         public async global::System.Threading.Tasks.Task ChangingLocationOfAPerson(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {

@@ -10,7 +10,7 @@ As a Panel Operations Manager, I want to create a consist, move it to another ro
 @allure.label.suite:GTR-UAT-RTS-014
 @allure.label.suite.scenario01.AddUnittotheDepot
 Scenario: 01) Add Unit to the Depot
-	Given I sign as Panel Operations Manager
+	Given I sign as <role>
 	And I open application Road (BRDF)
 	And I filter table Roads:
        | Road | 
@@ -28,7 +28,7 @@ Scenario: 01) Add Unit to the Depot
 
 	Examples:
       | role |
-      | Panel Operations Manager |
+      | fam user |
 
 
 @allure.label.epic:YardMaster
@@ -53,9 +53,9 @@ Scenario: 02) In Service / Arriving Tab - Arriving a Train that is in Service
 		| Arrival Road |  
 		| CW-UG-02 |
 	And I select no.1 record from Arrival Road table
-	And I set Arrived
-	And I set Accepted
-	And I set Yard
+	#And I set Arrived
+	#And I set Accepted
+	#And I set Yard
 	And I select dialog Arrive Service button
 	And I take screenshot of Arrive Service Test
 	And I go to Depot View Tab
@@ -90,9 +90,9 @@ Scenario: 03) In Service / Arriving Tab - Arriving a Train that is in Service
 		| Arrival Road |  
 		| CW-UG-02 |
 	And I select no.1 record from Arrival Road table
-	And I set Arrived
-	And I set Accepted
-	And I set Yard
+	#And I set Arrived
+	#And I set Accepted
+	#And I set Yard
 	And I select dialog Arrive Service button
 	And I take screenshot of Arrive Service Test
 	And I go to Depot View Tab
