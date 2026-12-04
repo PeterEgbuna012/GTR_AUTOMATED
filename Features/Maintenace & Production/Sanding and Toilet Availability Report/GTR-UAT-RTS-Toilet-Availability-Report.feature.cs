@@ -159,22 +159,22 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
  await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table385 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table401 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table385.AddRow(new string[] {
+                table401.AddRow(new string[] {
                             "Train Toilet Availability Report"});
 #line 16
- await testRunner.AndAsync("I filter Reports:", ((string)(null)), table385, "And ");
+ await testRunner.AndAsync("I filter Reports:", ((string)(null)), table401, "And ");
 #line hidden
 #line 19
  await testRunner.AndAsync("I select no. 1 record from Train Toilet Availability Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table386 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table402 = new global::Reqnroll.Table(new string[] {
                             "Area"});
-                table386.AddRow(new string[] {
+                table402.AddRow(new string[] {
                             "=SOUTHERN"});
 #line 20
- await testRunner.AndAsync("I enter Area:", ((string)(null)), table386, "And ");
+ await testRunner.AndAsync("I enter Area:", ((string)(null)), table402, "And ");
 #line hidden
 #line 23
     await testRunner.AndAsync("I set (Radio) field to \"Immediate\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

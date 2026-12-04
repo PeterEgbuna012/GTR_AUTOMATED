@@ -157,12 +157,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 14
    await testRunner.AndAsync("I open application Organizations (Tr)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table447 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table463 = new global::Reqnroll.Table(new string[] {
                             "Description"});
-                table447.AddRow(new string[] {
+                table463.AddRow(new string[] {
                             "GTR"});
 #line 15
-    await testRunner.AndAsync("I filter table Organizations (Tr):", ((string)(null)), table447, "And ");
+    await testRunner.AndAsync("I filter table Organizations (Tr):", ((string)(null)), table463, "And ");
 #line hidden
 #line 18
    await testRunner.AndAsync("I select no. 1 record from Organizations (Tr) table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -170,14 +170,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 19
    await testRunner.AndAsync("I Select Expedite Options", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table448 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table464 = new global::Reqnroll.Table(new string[] {
                             "Store Lead Time",
                             "store buff day"});
-                table448.AddRow(new string[] {
+                table464.AddRow(new string[] {
                             "14",
                             "7"});
 #line 21
-   await testRunner.AndAsync("I enter following Expedite Options data:", ((string)(null)), table448, "And ");
+   await testRunner.AndAsync("I enter following Expedite Options data:", ((string)(null)), table464, "And ");
 #line hidden
 #line 24
     await testRunner.AndAsync("I submit record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

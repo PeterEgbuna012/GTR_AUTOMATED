@@ -159,31 +159,31 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table415 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table431 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table415.AddRow(new string[] {
+                table431.AddRow(new string[] {
                             "Repeat Failure Report"});
 #line 16
-   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table415, "And ");
+   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table431, "And ");
 #line hidden
 #line 19
    await testRunner.AndAsync("I select no. 1 record from Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table416 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table432 = new global::Reqnroll.Table(new string[] {
                             "Target Date"});
-                table416.AddRow(new string[] {
+                table432.AddRow(new string[] {
                             "01/01/2026"});
 #line 20
-   await testRunner.AndAsync("I enter Target Date:", ((string)(null)), table416, "And ");
+   await testRunner.AndAsync("I enter Target Date:", ((string)(null)), table432, "And ");
 #line hidden
-                global::Reqnroll.Table table417 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table433 = new global::Reqnroll.Table(new string[] {
                             "Period Count",
                             "Location Class"});
-                table417.AddRow(new string[] {
+                table433.AddRow(new string[] {
                             "1",
                             "=1001,=1002,=1006,=1007"});
 #line 23
-      await testRunner.AndAsync("I enter repeat failure report details:", ((string)(null)), table417, "And ");
+      await testRunner.AndAsync("I enter repeat failure report details:", ((string)(null)), table433, "And ");
 #line hidden
 #line 26
    await testRunner.AndAsync("I submit Failure Report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

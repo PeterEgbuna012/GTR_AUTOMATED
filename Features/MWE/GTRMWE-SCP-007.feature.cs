@@ -160,22 +160,22 @@ await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null
 #line 16
  await testRunner.AndAsync("I select create new record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table608 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table624 = new global::Reqnroll.Table(new string[] {
                             "Description"});
-                table608.AddRow(new string[] {
+                table624.AddRow(new string[] {
                             "ASSET SWAP WO TEST"});
 #line 17
- await testRunner.AndAsync("I enter work order:", ((string)(null)), table608, "And ");
+ await testRunner.AndAsync("I enter work order:", ((string)(null)), table624, "And ");
 #line hidden
 #line 20
  await testRunner.AndAsync("I choose Select Value from Detail Menu of Location field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table609 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table625 = new global::Reqnroll.Table(new string[] {
                             "Location"});
-                table609.AddRow(new string[] {
+                table625.AddRow(new string[] {
                             "387102"});
 #line 21
- await testRunner.AndAsync("I filter table Location:", ((string)(null)), table609, "And ");
+ await testRunner.AndAsync("I filter table Location:", ((string)(null)), table625, "And ");
 #line hidden
 #line 24
  await testRunner.AndAsync("I select no. 1 from Location table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -183,12 +183,12 @@ await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null
 #line 25
  await testRunner.AndAsync("I open Select Value lookup for Work Type field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table610 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table626 = new global::Reqnroll.Table(new string[] {
                             "Type"});
-                table610.AddRow(new string[] {
+                table626.AddRow(new string[] {
                             "=CM"});
 #line 26
- await testRunner.AndAsync("I filter table Work Type:", ((string)(null)), table610, "And ");
+ await testRunner.AndAsync("I filter table Work Type:", ((string)(null)), table626, "And ");
 #line hidden
 #line 29
  await testRunner.AndAsync("I select no. 1 from Work Type table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -196,12 +196,12 @@ await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null
 #line 30
  await testRunner.AndAsync("I choose Select Value from Detail Menu of Repair Facility", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table611 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table627 = new global::Reqnroll.Table(new string[] {
                             "Repair Facility"});
-                table611.AddRow(new string[] {
+                table627.AddRow(new string[] {
                             "HORNSEY"});
 #line 31
- await testRunner.AndAsync("I filter table Repair Facility:", ((string)(null)), table611, "And ");
+ await testRunner.AndAsync("I filter table Repair Facility:", ((string)(null)), table627, "And ");
 #line hidden
 #line 34
  await testRunner.AndAsync("I select no. 1 record from Repair Facility table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -209,12 +209,12 @@ await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null
 #line 35
  await testRunner.AndAsync("I open Select Value lookup for Priority field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table612 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table628 = new global::Reqnroll.Table(new string[] {
                             "Value"});
-                table612.AddRow(new string[] {
+                table628.AddRow(new string[] {
                             "Next Exam"});
 #line 36
- await testRunner.AndAsync("I filter table Priority field:", ((string)(null)), table612, "And ");
+ await testRunner.AndAsync("I filter table Priority field:", ((string)(null)), table628, "And ");
 #line hidden
 #line 39
  await testRunner.AndAsync("I select no. 1 record from Priority table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -284,14 +284,14 @@ await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null
 #line 63
   await testRunner.AndAsync("I open application Work Order Tracking BRDA from Favorite Menu", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table613 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table629 = new global::Reqnroll.Table(new string[] {
                             "Description",
                             "Status"});
-                table613.AddRow(new string[] {
+                table629.AddRow(new string[] {
                             "ASSET SWAP WO TEST",
                             "=WAIT-REV"});
 #line 64
-  await testRunner.AndAsync("I filter table CM Work Order:", ((string)(null)), table613, "And ");
+  await testRunner.AndAsync("I filter table CM Work Order:", ((string)(null)), table629, "And ");
 #line hidden
 #line 67
   await testRunner.AndAsync("I select no. 1 record from CM Work Order table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -326,12 +326,12 @@ await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null
 #line 77
   await testRunner.AndAsync("I choose select value from detail menu of materials item field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table614 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table630 = new global::Reqnroll.Table(new string[] {
                             "item"});
-                table614.AddRow(new string[] {
+                table630.AddRow(new string[] {
                             "093/051371"});
 #line 78
-  await testRunner.AndAsync("I filter table item:", ((string)(null)), table614, "And ");
+  await testRunner.AndAsync("I filter table item:", ((string)(null)), table630, "And ");
 #line hidden
 #line 81
   await testRunner.AndAsync("I select no. 1 from item table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -339,12 +339,12 @@ await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null
 #line 82
   await testRunner.AndAsync("I choose select value from detail menu of materials storeroom field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table615 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table631 = new global::Reqnroll.Table(new string[] {
                             "storeroom"});
-                table615.AddRow(new string[] {
+                table631.AddRow(new string[] {
                             "BI-Z-VALUE"});
 #line 83
-  await testRunner.AndAsync("I filter storeroom:", ((string)(null)), table615, "And ");
+  await testRunner.AndAsync("I filter storeroom:", ((string)(null)), table631, "And ");
 #line hidden
 #line 86
   await testRunner.AndAsync("I select no. 1 from materials storeroom table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -367,12 +367,12 @@ await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null
 #line 92
   await testRunner.AndAsync("I open Select Value lookup for Labor field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table616 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table632 = new global::Reqnroll.Table(new string[] {
                             "Labor"});
-                table616.AddRow(new string[] {
+                table632.AddRow(new string[] {
                             "ISCOTT"});
 #line 93
-  await testRunner.AndAsync("I filter table Labor:", ((string)(null)), table616, "And ");
+  await testRunner.AndAsync("I filter table Labor:", ((string)(null)), table632, "And ");
 #line hidden
 #line 96
   await testRunner.AndAsync("I select no. 2 record from Labor table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

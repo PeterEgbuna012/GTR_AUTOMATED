@@ -159,26 +159,26 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
     await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table430 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table446 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table430.AddRow(new string[] {
+                table446.AddRow(new string[] {
                             "Work Bank Size Summary Report"});
 #line 16
-    await testRunner.AndAsync("I filter Report table:", ((string)(null)), table430, "And ");
+    await testRunner.AndAsync("I filter Report table:", ((string)(null)), table446, "And ");
 #line hidden
 #line 19
    await testRunner.AndAsync("I select no. 1 record from Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table431 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table447 = new global::Reqnroll.Table(new string[] {
                             "Owner Group",
                             "Repair Facility",
                             "Work Type"});
-                table431.AddRow(new string[] {
+                table447.AddRow(new string[] {
                             "=RS",
                             "=HORNSEY",
                             "=CM"});
 #line 20
-   await testRunner.AndAsync("I enter Work Bank Size Report Details:", ((string)(null)), table431, "And ");
+   await testRunner.AndAsync("I enter Work Bank Size Report Details:", ((string)(null)), table447, "And ");
 #line hidden
 #line 23
    await testRunner.AndAsync("I submit Work Bank Size Summary Report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
