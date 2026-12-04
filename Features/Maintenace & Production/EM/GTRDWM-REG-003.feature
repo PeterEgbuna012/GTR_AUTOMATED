@@ -17,10 +17,10 @@ Scenario: 01) Create a EM Work Order
     And I choose Select Value from Detail Menu of Location field
     And I filter table Location:
       | Location |
-      | 377458 |
+      | BRIGHTON |
     And I select no. 1 record from Location table records
     And I open Select Value lookup for Failure Group field
-    And I select no. 1 record from Failure Group table
+    And I select no. 4 record from Failure Group table
     And I open Select Value lookup for Failure Code field
     And I select no. 1 record from Failure Code table
     And I open Select Value lookup for Problem Code field
@@ -28,7 +28,7 @@ Scenario: 01) Create a EM Work Order
     And I open Select Value lookup for Repair Facility field
     And I filter table Repair Facility:
       | Repair Facility |
-      | BRIGHTON |
+      | HORNSEY |
 	And I select no. 1 record from Repair Facility table
     And I open Select Value lookup for Reported Priority
     And I filter table Reported Priority:

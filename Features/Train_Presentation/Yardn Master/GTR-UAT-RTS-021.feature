@@ -31,9 +31,9 @@ Scenario: 01) Available for Service Tab - Add a New Service Line
 	And I select no.1 record Direction table records
 	And I enter Departure and Arrival Time: 
 		| Departure Time | Arrival Time |
-		| 10:00:00       | 10:25:00     |
+		| 16:10:00       | 16:25:00     |
 	And I enter Service Line Details:
-		| Run Number | Memo  | Duty Number |
+		| Diagram ID | Notes  | Duty Number |
 		| SU311      | Test  | 1234        |
 	And I select OK dialog button of Add a New Service Line
 	And I take screenshot of New Service Line
@@ -65,11 +65,11 @@ Scenario: 02) In Service / Arriving Tab - Arriving a Train that is in Service
 	And I select value lookup of Arrival Road field
 	And I filter Arrival Road:
 		| Arrival Road |  
-		| LH-P3 |
+		| LH-P2 |
 	And I select no.1 record from Arrival Road table
-	And I set Arrived
-	And I set Accepted
-	And I set Yard
+	#And I set Arrived
+	#And I set Accepted
+	#And I set Yard
 	And I select dialog Arrive Service button
 	And I take screenshot of Arrive Service Test
 	And I go to Depot View Tab

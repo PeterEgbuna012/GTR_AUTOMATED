@@ -14,7 +14,7 @@ Scenario: Compliance Overview
 	  And I open application Work Order Tracking (BRDA)
 	  And I select action Run Reports
 	  And I filter Report table:
-		| Report | 
+		| Reports | 
 		| Compliance Overview Report |
 	  And I select no. 1 record from Reports table records
 	  And I enter Compliance Details:

@@ -160,24 +160,24 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 17
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table367 = new global::Reqnroll.Table(new string[] {
-                            "Report"});
-                table367.AddRow(new string[] {
+                global::Reqnroll.Table table407 = new global::Reqnroll.Table(new string[] {
+                            "Reports"});
+                table407.AddRow(new string[] {
                             "Mobile Work Order Completion Summary Report"});
 #line 18
-   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table367, "And ");
+   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table407, "And ");
 #line hidden
 #line 21
    await testRunner.AndAsync("I select no. 1 record from Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table368 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table408 = new global::Reqnroll.Table(new string[] {
                             "Start Date",
                             "End Date"});
-                table368.AddRow(new string[] {
+                table408.AddRow(new string[] {
                             "01/01/2026",
                             "01/08/2026"});
 #line 22
-   await testRunner.AndAsync("I set Start and End Date:", ((string)(null)), table368, "And ");
+   await testRunner.AndAsync("I set Start and End Date:", ((string)(null)), table408, "And ");
 #line hidden
 #line 25
    await testRunner.AndAsync("I submit mobile work order completion summary report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

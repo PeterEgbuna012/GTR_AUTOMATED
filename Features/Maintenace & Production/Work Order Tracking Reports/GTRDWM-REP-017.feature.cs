@@ -159,24 +159,24 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table380 = new global::Reqnroll.Table(new string[] {
-                            "Report"});
-                table380.AddRow(new string[] {
+                global::Reqnroll.Table table420 = new global::Reqnroll.Table(new string[] {
+                            "Reports"});
+                table420.AddRow(new string[] {
                             "Total Time per Task/Block/Exam"});
 #line 16
-   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table380, "And ");
+   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table420, "And ");
 #line hidden
 #line 19
    await testRunner.AndAsync("I select no. 1 record from Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table381 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table421 = new global::Reqnroll.Table(new string[] {
                             "Start Date",
                             "End Date"});
-                table381.AddRow(new string[] {
+                table421.AddRow(new string[] {
                             "01/01/2026",
                             "01/08/2026"});
 #line 20
-   await testRunner.AndAsync("I enter Report Start Date and End Date:", ((string)(null)), table381, "And ");
+   await testRunner.AndAsync("I enter Report Start Date and End Date:", ((string)(null)), table421, "And ");
 #line hidden
 #line 23
    await testRunner.AndAsync("I submit Total Time per Task Block Exam Report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

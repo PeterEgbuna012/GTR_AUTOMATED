@@ -444,7 +444,7 @@ namespace GTR_AUTOMATED.Pages
         {
             AllureLogger.LogStep("I wait for Work order records", () =>
             {
-                Task.Delay(60000).Wait();
+                Task.Delay(100000).Wait();
 
             });
         }
@@ -624,11 +624,16 @@ namespace GTR_AUTOMATED.Pages
 
         public void AssetApplication() =>
         AllureLogger.LogStep("Launch Assets Application", () =>
-           SafeActions.Click(driver, By.Id("menu0_ASSET_MODULE_sub_changeapp_PLUSTASSET_a_tnode"),
-                      "Launch Assets Application"));
+        {
+             SafeActions.Click(
+                  driver,
+                  By.Id("menu0_ASSET_MODULE_sub_changeapp_PLUSTASSET_a_tnode"),
+                 "Launch Assets Application");
+                 Task.Delay(3000).Wait();
+        });
 
 
-         public void FilterAssetTable(string Asset) =>
+        public void FilterAssetTable(string Asset) =>
        AllureLogger.LogStep($"I filter table Asset with '{Asset}'", () =>
        {
             WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(20));

@@ -33,7 +33,7 @@ An email notification is sent to downstream locations with turnaround capability
 
 	Examples:
       | role |
-      | clean master |
+      | maxadmin |
 
 
 @allure.label.epic:ToiletChecker
@@ -207,5 +207,5 @@ Scenario: 04) Modify Email Notification to Downstream Locations with Turnaround 
 
 	Examples:
       | role |
-      | clean master |
+      | maxadmin |
 

@@ -2310,25 +2310,15 @@ namespace GTR_AUTOMATED.Pages
                By.CssSelector("#m6a1295ef-pb"),
                "I press dialog ok button of copy Query"));
 
-           public void WaitForQueryToLoad() =>
-        AllureLogger.LogStep("I wait for Query to load", () =>
-        {
-
-            Task.Delay(650000).Wait();
-            WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(350));
-
-
-             // Define the ID of the element that indicates the query page is loaded
-             string selectorId = "m397b0593-tabs_middle";
-
-            // Wait until the element is clickable
-             wait.Until(SeleniumWaits.ElementToBeClickable(By.Id(selectorId)));
-
-            Task.Delay(300000).Wait();
-        });
+        public void WaitForQueryToLoad() =>
+       AllureLogger.LogStep("I wait for Query to load", () =>
+       {
+           // Wait 7 minutes 30 seconds for the Query to load
+           Task.Delay(850000).Wait();
+       });
 
 
-           public void GoToTabGraphicalView() =>
+        public void GoToTabGraphicalView() =>
         AllureLogger.LogStep("I go to tab Graphical View", () =>
         {
             var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(200));
@@ -2340,63 +2330,72 @@ namespace GTR_AUTOMATED.Pages
         });
 
 
-
-        public void WaitForGraphicalPageToLoad() =>
-       AllureLogger.LogStep("I wait for Query to load", () =>
-       {
-
-           Task.Delay(450000).Wait();
-
-           WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
-
-           // Define the ID of the element that indicates the query page is loaded
-           string selectorId = "md86fe08f_ns_menu_COMMIT_OPTION_a_tnode";
-
-           // Wait until the element is clickable
-           wait.Until(SeleniumWaits.ElementToBeClickable(By.Id(selectorId)));
-           Task.Delay(5000).Wait();
-       });
+            public void WaitForGraphicalPageToLoad() =>
+         AllureLogger.LogStep("I wait for Query to load", () =>
+         {
+             // Wait 150 seconds for the Query page to load
+             Task.Delay(150000).Wait();
+         });
 
 
-
-          public void SelectCommitChanges() =>
+        public void SelectCommitChanges() =>
        AllureLogger.LogStep("I select Commit Changes", () =>
            SafeActions.Click(driver,
                By.Id("md86fe08f_ns_menu_COMMIT_OPTION_a_tnode"),
                "I select Commit Changes"));
 
           public void ClickYesDialogButton() =>
-       AllureLogger.LogStep("I click yes dialog button", () =>
-           SafeActions.Click(driver,
-               By.CssSelector("#me1720906-pb"),
-               "I click yes dialog button"));
+        AllureLogger.LogStep("I click yes dialog button", () =>
+        {
+             SafeActions.Click(
+                 driver,
+                 By.CssSelector("#me1720906-pb"),
+                "I click yes dialog button");
+                 Task.Delay(30000).Wait();
+        });
 
-          public void PressOKDialogButtonOfSystemMessage() =>
-       AllureLogger.LogStep("I press OK dialog button of system message", () =>
-           SafeActions.Click(driver,
-               By.CssSelector("#m88dbf6ce-pb"),
-               "I press OK dialog button of system message"));
+        public void PressOKDialogButtonOfSystemMessage() =>
+        AllureLogger.LogStep("I press OK dialog button of system message", () =>
+        {
+            SafeActions.Click(
+                driver,
+                By.CssSelector("#m88dbf6ce-pb"),
+                "I press OK dialog button of system message");
+                Task.Delay(10000).Wait();
+        });
 
           public void ChangeStatus() =>
-       AllureLogger.LogStep("I select Change Status", () =>
-           SafeActions.Click(driver,
-               By.Id("md86fe08f_ns_menu_STATUSMAIN_OPTION_a_tnode"),
-               "I select Change Status"));
+        AllureLogger.LogStep("I select Change Status", () =>
+        {
+            SafeActions.Click(
+                driver,
+                By.Id("md86fe08f_ns_menu_STATUSMAIN_OPTION_a_tnode"),
+                "I select Change Status");
+                Task.Delay(5000).Wait();
+        });
 
-        public void DropDownMenuOption() =>
-       AllureLogger.LogStep("Drop Down Menu Option", () =>
-           SafeActions.Click(driver,
-               By.CssSelector("#m392ddbaa-img"),
-               "Drop Down Menu Option"));
+            public void DropDownMenuOption() =>
+        AllureLogger.LogStep("Drop Down Menu Option", () =>
+        {
+            SafeActions.Click(
+                driver,
+                By.CssSelector("#m392ddbaa-img"),
+                "Drop Down Menu Option");
+                Task.Delay(5000).Wait();
+        });
 
-         public void SelectApproved() =>
-       AllureLogger.LogStep("I select Approved", () =>
-           SafeActions.Click(driver,
-               By.Id("menu0_APPR_OPTION_a_tnode"),
-               "I select Approved"));
+          public void SelectApproved() =>
+        AllureLogger.LogStep("I select Approved", () =>
+        {
+            SafeActions.Click(
+                driver,
+                By.Id("menu0_APPR_OPTION_a_tnode"),
+                "I select Approved");
+                Task.Delay(5000).Wait();
+        });
 
 
-         public void SelectOk() =>
+        public void SelectOk() =>
        AllureLogger.LogStep("I click yes dialog button", () =>
            SafeActions.Click(driver,
                By.CssSelector("#mce78731e-pb"),
@@ -2643,7 +2642,7 @@ namespace GTR_AUTOMATED.Pages
 
                 SafeActions.Click(driver, By.Id(selector),
                     $"I Select No {recordNumber} Record From CMS Course Work Order Table Records");
-                Task.Delay(5000).Wait();
+                Task.Delay(8000).Wait();
             });
         }
 

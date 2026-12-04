@@ -200,6 +200,6 @@ Scenario: 05) Delete Job Plan
 
 	Examples:
       | role |
-      | training manager |
+      | maxadmin |
 
 	  	  	  

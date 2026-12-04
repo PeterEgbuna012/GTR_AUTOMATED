@@ -51,6 +51,7 @@ Scenario: 02) Lock/ Unlock a Toilet Asset
       | 377101 |
 	And I select View Details arrow
 	And I press button Lock/Unlock a Toilet Asset
+	#And I select dialog Yes button
 	And I enter following Toilet Checker data:
       | Comment |
       | Lock/Unlock a Toilet Asset Test |
@@ -119,10 +120,12 @@ Scenario: 03) Calculate Risk When “Days Left = 1”
 	And I filter table Toilet Checker Reports:
 	  | Reports | 
 	  | Train Toilet Availability Report |
+    And I select no. 1 record from Toilet Checker Reports table records
 	And I enter Area Details:
       | Area |
-      | =SOUTHERN |
+      | SOUTHERN |
 	#And I open Select Value lookup of Area
+	And I set (Radio) field to "Immediate"
 	And I submit report
 	And I wait for page to load
 	And I take screenshot of Toilet Checker Report test

@@ -591,7 +591,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTRDWM-REG-0.0.05a")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite.scenario05.DeleteJobPlan")]
-        [global::NUnit.Framework.TestCaseAttribute("training manager", "4", null)]
+        [global::NUnit.Framework.TestCaseAttribute("maxadmin", "4", null)]
         public async global::System.Threading.Tasks.Task _05DeleteJobPlan(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {

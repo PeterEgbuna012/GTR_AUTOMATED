@@ -21,8 +21,8 @@ Scenario: In Service / Arriving Tab - View Planned Arrivals
 	And I take screenshot of In Service sub Tab 
 	And I select Recently Arrive sub Tab
 	And I take screenshot of Recently Arrive sub Tab
-	And I select No Show sub Tab
-	And I take screenshot of No Show sub Tab
+	And I select Non Arrival sub Tab
+	And I take screenshot of Non Arrival sub Tab
 
 	
 	Examples:

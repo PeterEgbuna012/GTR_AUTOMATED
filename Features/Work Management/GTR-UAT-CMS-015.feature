@@ -95,7 +95,7 @@ Scenario: 02) Creating new Training Course Job Plans
 
 	Examples:
       | role |
-      | cms admin team leader |
+      | fam user |
 
 
 

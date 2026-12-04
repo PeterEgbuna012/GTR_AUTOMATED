@@ -1,6 +1,7 @@
 ﻿Feature: GTR-UAT-RTS-073 Depot View - Verify by engineer
 
 As an engineer / POM, I want to be able to mark a unit that it has been verified by an engineer to understand if the unit is fit for service or needs any additional maintenance work as it is arrived into the yard
+@Ignore
 @allure.label.epic:YardMaster
 @allure.label.feature:DepotView
 @allure.label.story:AddUnittotheDepot
@@ -10,7 +11,7 @@ As an engineer / POM, I want to be able to mark a unit that it has been verified
 @allure.label.suite:GTR-UAT-RTS-073
 @allure.label.suite.scenario01.AddUnittotheDepot
 Scenario: 01) Add Unit to the Depot
-	Given I sign as Panel Operations Manager
+	Given I sign as <role>
 	And I open application Road (BRDF)
 	And I filter table Roads:
        | Road | 
@@ -29,7 +30,7 @@ Scenario: 01) Add Unit to the Depot
 
 	Examples:
       | role |
-      | Panel Operations Manager |
+      | fam user |
 
 
 

@@ -10,7 +10,7 @@ As a Panel Operations Manager, I want to add & remove comments on roads. So that
 @allure.label.owner:Peter
 @allure.label.suite:GTR-UAT-RTS-006
 Scenario: Add comments to a road
-	Given I sign as Panel Operations Manager
+	Given I sign as <role>
 	And I open application Depot Management (BRDF)
 	And I filter table Yard Asset:
        | Yard Asset |
@@ -28,6 +28,7 @@ Scenario: Add comments to a road
        | Comment |
        | COMMENT TESTING UPDATED |
     And I click OK dialog button of Modify Comment dialog
+	And I take screenshot of Modified Comment
 	And I remove Road Comment
 	And I take screenshot of Deleted Comment
 	

@@ -117,7 +117,7 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.SandMaster
         [global::NUnit.Framework.CategoryAttribute("allure.label.layer:e2e")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTRDWM-REG-0.0.3")]
-        [global::NUnit.Framework.TestCaseAttribute("sand master", "0", null)]
+        [global::NUnit.Framework.TestCaseAttribute("maxadmin", "0", null)]
         public async global::System.Threading.Tasks.Task ViewingASandingLog(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -161,12 +161,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 17
     await testRunner.AndAsync("I select value option Unit ID field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table606 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table646 = new global::Reqnroll.Table(new string[] {
                             "ID"});
-                table606.AddRow(new string[] {
+                table646.AddRow(new string[] {
                             "171"});
 #line 18
-     await testRunner.AndAsync("I filter table Unit ID:", ((string)(null)), table606, "And ");
+     await testRunner.AndAsync("I filter table Unit ID:", ((string)(null)), table646, "And ");
 #line hidden
 #line 21
     await testRunner.AndAsync("I select no. 1 record from Unit ID table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

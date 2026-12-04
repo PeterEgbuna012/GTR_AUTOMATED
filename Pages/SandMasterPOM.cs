@@ -447,11 +447,18 @@ namespace GTR_AUTOMATED.Pages
         }
 
 
-         public void ClickDialogButtonOk() =>
-       AllureLogger.LogStep("I select Change Person's Location", () =>
-            SafeActions.Click(driver,
-               By.CssSelector("#mc3990d1-pb"),
-               "I select Change Person's Location"));
+        public void ClickDialogButtonOk()
+        {
+            AllureLogger.LogStep("I select Change Person's Location", () =>
+            {
+                SafeActions.Click(
+                    driver,
+                    By.CssSelector("#mc3990d1-pb"),
+                    "I select Change Person's Location");
+
+                Task.Delay(5000).Wait();
+            });
+        }
 
         public void VerifyLocatiomChange()
         {

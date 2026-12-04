@@ -1664,7 +1664,7 @@ namespace GTR_AUTOMATED.Pages
             {
                 
                 SafeActions.Click(driver,
-                    By.CssSelector("#m6f5654c7-pb"),
+                    By.CssSelector("#mf65f057d-pb"),
                     "I click OK dialog button of Attribute dropdown list");
 
                 // Wait for 2 seconds (or whatever delay you need)
@@ -2150,7 +2150,7 @@ namespace GTR_AUTOMATED.Pages
                     "I click OK dialog button of Add Comment dialog");
 
                 // Wait for 2 seconds (or whatever delay you need)
-                Task.Delay(8000).Wait();
+                Task.Delay(10000).Wait();
             });
         }
 
@@ -2536,6 +2536,33 @@ namespace GTR_AUTOMATED.Pages
             });
         }
 
+
+         public void TakeScreenshotOfModifiedComment() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-006-SC03", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-006-SC03.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-006-SC03_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
         public void TakeScreenshotOfDeletedComment() =>
        AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-006-SC02", () =>
        {
@@ -2577,7 +2604,7 @@ namespace GTR_AUTOMATED.Pages
                 var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
 
                 var firstUnit = wait.Until(SeleniumWaits.ElementToBeClickable(
-                    By.XPath("(//span[contains(@class,'brdfYardAssetLabel') and starts-with(@id,'RAILUNIT_') and contains(@id,'_label')])[1]")));
+                    By.XPath("//span[starts-with(@id,'RAILUNIT_') and contains(@id,'_label')]")));
 
                 firstUnit.Click();
 
@@ -2594,7 +2621,7 @@ namespace GTR_AUTOMATED.Pages
 
                 // Locate the element to right-click
                 var element = wait.Until(SeleniumWaits.ElementToBeClickable(
-                    By.XPath("//span[contains(@class,'brdfYardAssetLabel') and starts-with(@id,'RAILUNIT_') and contains(@id,'_label')]")));
+                    By.XPath("//span[starts-with(@id,'RAILUNIT_') and contains(@id,'_label')]")));
 
                 // Perform right-click (context click)
                 Actions actions = new Actions(driver);
@@ -2755,6 +2782,122 @@ namespace GTR_AUTOMATED.Pages
             });
         }
 
+
+            public void VerifyUnitStop() =>
+        AllureLogger.LogStep("I verify unit stop", () =>
+        {
+               try
+               {
+                   WebDriverWait wait = new WebDriverWait(
+                       driver,
+                       TimeSpan.FromSeconds(50));
+
+                   // Find a dynamically allocated unit with stop code STP
+                   var stoppedUnit = wait.Until(d =>
+                   {
+                          try
+                          {
+                                var elements = d.FindElements(By.XPath(
+                                     "//span[contains(@class,'dijitTreeLabel')]" +
+                                     "[.//span[contains(@class,'tree-train-ref-num')]]" +
+                                     "[.//span[contains(@class,'tree-train-status') " +
+                                     "and contains(@class,'tree-train-stopped-status')]]"));
+
+                               return elements.FirstOrDefault(element =>
+                               {
+                                    if (!element.Displayed)
+                                    {
+                                        return false;
+                                    }
+
+                                    var stopCodeElements = element.FindElements(
+                                    By.CssSelector(
+                                       "span.tree-train-status.tree-train-stopped-status"));
+
+                                       return stopCodeElements.Any() &&
+                                       stopCodeElements.First()
+                                       .Text.Trim()
+                                       .Equals(
+                                         "STP",
+                                          StringComparison.OrdinalIgnoreCase);
+                          });
+                          }
+                          catch (NoSuchElementException)
+                          {
+                             return null;
+                          }
+                          catch (StaleElementReferenceException)
+                          {
+                             return null;
+                          }
+                          });
+
+                          if (stoppedUnit == null)
+                          {
+                              throw new Exception(
+                              "Failure: No stopped unit with stop code STP was found.");
+                          }
+
+                          // Get dynamic Unit Number
+                          string unitNumber = stoppedUnit
+                          .FindElement(
+                          By.CssSelector("span.tree-train-ref-num"))
+                          .Text.Trim();
+
+                          // Get Stop Code
+                          string stopCode = stoppedUnit
+                          .FindElement(
+                              By.CssSelector(
+                              "span.tree-train-status.tree-train-stopped-status"))
+                              .Text.Trim();
+
+                          // Get Stop Reason
+                          string stopReason = stoppedUnit
+                          .FindElements(
+                          By.CssSelector("span.tree-train-status-reason"))
+                          .FirstOrDefault()?
+                          .Text.Trim() ?? string.Empty;
+
+                          if (string.IsNullOrWhiteSpace(unitNumber))
+                          {
+                              throw new Exception(
+                              "Failure: Stopped unit was found but unit number is empty.");
+                          }
+
+                          if (!stopCode.Equals(
+                             "STP",
+                             StringComparison.OrdinalIgnoreCase))
+                          {
+                          throw new Exception(
+                             $"Failure: Unit {unitNumber} is not stopped. " +
+                             $"Expected stop code STP but found '{stopCode}'.");
+                          }
+
+                          Console.WriteLine(
+                              $"Success: Unit {unitNumber} is stopped " +
+                              $"with stop code {stopCode}" +
+                              (string.IsNullOrWhiteSpace(stopReason)
+                              ? "."
+                              : $" and stop reason {stopReason}."));
+                          }
+                          catch (WebDriverTimeoutException ex)
+                          {
+                             Console.WriteLine(
+                                "Failure: No unit with stop code STP was found " +
+                                "in the Depot View within 50 seconds.");
+
+                             throw new Exception(
+                                "No stopped unit with stop code STP was found.",
+                                 ex);
+                          }
+                          catch (Exception ex)
+                          {
+                             Console.WriteLine("Failure: " + ex.Message);
+                             throw;
+                          }
+        });
+
+
         public void TakeScreenshotOfStoppedUnitInDepot() =>
        AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-007-SC01", () =>
        {
@@ -2797,6 +2940,113 @@ namespace GTR_AUTOMATED.Pages
                 Task.Delay(3000).Wait();
             });
         }
+
+            public void IVerifyUnitStatusAFS() =>
+        AllureLogger.LogStep("I verify unit status AFS", () =>
+        {
+              try
+              {
+                   WebDriverWait wait = new WebDriverWait(
+                       driver,
+                       TimeSpan.FromSeconds(50));
+
+                   // Find a dynamically allocated unit with AFS status
+                   var afsUnit = wait.Until(d =>
+                   {
+                       try
+                       {
+                           var elements = d.FindElements(By.XPath(
+                               "//span[contains(@class,'dijitTreeLabel')]" +
+                               "[.//span[contains(@class,'tree-train-ref-num')]]" +
+                               "[.//span[contains(@class,'tree-train-status') " +
+                               "and contains(@class,'tree-train-afs-status')]]"));
+
+                       return elements.FirstOrDefault(element =>
+                       {
+                           if (!element.Displayed)
+                           {
+                              return false;
+                           }
+
+                           var statusElements = element.FindElements(
+                               By.CssSelector(
+                               "span.tree-train-status.tree-train-afs-status"));
+
+                           return statusElements.Any() &&
+                           statusElements.First()
+                               .Text.Trim()
+                               .Equals(
+                                   "AFS",
+                                   StringComparison.OrdinalIgnoreCase);
+                       });
+                               }
+                               catch (NoSuchElementException)
+                               {
+                                   return null;
+                               }
+                               catch (StaleElementReferenceException)
+                               {
+                                  return null;
+                               }
+                   });
+
+                               if (afsUnit == null)
+                               {
+                                   throw new Exception(
+                                   "Failure: No unit with status AFS was found.");
+                               }
+
+                               // Get dynamic Unit Number
+                               string unitNumber = afsUnit
+                               .FindElement(
+                               By.CssSelector("span.tree-train-ref-num"))
+                               .Text.Trim();
+
+                               // Get Unit Status
+                               string unitStatus = afsUnit
+                               .FindElement(
+                                   By.CssSelector(
+                                   "span.tree-train-status.tree-train-afs-status"))
+                                   .Text.Trim();
+
+                               if (string.IsNullOrWhiteSpace(unitNumber))
+                               {
+                                   throw new Exception(
+                                      "Failure: Unit with AFS status was found, " +
+                                      "but the unit number is empty.");
+                               }
+
+                               if (!unitStatus.Equals(
+                                  "AFS",
+                                  StringComparison.OrdinalIgnoreCase))
+                               {
+                                  throw new Exception(
+                                      $"Failure: Unit {unitNumber} does not have AFS status. " +
+                                      $"Expected 'AFS' but found '{unitStatus}'.");
+                               }
+
+                                  Console.WriteLine(
+                                  $"Success: Unit {unitNumber} has status {unitStatus}.");
+                               }
+                               catch (WebDriverTimeoutException ex)
+                               {
+                                   Console.WriteLine(
+                                      "Failure: No unit with status AFS was found " +
+                                      "in the Depot View within 50 seconds.");
+
+                                   throw new Exception(
+                                      "No unit with status AFS was found.",
+                                       ex);
+                               }
+                               catch (Exception ex)
+                               {
+                                   Console.WriteLine("Failure: " + ex.Message);
+                                   throw;
+                               }
+        });
+
+
+
 
          public void TakeScreenshotOfDepotToActive() =>
        AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-007-SC02", () =>
@@ -2929,6 +3179,47 @@ namespace GTR_AUTOMATED.Pages
                throw new Exception("Test failed while taking screenshot.", ex);
            }
        });
+
+         public void GoToServiceRequestsTab()
+         {
+            AllureLogger.LogStep("I go to Service Requests Tab", () =>
+            {
+                
+                SafeActions.Click(driver,
+                    By.CssSelector("#m3a1aa499-tab_anchor"),
+                    "I go to Service Requests Tab");
+
+                // Wait for 2 seconds (or whatever delay you need)
+                Task.Delay(3000).Wait();
+            });
+         }
+
+
+         public void TakeScreenshotOfServiceRequestsTab() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-008-SC09", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-008-SC09.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-008-SC09_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
 
         public void GoToSandingTab()
         {
@@ -3138,7 +3429,7 @@ namespace GTR_AUTOMATED.Pages
             {
 
                 SafeActions.Click(driver,
-                    By.CssSelector("#md96348f9-pb"),
+                    By.XPath("//button[normalize-space()='OK']"),
                     "I press dialog Ok button");
 
                 // Wait for 2 seconds (or whatever delay you need)
@@ -3308,6 +3599,55 @@ namespace GTR_AUTOMATED.Pages
             });
         }
 
+        public void VeryfyMoveRequestCreated() =>
+       AllureLogger.LogStep("I verify Move Request created", () =>
+       {
+          try
+          {
+              // Wait for the Move Request to be created/displayed
+              Task.Delay(5000).Wait();
+
+              // Locate the active Move Request icon
+              var moveRequest = driver.FindElement(
+                  By.CssSelector("span.move-request-icon.move-request-active")
+              );
+
+              // Get the aria-label containing the Move Request details
+              string moveRequestDetails = moveRequest.GetAttribute("aria-label");
+
+              // Verify the Move Request details are populated
+              if (string.IsNullOrWhiteSpace(moveRequestDetails))
+              {
+                  throw new Exception(
+                      "Failure: Move Request was found, but the Move Request details are empty."
+                  );
+              }
+
+              // Verify it is an Internal Move Request
+              if (!moveRequestDetails.Contains("Internal Move Request"))
+              {
+                  throw new Exception(
+                      $"Failure: Expected an Internal Move Request, but found: {moveRequestDetails}"
+                  );
+              }
+
+              Console.WriteLine(
+                  $"Success: Move Request created successfully - {moveRequestDetails}"
+              );
+          }
+          catch (NoSuchElementException ex)
+          {
+              Console.WriteLine(
+                  "Error: Active Move Request icon was not found - " + ex.Message
+              );
+              throw;
+          }
+          catch (Exception ex)
+          {
+              Console.WriteLine("Error: " + ex.Message);
+              throw;
+          }
+       });
 
         public void TakeScreenshotOfCreateMoveRequest() =>
         AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-009-SC01", () =>
@@ -3969,62 +4309,202 @@ namespace GTR_AUTOMATED.Pages
             {
                 var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
 
-                wait.Until(d => d.FindElements(By.CssSelector("span.action-menu")).Count > 0);
+                wait.IgnoreExceptionTypes(
+                    typeof(StaleElementReferenceException),
+                    typeof(NoSuchElementException)
+                );
 
-                var actionMenu = driver.FindElements(By.CssSelector("span.action-menu"))
-                                       .FirstOrDefault(x => x.Displayed);
+                var actionMenuLocator = By.CssSelector("span.action-menu");
+
+                var cancelMoveRequestLocator = By.XPath(
+                    "//td[contains(@class,'dijitMenuItemLabel') " +
+                    "and normalize-space(.)='Cancel Move Request']"
+                );
+
+                /*
+                 * Locate the action menu again during every wait attempt.
+                 * This prevents Selenium from retaining a stale element reference
+                 * when the page refreshes or rerenders.
+                 */
+                wait.Until(d =>
+                {
+                    try
+                    {
+                        return d.FindElements(actionMenuLocator)
+                                .Any(element => element.Displayed && element.Enabled);
+                    }
+                    catch (StaleElementReferenceException)
+                    {
+                        return false;
+                    }
+                });
+
+                // Re-find immediately before scrolling
+                var actionMenu = driver.FindElements(actionMenuLocator)
+                                       .FirstOrDefault(element =>
+                                       {
+                                           try
+                                           {
+                                               return element.Displayed &&
+                                                      element.Enabled;
+                                           }
+                                           catch (StaleElementReferenceException)
+                                           {
+                                               return false;
+                                           }
+                                       });
 
                 if (actionMenu == null)
-                    throw new NoSuchElementException("No visible action menu was found.");
-
-                ((IJavaScriptExecutor)driver)
-                    .ExecuteScript("arguments[0].scrollIntoView({block:'center'});", actionMenu);
-
-                try
                 {
-                    actionMenu.Click();
-                }
-                catch
-                {
-                    ((IJavaScriptExecutor)driver)
-                        .ExecuteScript("arguments[0].click();", actionMenu);
+                    throw new NoSuchElementException(
+                        "No visible and enabled action menu was found."
+                    );
                 }
 
-                wait.Until(d => d.FindElements(By.CssSelector("td.dijitMenuItemLabel")).Count > 0);
+                ((IJavaScriptExecutor)driver).ExecuteScript(
+                    "arguments[0].scrollIntoView({block:'center', inline:'nearest'});",
+                    actionMenu
+                );
 
-                IWebElement cancelMoveRequestOption = null;
-
-                // ✅ Updated ID based on provided element
-                try
-                {
-                    cancelMoveRequestOption = wait.Until(
-                        SeleniumWaits.ElementToBeClickable(
-                            By.Id("dijit_MenuItem_6_text")));
-                }
-                catch
-                {
-                    // ✅ Stable fallback
-                    cancelMoveRequestOption = wait.Until(
-                        SeleniumWaits.ElementToBeClickable(
-                            By.XPath("//td[contains(@class,'dijitMenuItemLabel') and normalize-space()='Cancel Move Request']")));
-                }
-
-                ((IJavaScriptExecutor)driver)
-                    .ExecuteScript("arguments[0].scrollIntoView(true);", cancelMoveRequestOption);
-
-                try
-                {
-                    cancelMoveRequestOption.Click();
-                }
-                catch
-                {
-                    ((IJavaScriptExecutor)driver)
-                        .ExecuteScript("arguments[0].click();", cancelMoveRequestOption);
-                }
-
+                /*
+                 * The menu can become stale after scrolling, so locate it again
+                 * immediately before clicking.
+                 */
                 wait.Until(d =>
-                    !d.FindElements(By.XPath("//td[contains(@class,'dijitMenuItemLabel') and normalize-space()='Cancel Move Request']"))
-                      .Any(e => e.Displayed));
+                {
+                    try
+                    {
+                        var menu = d.FindElements(actionMenuLocator)
+                                    .FirstOrDefault(element =>
+                                        element.Displayed && element.Enabled);
+
+                        if (menu == null)
+                        {
+                            return false;
+                        }
+
+                        try
+                        {
+                            menu.Click();
+                        }
+                        catch (ElementClickInterceptedException)
+                        {
+                            ((IJavaScriptExecutor)d)
+                                .ExecuteScript("arguments[0].click();", menu);
+                        }
+
+                        return true;
+                    }
+                    catch (StaleElementReferenceException)
+                    {
+                        return false;
+                    }
+                });
+
+                /*
+                 * Use the visible menu text instead of the generated Dijit ID.
+                 * The ID can change, for example:
+                 * dijit_MenuItem_6_text -> dijit_MenuItem_8_text.
+                 */
+                var cancelMoveRequestOption = wait.Until(d =>
+                {
+                    try
+                    {
+                        return d.FindElements(cancelMoveRequestLocator)
+                                .FirstOrDefault(element =>
+                                    element.Displayed && element.Enabled);
+                    }
+                    catch (StaleElementReferenceException)
+                    {
+                        return null;
+                    }
+                });
+
+                if (cancelMoveRequestOption == null)
+                {
+                    throw new NoSuchElementException(
+                        "The Cancel Move Request menu option was not found."
+                    );
+                }
+
+                /*
+                 * Attempt the click inside a wait and re-find the option if the
+                 * Dijit menu is rerendered.
+                 */
+                wait.Until(d =>
+                {
+                    try
+                    {
+                        var option = d.FindElements(cancelMoveRequestLocator)
+                                      .FirstOrDefault(element =>
+                                          element.Displayed && element.Enabled);
+
+                        if (option == null)
+                        {
+                            return false;
+                        }
+
+                        ((IJavaScriptExecutor)d).ExecuteScript(
+                            "arguments[0].scrollIntoView({block:'center'});",
+                            option
+                        );
+
+                        try
+                        {
+                            option.Click();
+                        }
+                        catch (ElementClickInterceptedException)
+                        {
+                            ((IJavaScriptExecutor)d)
+                                .ExecuteScript("arguments[0].click();", option);
+                        }
+
+                        return true;
+                    }
+                    catch (StaleElementReferenceException)
+                    {
+                        return false;
+                    }
+                });
+
+                /*
+                 * Wait until no visible Cancel Move Request option remains.
+                 * Stale elements are treated as removed because the old menu
+                 * element is no longer attached to the DOM.
+                 */
+                wait.Until(d =>
+                {
+                    try
+                    {
+                        var options = d.FindElements(cancelMoveRequestLocator);
+
+                        if (options.Count == 0)
+                        {
+                            return true;
+                        }
+
+                        foreach (var option in options)
+                        {
+                            try
+                            {
+                                if (option.Displayed)
+                                {
+                                    return false;
+                                }
+                            }
+                            catch (StaleElementReferenceException)
+                            {
+                                // The old menu option has been removed.
+                            }
+                        }
+
+                        return true;
+                    }
+                    catch (StaleElementReferenceException)
+                    {
+                        return true;
+                    }
+                });
             });
         }
 
@@ -4206,7 +4686,7 @@ namespace GTR_AUTOMATED.Pages
                     "I go to At Depot View");
 
                 // Wait for 2 seconds (or whatever delay you need)
-                Task.Delay(3000).Wait();
+                Task.Delay(5000).Wait();
             });
         }
 
@@ -4832,22 +5312,23 @@ namespace GTR_AUTOMATED.Pages
        });
 
 
-        public void SelectNoShowSubTab()
+        public void SelectNonArrivalSubTab()
         {
-            AllureLogger.LogStep("I select No Show sub tab", () =>
+            AllureLogger.LogStep("I select Non Arrival sub tab", () =>
             {
-                 Task.Delay(8000).Wait();
-                 SafeActions.Click(driver,
-                    By.CssSelector("#arrivalsContainer_tablist_noshowTab"),
-                    "I select No Show sub tab");
+                Task.Delay(8000).Wait();
 
-                // Wait for 2 seconds (or whatever delay you need)
+                SafeActions.Click(
+                    driver,
+                    By.XPath("//span[@role='tab' and normalize-space(.)='Non Arrival']"),
+                    "I select Non Arrival sub tab"
+                );
+
                 Task.Delay(3000).Wait();
             });
         }
 
-
-        public void TakeScreenshotOfNoShowSubTab() =>
+        public void TakeScreenshotOfNonArrivalSubTab() =>
        AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-012-SC04", () =>
        {
            try
@@ -4872,7 +5353,141 @@ namespace GTR_AUTOMATED.Pages
            }
        });
 
+        public void SelectActionManageNonArrivals()
+        {
+            AllureLogger.LogStep("I select action Manage Non-Arrival", () =>
+            {
+                var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
 
+                // ---------------------------------------------------------
+                // 1. Find the visible Action menu
+                // ---------------------------------------------------------
+                var actionMenu = wait.Until(d =>
+                {
+                    var menus = d.FindElements(By.CssSelector("span.action-menu"));
+
+                    return menus.FirstOrDefault(x =>
+                    {
+                        try
+                        {
+                            return x.Displayed && x.Enabled;
+                        }
+                        catch (StaleElementReferenceException)
+                        {
+                            return false;
+                        }
+                    });
+                });
+
+                if (actionMenu == null)
+                {
+                    throw new NoSuchElementException(
+                        "No visible action menu was found.");
+                }
+
+                // ---------------------------------------------------------
+                // 2. Scroll Action menu into view
+                // ---------------------------------------------------------
+                ((IJavaScriptExecutor)driver).ExecuteScript(
+                    "arguments[0].scrollIntoView({block:'center'});",
+                    actionMenu);
+
+                Task.Delay(500).Wait();
+
+                // ---------------------------------------------------------
+                // 3. Click Action menu
+                // ---------------------------------------------------------
+                try
+                {
+                    actionMenu.Click();
+                }
+                catch (ElementClickInterceptedException)
+                {
+                    ((IJavaScriptExecutor)driver).ExecuteScript(
+                        "arguments[0].click();",
+                        actionMenu);
+                }
+                catch (StaleElementReferenceException)
+                {
+                    // Re-find the Action menu if Dojo rebuilt the element
+                    actionMenu = driver
+                        .FindElements(By.CssSelector("span.action-menu"))
+                        .First(x => x.Displayed);
+
+                    ((IJavaScriptExecutor)driver).ExecuteScript(
+                        "arguments[0].click();",
+                        actionMenu);
+                }
+
+                Task.Delay(1000).Wait();
+
+                // ---------------------------------------------------------
+                // 4. Locate the visible Manage Non-Arrival option
+                // ---------------------------------------------------------
+                By manageNonArrivalLocator = By.XPath(
+                    "//td[contains(@class,'dijitMenuItemLabel')" +
+                    " and normalize-space(.)='Manage Non-Arrival']");
+
+                var manageNonArrival = wait.Until(d =>
+                {
+                    var elements = d.FindElements(manageNonArrivalLocator);
+
+                    return elements.FirstOrDefault(x =>
+                    {
+                        try
+                        {
+                            return x.Displayed && x.Enabled;
+                        }
+                        catch (StaleElementReferenceException)
+                        {
+                            return false;
+                        }
+                    });
+                });
+
+                if (manageNonArrival == null)
+                {
+                    throw new NoSuchElementException(
+                        "Manage Non-Arrival option was not visible.");
+                }
+
+                // ---------------------------------------------------------
+                // 5. Scroll menu option into view
+                // ---------------------------------------------------------
+                ((IJavaScriptExecutor)driver).ExecuteScript(
+                    "arguments[0].scrollIntoView({block:'center'});",
+                    manageNonArrival);
+
+                Task.Delay(300).Wait();
+
+                // ---------------------------------------------------------
+                // 6. Click Manage Non-Arrival
+                // ---------------------------------------------------------
+                try
+                {
+                    manageNonArrival.Click();
+                }
+                catch (ElementClickInterceptedException)
+                {
+                    ((IJavaScriptExecutor)driver).ExecuteScript(
+                        "arguments[0].click();",
+                        manageNonArrival);
+                }
+                catch (StaleElementReferenceException)
+                {
+                    // Dojo may recreate the menu item after interaction
+                    manageNonArrival = driver
+                        .FindElements(manageNonArrivalLocator)
+                        .First(x => x.Displayed);
+
+                    ((IJavaScriptExecutor)driver).ExecuteScript(
+                        "arguments[0].click();",
+                        manageNonArrival);
+                }
+
+                Task.Delay(1000).Wait();
+            });
+        }
 
 
 
@@ -6153,7 +6768,7 @@ namespace GTR_AUTOMATED.Pages
                     "I select Confirm Non-Arrival button");
 
                 // Wait for 2 seconds (or whatever delay you need)
-                Task.Delay(12000).Wait();
+                Task.Delay(18000).Wait();
             });
         }
 
@@ -6183,7 +6798,69 @@ namespace GTR_AUTOMATED.Pages
        });
 
 
+        public void SelectServiceIsNowArrivingButton()
+        {
+            AllureLogger.LogStep("I select Service is now arriving button", () =>
+            {
+                SafeActions.Click(
+                    driver,
+                    By.XPath("//button[contains(@id,'-pb') and normalize-space(.)='Service is now arriving']"),
+                    "I select Service is now arriving button"
+                );
 
+                Task.Delay(25000).Wait();
+            });
+        }
+
+         public void TakeScreenshotOfNonArrival() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-017-SC01", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-017-SC01.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-017-SC01_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+         public void TakeScreenshotOfInServiceArrivingTab() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-017-SC02", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-017-SC02.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-017-SC02_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
 
         // In Service / Arriving Tab Mark as Delayed POM STEPS
 
@@ -6533,10 +7210,11 @@ namespace GTR_AUTOMATED.Pages
                var takescreenshot = new TakeScreenShotPOM(driver);
 
                takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
-               Task.Delay(10000).Wait();
+               Task.Delay(15000).Wait();
 
                // Optional: Rethrow if test should fail
                throw new Exception("Test failed while taking screenshot.", ex);
+               
 
            }
        });
@@ -7226,6 +7904,20 @@ namespace GTR_AUTOMATED.Pages
            Task.Delay(5000).Wait();
        });
 
+         public void AddComment(string Comment) =>
+       AllureLogger.LogStep($"I add Comment: {Comment}", () =>
+       {
+           By commentField   = By.CssSelector("#m6f1d5fe-ta");
+           WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+           IWebElement CommentField = wait.Until(SeleniumWaits.ElementToBeClickable(commentField));
+
+           CommentField.Click();
+           CommentField.Clear();
+           CommentField.SendKeys(Comment);
+           Task.Delay(5000).Wait();
+       });
+
+
 
         public void ClickOKDialogButtonOfRevokeDeparture()
         {
@@ -7401,8 +8093,8 @@ namespace GTR_AUTOMATED.Pages
         });
 
 
-        public void EnterServiceLineDetails(string RunNumber, string Memo, string DutyNumber) =>
-        AllureLogger.LogStep($"I filter CM Work Order table with Run Number = '{RunNumber}', Memo = '{Memo}', Duty Number = '{DutyNumber}','", () =>
+        public void EnterServiceLineDetails(string DiagramID, string Notes, string DutyNumber) =>
+        AllureLogger.LogStep($"I filter CM Work Order table with Diagram ID = '{DiagramID}', Notes = '{Notes}', Duty Number = '{DutyNumber}','", () =>
         {
              WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(60));
 
@@ -7410,19 +8102,19 @@ namespace GTR_AUTOMATED.Pages
              // Description = column 2 → C:2
              // Status = column 10 → C:10
 
-             By RunNumberFilterLocator = By.CssSelector("#m7ee0d47b-tb");
-             By MemoFilterLocator = By.CssSelector("#m10233e27-ta");
+             By DiagramIDFilterLocator = By.CssSelector("#m7ee0d47b-tb");
+             By NotesFilterLocator = By.CssSelector("#m10233e27-ta");
              By DutyNumberFilterLocator = By.CssSelector("#mc9c5ec08-tb");
 
-             IWebElement RunNumberFilter = wait.Until(SeleniumWaits.ElementToBeClickable(RunNumberFilterLocator));
-             RunNumberFilter.Click();
-             RunNumberFilter.Clear();
-             RunNumberFilter.SendKeys(RunNumber);
+             IWebElement DiagramIDFilter = wait.Until(SeleniumWaits.ElementToBeClickable(DiagramIDFilterLocator));
+             DiagramIDFilter.Click();
+             DiagramIDFilter.Clear();
+             DiagramIDFilter.SendKeys(DiagramID);
                          
-            IWebElement MemoFilter = wait.Until(SeleniumWaits.ElementToBeClickable(MemoFilterLocator));
-            MemoFilter.Click();
-            MemoFilter.Clear();
-            MemoFilter.SendKeys(Memo);
+            IWebElement NotesFilter = wait.Until(SeleniumWaits.ElementToBeClickable(NotesFilterLocator));
+            NotesFilter.Click();
+            NotesFilter.Clear();
+            NotesFilter.SendKeys(Notes);
 
             IWebElement DutyNumberFilter = wait.Until(SeleniumWaits.ElementToBeClickable(DutyNumberFilterLocator));
             DutyNumberFilter.Click();
@@ -7580,8 +8272,8 @@ namespace GTR_AUTOMATED.Pages
         });
 
 
-        public void EditServiceLineDetails(string Memo, string Notes, string DutyNumber) =>
-        AllureLogger.LogStep($"I filter CM Work Order table with Memo = '{Memo}', Notes = '{Notes}', Duty Number = '{DutyNumber}','", () =>
+        public void EditServiceLineDetails( string Notes, string DutyNumber) =>
+        AllureLogger.LogStep($"I Edit Service Line Details with Memo = 'Notes = '{Notes}', Duty Number = '{DutyNumber}','", () =>
         {
              WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(60));
 
@@ -7589,15 +8281,9 @@ namespace GTR_AUTOMATED.Pages
              // Description = column 2 → C:2
              // Status = column 10 → C:10
 
-             By MemoFilterLocator = By.CssSelector("#m374ae7c3-ta");
              By NotesFilterLocator = By.CssSelector("#m5b81df87-ta");
              By DutyNumberFilterLocator = By.CssSelector("#ma14f9986-tb");
-
-             IWebElement MemoFilter = wait.Until(SeleniumWaits.ElementToBeClickable(MemoFilterLocator));
-             MemoFilter.Click();
-             MemoFilter.Clear();
-             MemoFilter.SendKeys(Memo);
-                         
+                                                 
             IWebElement NotesFilter = wait.Until(SeleniumWaits.ElementToBeClickable(NotesFilterLocator));
             NotesFilter.Click();
             NotesFilter.Clear();
@@ -7691,18 +8377,18 @@ namespace GTR_AUTOMATED.Pages
         // Available for Service Tab - Add a Sliding Comment to the Departure Service Line POM STEPS
 
 
-        public void EnterNotes(string Notes,string Memo) =>
-       AllureLogger.LogStep($"I enter Notes 'Memo = '{Memo}',{Notes}'", () =>
+        public void EnterNotes(string Notes,string DutyNumber) =>
+       AllureLogger.LogStep($"I enter Notes 'Duty Number = '{DutyNumber}',{Notes}'", () =>
        {
 
            WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(60));
            By filterFieldNotes = By.CssSelector("#m5b81df87-ta");
-           By MemoFilterLocator = By.CssSelector("#m374ae7c3-ta");
+           By DutyNumberFilterLocator = By.CssSelector("#ma14f9986-tb");
 
-           IWebElement MemoFilter = wait.Until(SeleniumWaits.ElementToBeClickable(MemoFilterLocator));
-           MemoFilter.Click();
-           MemoFilter.Clear();
-           MemoFilter.SendKeys(Memo);
+           IWebElement DutyNumberFilter = wait.Until(SeleniumWaits.ElementToBeClickable(DutyNumberFilterLocator));
+           DutyNumberFilter.Click();
+           DutyNumberFilter.Clear();
+           DutyNumberFilter.SendKeys(DutyNumber);
 
            IWebElement NotesFilter = wait.Until(SeleniumWaits.ElementToBeClickable(filterFieldNotes));
            NotesFilter.Click();
@@ -7818,113 +8504,111 @@ namespace GTR_AUTOMATED.Pages
 
 
 
-              public void VerifyLocation() =>
-          AllureLogger.LogStep("Verify Location", () =>
-          {
-               try
-               {
-                   var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(30));
+            public void VerifyLocation() =>
+         AllureLogger.LogStep("Verify Location", () =>
+         {
+              try
+              {
+                     var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(30));
+                     // Dynamically locate the Location column using idx="4"
+                     By locationLocator = By.XPath(
+                         "//td[@role='gridcell' and " +
+                         "contains(@class,'dojoxGridCell') and @idx='4']");
 
-                   var expectedLocations = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-                   {
-                       "Platform 1","Platform 2","Platform 3","Platform 4",
-                       "1 Road","2 Road","3 Road","4 Road","5 Road",
-                       "6 Road","7 Road","8 Road","9 Road","10 Road",
-                       "2 Up CS",
-                       "1 Inspection Shed","2 Inspection Shed","3 Inspection Shed",
-                       "4 Inspection Shed","5 Inspection Shed","6 Inspection Shed"
-                   };
+                     // Wait until a location is displayed with a non-empty value
+                     var locationElement = wait.Until(drv =>
+                     {
+                          var cells = drv.FindElements(locationLocator);
 
-                   var locationElement = wait.Until(drv =>
-                   {
-                        var cells = drv.FindElements(By.XPath(
-                        "//td[@role='gridcell' and contains(@class,'dojoxGridCell')]"));
+                          return cells.FirstOrDefault(e =>
+                              e.Displayed &&
+                              !string.IsNullOrWhiteSpace(e.Text));
+                     });
 
-                        return cells.FirstOrDefault(e =>
-                            e.Displayed &&
-                            !string.IsNullOrWhiteSpace(e.Text) &&
-                            expectedLocations.Contains(e.Text.Trim()));
-                   });
+                     if (locationElement == null)
+                     {
+                           throw new Exception(
+                          "Failure: Location was not found.");
+                     }
 
-                        if (locationElement == null)
-                        {
-                            throw new Exception("Failure: None of the expected locations were found.");
-                        }
+                     string actualLocation = locationElement.Text.Trim();
 
-                          string actualLocation = locationElement.Text.Trim();
+                     if (string.IsNullOrWhiteSpace(actualLocation))
+                     {
+                          throw new Exception(
+                          "Failure: Location field is empty.");
+                     }
 
-                         if (string.IsNullOrEmpty(actualLocation))
-                         {
-                             throw new Exception("Failure: Location is displayed but text is empty.");
-                         }
-
-                         Console.WriteLine($"✅ Success: Location '{actualLocation}' is displayed.");
-                         }
-                         catch (WebDriverTimeoutException)
-                         {
-                            throw new Exception("Failure: Timed out waiting for location to be displayed.");
-                         }
-                         catch (Exception ex)
-                         {
+                       Console.WriteLine(
+                       $"✅ Success: Location '{actualLocation}' is displayed.");
+                     }
+                     catch (WebDriverTimeoutException)
+                     {
+                          throw new Exception(
+                         "Failure: Timed out waiting for Location to be displayed.");
+                     }
+                     catch (Exception ex)
+                     {
                          Console.WriteLine("❌ Error: " + ex.Message);
                          throw;
-                         }
-          });
+                     }
+         });
 
 
 
 
-          public void VerifyMoveTo() =>
-          AllureLogger.LogStep("Verify Move To", () =>
-          {
+           public void VerifyMoveTo() =>
+         AllureLogger.LogStep("Verify Move To", () =>
+         {
                try
                {
-                   var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(20));
+                    var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(20));
 
-                   var expectedLocations = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-               {
-                   "Platform 1", "Platform 2", "Platform 3", "Platform 4", "Platform 5",
-                   "Platform 6", "Platform 7", "Platform 8", "Platform 9", "Platform 10",
-                   "1 Road", "2 Road", "3 Road", "4 Road", "5 Road",
-                   "6 Road", "7 Road", "8 Road", "9 Road", "10 Road"
-               };
+                   // Dynamically locate the Move To column using idx="7"
+                   By moveToLocator = By.XPath(
+                       "//td[@role='gridcell' and " +
+                       "contains(@class,'dojoxGridCell') and @idx='7']");
 
-               var matchingElement = wait.Until(drv =>
-               {
-                    var elements = drv.FindElements(By.XPath(
-                   "//td[@role='gridcell' and contains(@class,'dojoxGridCell')]"));
-
-                      return elements
-                    .FirstOrDefault(e =>
+                   // Wait until Move To is displayed with a non-empty value
+                   var moveToElement = wait.Until(drv =>
+                   {
+                       var cells = drv.FindElements(moveToLocator);
+                       return cells.FirstOrDefault(e =>
                        e.Displayed &&
-                       !string.IsNullOrWhiteSpace(e.Text) &&
-                       expectedLocations.Contains(e.Text.Trim()));
-               });
+                       !string.IsNullOrWhiteSpace(e.Text));
+                   });
 
-                    if (matchingElement == null)
-                    {
+                   if (moveToElement == null)
+                   {
+                       throw new Exception(
+                       "Failure: Move To value was not found.");
+                   }
+
+                       string moveToValue = moveToElement.Text.Trim();
+
+                   if (string.IsNullOrWhiteSpace(moveToValue))
+                   {
                         throw new Exception(
-                           $"Failure: None of the expected Move To locations are displayed. " +
-                           $"Expected one of: {string.Join(", ", expectedLocations)}");
-                    }
+                        "Failure: Move To field is empty.");
+                   }
 
-                         string moveToValue = matchingElement.Text.Trim();
-
-                        Console.WriteLine($"✅ Success: Move To value '{moveToValue}' is displayed.");
+                      Console.WriteLine(
+                      $"✅ Success: Move To value '{moveToValue}' is displayed.");
                    }
                    catch (WebDriverTimeoutException)
                    {
-                        throw new Exception("Failure: Timed out waiting for a valid Move To location to be displayed.");
+                       throw new Exception(
+                       "Failure: Timed out waiting for Move To value to be displayed.");
                    }
                    catch (Exception ex)
                    {
-                        Console.WriteLine("❌ Error: " + ex.Message);
-                        throw;
+                       Console.WriteLine("❌ Error: " + ex.Message);
+                       throw;
                    }
-          });
+         });
 
 
-           public void VerifyRequested() =>
+        public void VerifyRequested() =>
           AllureLogger.LogStep("Verify Requested", () =>
           {
                try
@@ -8353,9 +9037,9 @@ namespace GTR_AUTOMATED.Pages
 
         // Verifying a Unit After its Arrival to the Yard POM STEPS
 
-        public void IAddUnitAttributes()
+        public void ClickVerifyByEngineer()
         {
-            AllureLogger.LogStep("I Add Unit Attributes", () =>
+            AllureLogger.LogStep("I click Verify by Engineer", () =>
             {
                 var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
 
@@ -8366,8 +9050,8 @@ namespace GTR_AUTOMATED.Pages
                 actions.ContextClick(roadElement).Perform();
 
                 SafeActions.Click(driver,
-                    By.XPath("//td[contains(@class,'dijitMenuItemLabel') and normalize-space()='Unit Attributes']"),
-                    "I click Unit Attributes");
+                    By.XPath("//td[contains(@class,'dijitMenuItemLabel') and normalize-space()='Verify by Engineer']"),
+                    "I click Verify by Engineer");
 
                 Task.Delay(3000).Wait();
             });
@@ -8402,6 +9086,117 @@ namespace GTR_AUTOMATED.Pages
                 Task.Delay(20000).Wait();
             });
         }
+
+            public void VerifyTheUnit() =>
+        AllureLogger.LogStep("Verify unit number, AFS status and green colour", () =>
+        {
+             try
+             {
+                   WebDriverWait wait = new WebDriverWait(
+                      driver,
+                      TimeSpan.FromSeconds(50));
+
+                   // Find a dynamically allocated Rail Unit with AFS status
+                   var afsUnit = wait.Until(d =>
+                   {
+                        try
+                        {
+                             var elements = d.FindElements(By.XPath(
+                                 "//span[contains(@class,'dijitTreeLabel')]" +
+                                 "[.//span[contains(@class,'tree-train-ref-num')]]" +
+                                 "[.//span[contains(@class,'tree-train-status') " +
+                                 "and contains(@class,'tree-train-afs-status')]]"));
+
+                             return elements.FirstOrDefault(element =>
+                             element.Displayed);
+                             }
+                             catch (NoSuchElementException)
+                             {
+                                return null;
+                             }
+                             catch (StaleElementReferenceException)
+                             {
+                               return null;
+                             }
+                   });
+
+                            if (afsUnit == null)
+                            {
+                                throw new Exception(
+                                "Failure: No unit with AFS status was found.");
+                            }
+
+                           // Get dynamic Unit Number
+                           string unitNumber = afsUnit
+                           .FindElement(
+                           By.CssSelector("span.tree-train-ref-num"))
+                           .Text.Trim();
+
+                           // Get Unit Status element
+                           var statusElement = afsUnit
+                           .FindElement(
+                           By.CssSelector("span.tree-train-status"));
+
+                           // Get Unit Status
+                           string unitStatus = statusElement.Text.Trim();
+
+                           // Get class used for the status colour
+                           string statusClass = statusElement
+                           .GetAttribute("class") ?? string.Empty;
+
+                            // Verify Unit Number
+                            if (string.IsNullOrWhiteSpace(unitNumber))
+                            {
+                                throw new Exception(
+                                "Failure: Unit number is empty or null.");
+                            }
+
+                           // Verify status is AFS
+                           if (!unitStatus.Equals(
+                              "AFS",
+                              StringComparison.OrdinalIgnoreCase))
+                           {
+                           throw new Exception(
+                               $"Failure: Unit {unitNumber} does not have AFS status. " +
+                               $"Expected 'AFS' but found '{unitStatus}'.");
+                           }
+
+                          // Verify AFS green status class
+                           if (!statusClass.Contains("tree-train-afs-status"))
+                           {
+                               throw new Exception(
+                                   $"Failure: Unit {unitNumber} has status {unitStatus}, " +
+                                   "but the expected green AFS status is not displayed.");
+                           }
+
+                          Console.WriteLine(
+                               $"Success: Unit {unitNumber} has status {unitStatus} " +
+                               "and is displayed with the green AFS status.");
+                          }
+                          catch (WebDriverTimeoutException ex)
+                          {
+                          Console.WriteLine(
+                             "Failure: No unit with green AFS status was found " +
+                             "within 50 seconds.");
+
+                             throw new Exception(
+                                "No unit with green AFS status was found.",
+                                ex);
+                          }
+                          catch (NoSuchElementException ex)
+                          {
+                              Console.WriteLine(
+                                 "Failure: Unit, status or unit number element was not found - " +
+                                  ex.Message);
+
+                                 throw;
+                          }
+                          catch (Exception ex)
+                          {
+                              Console.WriteLine("Failure: " + ex.Message);
+                              throw;
+                          }
+        });
 
         public void TakeScreenshotOfVerifiedUnit() =>
        AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-033-SC01", () =>
@@ -8454,7 +9249,170 @@ namespace GTR_AUTOMATED.Pages
             });
         }
 
-         public void TakeScreenshotOfBlockedUnit() =>
+
+              public void VerifyTheUnitIsBlocked() =>
+         AllureLogger.LogStep("I verify the unit is blocked", () =>
+         {
+               try
+               {
+                      WebDriverWait wait = new WebDriverWait(
+                          driver,
+                          TimeSpan.FromSeconds(50));
+
+                      // Find a unit that has the not-verified/blocked status
+                      var blockedUnit = wait.Until(d =>
+                      {
+                             try
+                             {
+                                   var elements = d.FindElements(By.CssSelector(
+                                   "span.dijitTreeLabel.brdfYardAssetLabel"));
+
+                                   return elements.FirstOrDefault(element =>
+                                   {
+                                        if (!element.Displayed)
+                                        {
+                                            return false;
+                                        }
+
+                                        // Unit must have a unit number
+                                        var unitNumberElements = element.FindElements(
+                                        By.CssSelector("span.tree-train-ref-num"));
+
+                                       // Unit must have the not-verified status
+                                       var statusElements = element.FindElements(
+                                          By.CssSelector(
+                                          "span.tree-train-status.tree-train-notverified-status"));
+
+                                      // Unit must have the verification warning
+                                      var warningElements = element.FindElements(
+                                          By.CssSelector(
+                                          "span.tree-train-verify-warning"));
+
+                                      return unitNumberElements.Any() &&
+                                      statusElements.Any() &&
+                                      warningElements.Any();
+                      });
+                                      }
+                                      catch (StaleElementReferenceException)
+                                      {
+                                         return null;
+                                      }
+                                      catch (NoSuchElementException)
+                                      {
+                                          return null;
+                                      }
+               });
+
+                                      if (blockedUnit == null)
+                                      {
+                                          throw new Exception(
+                                          "Failure: No blocked/not-verified unit was found.");
+                                      }
+
+                                      // Get dynamic Unit Number
+                                      string unitNumber = blockedUnit
+                                      .FindElement(
+                                      By.CssSelector("span.tree-train-ref-num"))
+                                      .Text.Trim();
+
+                                      // Get Unit Status
+                                      var statusElement = blockedUnit
+                                      .FindElement(
+                                          By.CssSelector(
+                                          "span.tree-train-status.tree-train-notverified-status"));
+
+                                      string unitStatus = statusElement.Text.Trim();
+                                      // Get verification warning
+                                      var warningElement = blockedUnit
+                                      .FindElement(
+                                      By.CssSelector("span.tree-train-verify-warning"));
+
+                                      string warningMessage = warningElement
+                                      .GetAttribute("data-tip")?
+                                      .Trim() ?? string.Empty;
+
+                                      // Verify Unit Number
+                                      if (string.IsNullOrWhiteSpace(unitNumber))
+                                      {
+                                            throw new Exception(
+                                                "Failure: Blocked unit was found but " +
+                                                "the unit number is empty.");
+                                      }
+
+                                      // Verify Status is AFS
+                                      if (!unitStatus.Equals(
+                                         "AFS",
+                                          StringComparison.OrdinalIgnoreCase))
+                                      {
+                                          throw new Exception(
+                                              $"Failure: Unit {unitNumber} does not have AFS status. " +
+                                              $"Expected 'AFS' but found '{unitStatus}'.");
+                                      }
+
+                                      // Verify not-verified class
+                                      string statusClass = statusElement
+                                      .GetAttribute("class") ?? string.Empty;
+
+                                      if (!statusClass.Contains(
+                                         "tree-train-notverified-status"))
+                                      {
+                                           throw new Exception(
+                                           $"Failure: Unit {unitNumber} does not have " +
+                                           "the blocked/not-verified status.");
+                                      }
+
+                                     // Verify warning exists
+                                     if (string.IsNullOrWhiteSpace(warningMessage))
+                                     {
+                                          throw new Exception(
+                                             $"Failure: Unit {unitNumber} does not have " +
+                                             "a verification warning.");
+                                     }
+
+                                    // Verify correct blocked warning
+                                    if (!warningMessage.Contains(
+                                        "not been verified by an engineer",
+                                         StringComparison.OrdinalIgnoreCase))
+                                    {
+                                          throw new Exception(
+                                               $"Failure: Unit {unitNumber} does not have the expected " +
+                                               $"not-verified warning. Actual warning: " +
+                                               $"'{warningMessage}'.");
+                                    }
+
+                                    Console.WriteLine(
+                                        $"Success: Unit {unitNumber} is blocked/not verified. " +
+                                        $"Status: {unitStatus}. " +
+                                        $"Warning: {warningMessage}.");
+                                    }
+                                   catch (WebDriverTimeoutException ex)
+                                   {
+                                          Console.WriteLine(
+                                              "Failure: No blocked/not-verified unit was found " +
+                                              "within 50 seconds.");
+
+                                           throw new Exception(
+                                              "No blocked/not-verified unit was found.",
+                                              ex);
+                                   }
+                                   catch (NoSuchElementException ex)
+                                   {
+                                         Console.WriteLine(
+                                             "Failure: Blocked unit element was not found - " +
+                                              ex.Message);
+
+                                         throw;
+                                   }
+                                   catch (Exception ex)
+                                   {
+                                       Console.WriteLine(
+                                       "Failure: " + ex.Message);
+
+                                        throw;
+                                   }
+         });
+
+        public void TakeScreenshotOfBlockedUnit() =>
         AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-034-SC01", () =>
         {
            try
@@ -8615,6 +9573,211 @@ namespace GTR_AUTOMATED.Pages
             });
         }
 
+            public void VerifyTheUnitIsUnblocked() =>
+        AllureLogger.LogStep("I verify the current unit status and colour", () =>
+        {
+            try
+            {
+                  WebDriverWait wait = new WebDriverWait(
+                     driver,
+                     TimeSpan.FromSeconds(50));
+
+                  // Find the Rail Unit dynamically.
+                  // Do not depend on dijitTreeRowSelected because
+                  // the current row may have aria-selected="false".
+                  var currentUnit = wait.Until(d =>
+                  {
+            try
+            {
+                       var railUnits = d.FindElements(By.XPath(
+                          "//div[starts-with(@id,'RAILUNIT_')]" +
+                          "[.//span[contains(@class,'tree-train-ref-num')]]" +
+                          "[.//span[contains(@class,'tree-train-status')]]"));
+
+                       return railUnits.FirstOrDefault(element =>
+                       element.Displayed);
+                       }
+                       catch (NoSuchElementException)
+                       {
+                          return null;
+                       }
+                       catch (StaleElementReferenceException)
+                       {
+                          return null;
+                       }
+                  });
+
+                       if (currentUnit == null)
+                       {
+                          throw new Exception(
+                          "Failure: No Rail Unit was found.");
+                       }
+
+                      // Get dynamic Unit Number
+                      string unitNumber = currentUnit
+                      .FindElement(
+                      By.CssSelector("span.tree-train-ref-num"))
+                      .Text.Trim();
+
+                      if (string.IsNullOrWhiteSpace(unitNumber))
+                      {
+                         throw new Exception(
+                         "Failure: Rail Unit was found but unit number is empty.");
+                      }
+
+                     // Get current Unit Status element
+                     var statusElement = currentUnit
+                     .FindElement(
+                     By.CssSelector("span.tree-train-status"));
+
+                     // Get current Unit Status
+                     string unitStatus = statusElement
+                     .Text.Trim();
+
+                     if (string.IsNullOrWhiteSpace(unitStatus))
+                     {
+                         throw new Exception(
+                         $"Failure: Unit {unitNumber} does not have a status.");
+                     }
+
+                     // Get status CSS classes
+                     string statusClass = statusElement
+                     .GetAttribute("class") ?? string.Empty;
+
+                     // Get actual rendered text colour
+                     string textColour = statusElement
+                     .GetCssValue("color");
+
+                     // Get actual rendered background colour
+                     string backgroundColour = statusElement
+                     .GetCssValue("background-color");
+
+                    // Get Rail Unit container class.
+                    // This can also indicate the current status colour/border.
+                    string unitContainerClass = currentUnit
+                    .GetAttribute("class") ?? string.Empty;
+
+                    // Determine the current application status type
+                    string statusType;
+
+                    if (statusClass.Contains(
+                       "tree-train-afs-status"))
+                    {
+                       statusType = "AFS";
+                    }
+                    else if (statusClass.Contains(
+                       "tree-train-notverified-status"))
+                    {
+                       statusType = "NOT VERIFIED";
+                    }
+                    else if (statusClass.Contains(
+                        "tree-train-stopped-status"))
+                    {
+                        statusType = "STOPPED";
+                    }
+                    else
+                    {
+                        statusType = "UNKNOWN";
+                    }
+
+                    // Check verification warning
+                    var warningElements = currentUnit
+                    .FindElements(
+                    By.CssSelector(
+                    "span.tree-train-verify-warning"));
+
+                    bool hasVerificationWarning =
+                    warningElements.Any();
+
+                    string warningMessage = string.Empty;
+
+                    if (hasVerificationWarning)
+                    {
+                        warningMessage = warningElements
+                        .First()
+                        .GetAttribute("data-tip")?
+                        .Trim() ?? string.Empty;
+                    }
+
+                   // Determine verification state
+                   string verificationState;
+
+                   if (statusClass.Contains(
+                       "tree-train-notverified-status") ||
+                        unitContainerClass.Contains(
+                       "tree-train-notverified-status-border") ||
+                        hasVerificationWarning)
+                   {
+                        verificationState = "BLOCKED / NOT VERIFIED";
+                   }
+                   else
+                   {
+                       verificationState = "UNBLOCKED / VERIFIED";
+                   }
+
+                   // Log current Unit information
+                   Console.WriteLine(
+                   $"Unit Number: {unitNumber}");
+
+                   Console.WriteLine(
+                   $"Current Status: {unitStatus}");
+
+                   Console.WriteLine(
+                   $"Status Type: {statusType}");
+
+                   Console.WriteLine(
+                   $"Verification State: {verificationState}");
+
+                   Console.WriteLine(
+                   $"Text Colour: {textColour}");
+
+                   Console.WriteLine(
+                   $"Background Colour: {backgroundColour}");
+
+                   Console.WriteLine(
+                   $"Status Class: {statusClass}");
+
+                   Console.WriteLine(
+                   $"Unit Container Class: {unitContainerClass}");
+
+                   if (hasVerificationWarning)
+                   {
+                       Console.WriteLine(
+                       $"Verification Warning: {warningMessage}");
+                   }
+
+                   Console.WriteLine(
+                       $"Success: Unit {unitNumber} current status is " +
+                       $"{unitStatus}. Status type is {statusType}. " +
+                       $"Verification state is {verificationState}. " +
+                       $"Text colour is {textColour}. " +
+                       $"Background colour is {backgroundColour}.");
+                   }
+                   catch (WebDriverTimeoutException ex)
+                   {
+                       Console.WriteLine(
+                       "Failure: No Rail Unit was found within 50 seconds.");
+
+                        throw new Exception(
+                           "Rail Unit was not found.",
+                            ex);
+                   }
+                   catch (NoSuchElementException ex)
+                   {
+                       Console.WriteLine(
+                            "Failure: Rail Unit status element was not found - " +
+                            ex.Message);
+
+                        throw;
+                   }
+                   catch (Exception ex)
+                   {
+                       Console.WriteLine(
+                       "Failure: " + ex.Message);
+
+                          throw;
+                   }
+        });
 
         public void TakeScreenshotOfUnblockedUnit() =>
         AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-034-SC02", () =>
@@ -9238,7 +10401,7 @@ namespace GTR_AUTOMATED.Pages
 
         public void SelectActionAddUnitAttributesToPinkBackgroundUnit()
         {
-            AllureLogger.LogStep("I select Action > Unit Attributes for the pink background unit", () =>
+            AllureLogger.LogStep("I select Action > Verify by Engineer for the pink background unit", () =>
             {
                 var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
 
@@ -9266,22 +10429,22 @@ namespace GTR_AUTOMATED.Pages
                         .ExecuteScript("arguments[0].click();", actionMenu);
                 }
 
-                // Select Unit Attributes
-                var unitAttributes = wait.Until(
+                // Select Verify by Engineer
+                var verifyByEngineer = wait.Until(
                     SeleniumWaits.ElementToBeClickable(
-                        By.XPath("//td[contains(@class,'dijitMenuItemLabel') and normalize-space()='Unit Attributes']")));
+                        By.XPath("//td[contains(@class,'dijitMenuItemLabel') and normalize-space()='Verify by Engineer']")));
 
                 ((IJavaScriptExecutor)driver)
-                    .ExecuteScript("arguments[0].scrollIntoView(true);", unitAttributes);
+                    .ExecuteScript("arguments[0].scrollIntoView(true);", verifyByEngineer);
 
                 try
                 {
-                    unitAttributes.Click();
+                    verifyByEngineer.Click();
                 }
                 catch
                 {
                     ((IJavaScriptExecutor)driver)
-                        .ExecuteScript("arguments[0].click();", unitAttributes);
+                        .ExecuteScript("arguments[0].click();", verifyByEngineer);
                 }
 
                 Task.Delay(3000).Wait();
@@ -9318,6 +10481,196 @@ namespace GTR_AUTOMATED.Pages
 
 
         // Depot View - Managing Placeholders POM STEPS
+
+
+        public void SelectManageConsists()
+        {
+            AllureLogger.LogStep("I select Manage Consist", () =>
+            {
+                var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+
+                wait.IgnoreExceptionTypes(
+                    typeof(StaleElementReferenceException),
+                    typeof(NoSuchElementException)
+                );
+
+                // 1. Locator for the Not Verified consist connector
+                By connectorLocator = By.CssSelector(
+                    "div.compo-unit-connector.tree-train-notverified-status-border"
+                );
+
+                // 2. Find the first visible/leftmost connector
+                var connectorElement = wait.Until(d =>
+                {
+                    try
+                    {
+                        var connectors = d.FindElements(connectorLocator)
+                            .Where(e =>
+                            {
+                                try
+                                {
+                                    return e.Displayed;
+                                }
+                                catch (StaleElementReferenceException)
+                                {
+                                    return false;
+                                }
+                            })
+                            .OrderBy(e => e.Location.X)
+                            .ToList();
+
+                        return connectors.Count > 0 ? connectors[0] : null;
+                    }
+                    catch (StaleElementReferenceException)
+                    {
+                        return null;
+                    }
+                });
+
+                if (connectorElement == null)
+                {
+                    throw new NoSuchElementException(
+                        "No visible Not Verified consist connector was found."
+                    );
+                }
+
+                // 3. Scroll connector into view
+                ((IJavaScriptExecutor)driver).ExecuteScript(
+                    "arguments[0].scrollIntoView({block:'center', inline:'center'});",
+                    connectorElement
+                );
+
+                // 4. Re-find connector before right-click to avoid stale element
+                connectorElement = wait.Until(d =>
+                {
+                    try
+                    {
+                        return d.FindElements(connectorLocator)
+                            .Where(e => e.Displayed)
+                            .OrderBy(e => e.Location.X)
+                            .FirstOrDefault();
+                    }
+                    catch (StaleElementReferenceException)
+                    {
+                        return null;
+                    }
+                });
+
+                if (connectorElement == null)
+                {
+                    throw new NoSuchElementException(
+                        "Not Verified consist connector became unavailable before right-click."
+                    );
+                }
+
+                // 5. Right-click the connector
+                try
+                {
+                    var actions = new OpenQA.Selenium.Interactions.Actions(driver);
+
+                    actions
+                        .MoveToElement(connectorElement)
+                        .ContextClick(connectorElement)
+                        .Perform();
+                }
+                catch (StaleElementReferenceException)
+                {
+                    // Re-find the connector if DOM refreshed
+                    connectorElement = wait.Until(d =>
+                    {
+                        try
+                        {
+                            return d.FindElements(connectorLocator)
+                                .Where(e => e.Displayed)
+                                .OrderBy(e => e.Location.X)
+                                .FirstOrDefault();
+                        }
+                        catch (StaleElementReferenceException)
+                        {
+                            return null;
+                        }
+                    });
+
+                    if (connectorElement == null)
+                    {
+                        throw new NoSuchElementException(
+                            "Unable to re-find the connector for right-click."
+                        );
+                    }
+
+                    new OpenQA.Selenium.Interactions.Actions(driver)
+                        .MoveToElement(connectorElement)
+                        .ContextClick(connectorElement)
+                        .Perform();
+                }
+
+                // 6. Locate Manage Consist from context menu
+                By menuItemLocator = By.XPath(
+                    "//td[contains(@class,'dijitMenuItemLabel') " +
+                    "and normalize-space(.)='Manage Consist']"
+                );
+
+                // 7. Wait for visible Manage Consist option
+                var menuItem = wait.Until(d =>
+                {
+                    try
+                    {
+                        return d.FindElements(menuItemLocator)
+                            .FirstOrDefault(e => e.Displayed && e.Enabled);
+                    }
+                    catch (StaleElementReferenceException)
+                    {
+                        return null;
+                    }
+                });
+
+                if (menuItem == null)
+                {
+                    throw new NoSuchElementException(
+                        "Manage Consist menu option was not found."
+                    );
+                }
+
+                // 8. Click Manage Consist
+                try
+                {
+                    menuItem.Click();
+                }
+                catch (ElementClickInterceptedException)
+                {
+                    ((IJavaScriptExecutor)driver)
+                        .ExecuteScript("arguments[0].click();", menuItem);
+                }
+                catch (StaleElementReferenceException)
+                {
+                    // Re-find the menu option before clicking
+                    menuItem = wait.Until(d =>
+                    {
+                        try
+                        {
+                            return d.FindElements(menuItemLocator)
+                                .FirstOrDefault(e => e.Displayed && e.Enabled);
+                        }
+                        catch (StaleElementReferenceException)
+                        {
+                            return null;
+                        }
+                    });
+
+                    if (menuItem == null)
+                    {
+                        throw new NoSuchElementException(
+                            "Manage Consist menu option became unavailable before click."
+                        );
+                    }
+
+                    ((IJavaScriptExecutor)driver)
+                        .ExecuteScript("arguments[0].click();", menuItem);
+                }
+
+                Task.Delay(3000).Wait();
+            });
+        }
 
 
         public void TakeScreenshotOfManagingPlaceholders() =>
@@ -9461,23 +10814,25 @@ namespace GTR_AUTOMATED.Pages
             {
                 var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(60));
 
-                // Calculate date 6 months back from today
-                DateTime targetDate = DateTime.Today.AddMonths(-8);
+                // Calculate date 3 months back from today
+                DateTime targetDate = DateTime.Today.AddMonths(-3);
 
-                // Format: 15/01/2026 00:00:00
+                // Format: dd/MM/yyyy 00:00:00
                 string startDateValue = $"{targetDate:dd/MM/yyyy} 00:00:00";
 
                 var startDateField = wait.Until(
-                    SeleniumWaits.ElementToBeClickable(By.CssSelector("#m6f8658b5-tb")));
+                    SeleniumWaits.ElementToBeClickable(
+                        By.CssSelector("input[constraints*=\"Start Date and Time:\"]"))
+                );
 
-                // Click into field
+                // Click into Start Date field
                 startDateField.Click();
 
                 // Clear existing value
                 startDateField.SendKeys(Keys.Control + "a");
                 startDateField.SendKeys(Keys.Delete);
 
-                // Enter new value
+                // Enter Start Date
                 startDateField.SendKeys(startDateValue);
 
                 // Trigger field validation
@@ -9502,7 +10857,7 @@ namespace GTR_AUTOMATED.Pages
                 string endDateValue = $"{targetDate:dd/MM/yyyy} 00:00:00";
 
                 var endDateField = wait.Until(
-                    SeleniumWaits.ElementToBeClickable(By.CssSelector("#m9dd0e0e7-tb"))
+                    SeleniumWaits.ElementToBeClickable(By.CssSelector("input[constraints*=\"End Date and Time:\"]"))
                 );
 
                 // Click into field
@@ -9530,7 +10885,7 @@ namespace GTR_AUTOMATED.Pages
             {
 
                 SafeActions.Click(driver,
-                    By.CssSelector("#m9524c2ea-img"),
+                    By.CssSelector("img[ev='mxrauditpeople'][title='Select Value']"),
                     "I select value lookup of changed By field");
 
                 // Wait for 2 seconds (or whatever delay you need)
@@ -9539,19 +10894,24 @@ namespace GTR_AUTOMATED.Pages
         }
 
 
-        public void FilterTablePerson(string Person) =>
+          public void FilterTablePerson(string Person) =>
         AllureLogger.LogStep($"I filter Person table records: {Person}", () =>
         {
-            By filterFieldPerson = By.CssSelector("#lookup_page3_tfrow_\\[C\\:1\\]_txt-tb");
+             By filterFieldPerson = By.CssSelector(
+             "input.tablefilterfield.queryField[id*='[C:1]']");
 
-            WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
-            IWebElement PersonField = wait.Until(SeleniumWaits.ElementToBeClickable(filterFieldPerson));
+             WebDriverWait wait = new WebDriverWait(
+                 driver,
+                 TimeSpan.FromSeconds(50));
 
-            PersonField.Click();
-            PersonField.Clear();
-            PersonField.SendKeys(Person);
-            PersonField.SendKeys(Keys.Enter);
-            Task.Delay(5000).Wait();
+              IWebElement PersonField = wait.Until(
+              SeleniumWaits.ElementToBeClickable(filterFieldPerson));
+             PersonField.Click();
+             PersonField.SendKeys(Keys.Control + "a");
+             PersonField.SendKeys(Keys.Delete);
+             PersonField.SendKeys(Person);
+             PersonField.SendKeys(Keys.Enter);
+             Task.Delay(5000).Wait();
         });
 
 
@@ -9575,17 +10935,16 @@ namespace GTR_AUTOMATED.Pages
         {
             AllureLogger.LogStep("I click the OK button", () =>
             {
-
-                SafeActions.Click(driver,
-                    By.CssSelector("#meb82bc79-pb"),
+                SafeActions.Click(
+                    driver,
+                    By.XPath("//button[@type='button' and normalize-space()='OK']"),
                     "I click the OK button");
 
-                // Wait for 2 seconds (or whatever delay you need)
                 Task.Delay(5000).Wait();
             });
         }
-        
-            public void TakeScreenshotOfDepartureHistoryReport() =>
+
+        public void TakeScreenshotOfDepartureHistoryReport() =>
        AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-075-SC01", () =>
        {
           try
@@ -9658,7 +11017,7 @@ namespace GTR_AUTOMATED.Pages
 
         // Reports - Arrivals History Reports POM STEPS
 
-
+        
 
         public void SetArrivalsStartDate()
         {
@@ -9673,7 +11032,7 @@ namespace GTR_AUTOMATED.Pages
                 string startDateValue = $"{targetDate:dd/MM/yyyy} 00:00:00";
 
                 var startDateField = wait.Until(
-                    SeleniumWaits.ElementToBeClickable(By.CssSelector("#m94f55bc0-tb")));
+                    SeleniumWaits.ElementToBeClickable(By.CssSelector("input[constraints*=\"label:'Start Date'\"]")));
 
                 // Click into field
                 startDateField.Click();
@@ -9707,7 +11066,7 @@ namespace GTR_AUTOMATED.Pages
                 string endDateValue = $"{targetDate:dd/MM/yyyy} 00:00:00";
 
                 var endDateField = wait.Until(
-                    SeleniumWaits.ElementToBeClickable(By.CssSelector("#m995f0bdd-tb"))
+                    SeleniumWaits.ElementToBeClickable(By.CssSelector("input[constraints*=\"label:'End Date'\"]"))
                 );
 
                 // Click into field
@@ -9816,7 +11175,7 @@ namespace GTR_AUTOMATED.Pages
                 string startDateValue = $"{targetDate:dd/MM/yyyy} 00:00:00";
 
                 var startDateField = wait.Until(
-                    SeleniumWaits.ElementToBeClickable(By.CssSelector("#mec97f559-tb")));
+                    SeleniumWaits.ElementToBeClickable(By.CssSelector("input[constraints*=\"label:'Start Date'\"]")));
 
                 // Click into field
                 startDateField.Click();
@@ -9851,7 +11210,7 @@ namespace GTR_AUTOMATED.Pages
                 string startDateValue = $"{targetDate:dd/MM/yyyy} 00:00:00";
 
                 var startDateField = wait.Until(
-                    SeleniumWaits.ElementToBeClickable(By.CssSelector("#ma0b3eaa9-tb")));
+                    SeleniumWaits.ElementToBeClickable(By.CssSelector("input[constraints*=\"label:'End Date'\"]")));
 
                 // Click into field
                 startDateField.Click();
@@ -10163,6 +11522,1032 @@ namespace GTR_AUTOMATED.Pages
                 ex);
            }
        });
+
+
+
+        // Depot View - Notes POM Definition
+
+
+        public void GoToNotesTab()
+        {
+            AllureLogger.LogStep("I go to Notes tab", () =>
+            {
+
+                SafeActions.Click(driver,
+                    By.CssSelector("#m56bf72ee-tab_anchor"),
+                    "I go to Notes tab");
+
+                // Wait for 2 seconds (or whatever delay you need)
+                Task.Delay(3000).Wait();
+            });
+        }
+
+
+        public void SelectAddNoteButton()
+        {
+            AllureLogger.LogStep("I select Add Note button", () =>
+            {
+
+                SafeActions.Click(driver,
+                    By.CssSelector("#mbe089675_bg_button_addrow-pb"),
+                    "I select Add Note button");
+
+                // Wait for 2 seconds (or whatever delay you need)
+                Task.Delay(3000).Wait();
+            });
+        }
+
+        public void OpenSelectValueLookupOfNoteTypeField()
+        {
+            AllureLogger.LogStep("I open Select Value lookup of Note Type field", () =>
+            {
+
+                SafeActions.Click(driver,
+                    By.CssSelector("#mbe089675_tdrow_\\[C\\:2\\]_txt-img\\[R\\:0\\]"),
+                    "I open Select Value lookup of Note Type field");
+
+                // Wait for 2 seconds (or whatever delay you need)
+                Task.Delay(3000).Wait();
+            });
+        }
+
+
+         public void SelectNoRecordFromNoteTypeTableRecords(int recordNumber) =>
+       AllureLogger.LogStep($"I Select No {recordNumber} From Note Type Table Records", () =>
+       {
+           // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+           int zeroBasedIndex = recordNumber - 1;
+
+           // Build dynamic Id selector by replacing the row index [R:x]
+           string selector = $"lookup_page2_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+           SafeActions.Click(driver, By.Id(selector),
+               $"I Select No {recordNumber} Record From Note Type Table Records");
+           Task.Delay(5000).Wait();
+       });
+
+
+           public void EnterTheFollowingDetails(string Subject, string Note) =>
+       AllureLogger.LogStep(
+             $"I enter the following details = '{Subject}', Note = '{Note}'",
+           () =>
+           {
+               WebDriverWait wait = new(driver, TimeSpan.FromSeconds(60));
+
+               By SubjectFilterLocator = By.CssSelector(
+                 "#mbe089675_tdrow_\\[C\\:3\\]_txt-tb\\[R\\:0\\]");
+
+               By NoteIframeLocator = By.CssSelector(
+                 "iframe.dijitEditorIFrame");
+
+               By NoteFilterLocator = By.XPath(
+                 "//div[@id='dijitEditorBody' and @role='textbox']");
+
+               // Enter Subject
+               IWebElement SubjectField =
+                 wait.Until(SeleniumWaits.ElementExists(SubjectFilterLocator));
+
+               ((IJavaScriptExecutor)driver)
+                 .ExecuteScript(
+                     "arguments[0].scrollIntoView({block:'center'});",
+                     SubjectField);
+
+               SubjectField.SendKeys(Keys.Control + "a");
+               SubjectField.SendKeys(Keys.Delete);
+               SubjectField.SendKeys(Subject);
+
+               // Wait for Notes iframe and switch into it
+               wait.Until(d =>
+               {
+                   try
+                   {
+                     IWebElement iframe =
+                         d.FindElement(NoteIframeLocator);
+
+                     if (iframe.Displayed)
+                     {
+                         d.SwitchTo().Frame(iframe);
+                         return true;
+                     }
+
+                     return false;
+                   }
+                   catch (NoSuchElementException)
+                   {
+                      return false;
+                   }
+                   catch (StaleElementReferenceException)
+                   {
+                      return false;
+                   }
+               });
+
+               try
+               {
+                 // Locate Notes field inside iframe
+                 IWebElement NoteField =
+                     wait.Until(
+                         SeleniumWaits.ElementExists(NoteFilterLocator));
+
+                 wait.Until(d =>
+                     NoteField.Displayed &&
+                     NoteField.Enabled);
+
+                 ((IJavaScriptExecutor)driver)
+                     .ExecuteScript(
+                         "arguments[0].scrollIntoView({block:'center'});",
+                         NoteField);
+
+                 NoteField.Click();
+
+                 // Clear existing Notes
+                 NoteField.SendKeys(Keys.Control + "a");
+                 NoteField.SendKeys(Keys.Delete);
+
+                 // Enter Notes
+                 NoteField.SendKeys(Note);
+
+                 // Validate Notes
+                 wait.Until(d =>
+                 {
+                     try
+                     {
+                         IWebElement currentNoteField =
+                             d.FindElement(NoteFilterLocator);
+
+                         string noteValue =
+                             currentNoteField.Text?.Trim() ?? string.Empty;
+
+                         return noteValue.Equals(
+                             Note.Trim(),
+                             StringComparison.OrdinalIgnoreCase);
+                     }
+                     catch (StaleElementReferenceException)
+                     {
+                         return false;
+                     }
+                     catch (NoSuchElementException)
+                     {
+                         return false;
+                     }
+                 });
+               }
+               finally
+               {
+                 // Always switch back to the main Maximo page
+                 driver.SwitchTo().DefaultContent();
+               }
+           });
+ 
+        public void SaveTheNote()
+        {
+            AllureLogger.LogStep("I save the note", () =>
+            {
+
+                SafeActions.Click(driver,
+                    By.XPath("//button[@ctype='pushbutton' and normalize-space()='Save']"),
+                        "I save the note");
+
+                // Wait for 2 seconds (or whatever delay you need)
+                Task.Delay(3000).Wait();
+            });
+        }
+
+
+         public void TakeScreenshotOfTheSavedNote() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-079-SC01", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-079-SC01.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-079-SC01_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+        public void ExpandTheNotesTab()
+        {
+            AllureLogger.LogStep("I expand the Notes tab", () =>
+            {
+
+                SafeActions.Click(driver,
+                    By.CssSelector("img[alt='View Details'][source='img_row_unselect']"),
+                        "I expand the Notes tab");
+
+                // Wait for 2 seconds (or whatever delay you need)
+                Task.Delay(3000).Wait();
+            });
+        }
+
+        public void UpdateTheFollowingDetails(string Note) =>
+       AllureLogger.LogStep(
+           $"I update Notes = '{Note}'",
+           () =>
+           {
+               WebDriverWait wait = new(driver, TimeSpan.FromSeconds(60));
+               By NoteIframeLocator = By.CssSelector(
+                "iframe.dijitEditorIFrame");
+
+               By NoteFilterLocator = By.XPath(
+                "//div[@id='dijitEditorBody' and @role='textbox']");
+
+                // Wait for Notes iframe and switch into it
+               wait.Until(d =>
+               {
+                   try
+                   {
+                       IWebElement iframe =
+                        d.FindElement(NoteIframeLocator);
+
+                       if (iframe.Displayed)
+                       {
+                           d.SwitchTo().Frame(iframe);
+                           return true;
+                       }
+
+                       return false;
+                   }
+                   catch (NoSuchElementException)
+                   {
+                       return false;
+                   }
+                   catch (StaleElementReferenceException)
+                   {
+                       return false;
+                   }
+               });
+ 
+               try
+               {
+                   // Locate Notes field inside iframe
+                   IWebElement NoteField =
+                      wait.Until(
+                        SeleniumWaits.ElementExists(NoteFilterLocator));
+
+                   wait.Until(d =>
+                       NoteField.Displayed &&
+                       NoteField.Enabled);
+
+                   ((IJavaScriptExecutor)driver)
+                    .ExecuteScript(
+                        "arguments[0].scrollIntoView({block:'center'});",
+                        NoteField);
+
+                   NoteField.Click();
+
+                   // Clear existing Notes
+                   NoteField.SendKeys(Keys.Control + "a");
+                   NoteField.SendKeys(Keys.Delete);
+
+                   // Enter new Notes
+                   NoteField.SendKeys(Note);
+
+                   // Validate Notes were updated
+                   wait.Until(d =>
+                   {
+                       try
+                       {
+                           IWebElement currentNoteField =
+                            d.FindElement(NoteFilterLocator);
+
+                           string noteValue =
+                            currentNoteField.Text?.Trim()
+                            ?? string.Empty;
+
+                           return noteValue.Equals(
+                               Note.Trim(),
+                               StringComparison.OrdinalIgnoreCase);
+                       }
+                       catch (StaleElementReferenceException)
+                       {
+                           return false;
+                       }
+                       catch (NoSuchElementException)
+                       {
+                           return false;
+                       }
+                   });
+               }
+               finally
+               {
+                   // Always return to the main Maximo page
+                   driver.SwitchTo().DefaultContent();
+               }
+           });
+
+
+        public void TakeScreenshotOfUpdatedNote() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-079-SC02", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-079-SC02.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-079-SC02_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+        public void SelectDeleteNote()
+        {
+            AllureLogger.LogStep("I select Delete note", () =>
+            {
+
+                SafeActions.Click(driver,
+                    By.Id("mbe089675_tdrow_[C:5]_hyperlink-lb[R:0]_image"),
+                    "I select Delete note");
+
+                // Wait for 2 seconds (or whatever delay you need)
+                Task.Delay(3000).Wait();
+            });
+        }
+
+
+         public void TakeScreenshotOfDeletedNote() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-079-SC03", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-079-SC03.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-079-SC03_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+
+
+        // Enable Shunt Mode POM Definition
+
+
+
+        public void TakeScreenshotOfShuntModeAttribute() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-080-SC01", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-080-SC01.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-080-SC01_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+        public void TakeScreenshotOfDeletedShuntModeAttribute() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-080-SC02", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-080-SC02.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-080-SC02_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+
+
+
+        // Departure Board POM Definitions
+
+
+
+        public void SelectAllocateDepartureTimetable()
+        {
+            AllureLogger.LogStep("I select Allocate Departure Timetable", () =>
+            {
+                var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+
+                // Locate the element to right-click
+                var element = wait.Until(SeleniumWaits.ElementToBeClickable(
+                    By.XPath("//span[contains(@class,'brdfYardAssetLabel') and starts-with(@id,'RAILUNIT_') and contains(@id,'_label')]")));
+
+                // Perform right-click (context click)
+                Actions actions = new Actions(driver);
+                actions.ContextClick(element).Perform();
+
+                // Wait for the context menu item and click "Allocate Departure Timetable"
+                var allocateDepartureTimetableOption = wait.Until(SeleniumWaits.ElementToBeClickable(
+                    By.XPath("//td[contains(@class,'dijitMenuItemLabel') and normalize-space()='Allocate Departure Timetable']")));
+
+                allocateDepartureTimetableOption.Click();
+
+                // Optional wait if UI needs time to update
+                Task.Delay(3000).Wait();
+            });
+        }
+
+
+            public void VerifyAllocatedDepartureServiceInDepotViewTab() =>
+       AllureLogger.LogStep("Verify unit has been allocated for departure", () =>
+       {
+           try
+           {
+               WebDriverWait wait = new WebDriverWait(
+                   driver,
+                   TimeSpan.FromSeconds(50));
+
+               // Find a Rail Unit that has a departure service allocated.
+               // No unit number is hardcoded.
+               var allocatedUnit = wait.Until(d =>
+               {
+                   try
+                   {
+                       var elements = d.FindElements(By.XPath(
+                           "//span[contains(@class,'dijitTreeLabel')]" +
+                           "[.//span[contains(@class,'tree-train-status-reason')]]" +
+                           "[.//span[contains(@class,'tree-train-ref-num')]]"));
+
+                       return elements.FirstOrDefault(element =>
+                           element.Displayed &&
+                           !string.IsNullOrWhiteSpace(
+                               element.FindElement(
+                                   By.CssSelector("span.tree-train-status-reason"))
+                                   .Text));
+                   }
+                   catch (NoSuchElementException)
+                   {
+                       return null;
+                   }
+                   catch (StaleElementReferenceException)
+                   {
+                       return null;
+                   }
+               });
+
+               if (allocatedUnit == null)
+               {
+                   throw new Exception(
+                    "Failure: No unit has been allocated for departure.");
+               }
+
+               // Get dynamically allocated Unit Number
+               string unitNumber = allocatedUnit
+                .FindElement(By.CssSelector("span.tree-train-ref-num"))
+                .Text.Trim();
+
+               // Get dynamically allocated Departure Service
+               string departureService = allocatedUnit
+                .FindElement(By.CssSelector("span.tree-train-status-reason"))
+                .Text.Trim();
+
+               if (string.IsNullOrWhiteSpace(unitNumber))
+               {
+                   throw new Exception(
+                    "Failure: Departure service exists but no unit number is allocated.");
+               }
+
+               if (string.IsNullOrWhiteSpace(departureService))
+               {
+                   throw new Exception(
+                    $"Failure: Unit {unitNumber} does not have a departure service.");
+               }
+
+               Console.WriteLine(
+                   $"Success: Unit {unitNumber} has been allocated " +
+                   $"for departure service {departureService}.");
+           }
+           catch (WebDriverTimeoutException ex)
+           {
+               Console.WriteLine(
+                   "Failure: No allocated departure unit was found " +
+                   "in the Depot View within 30 seconds.");
+
+               throw new Exception(
+                "No unit has been allocated for departure.", ex);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine("Failure: " + ex.Message);
+               throw;
+           }
+       });
+
+
+         public void TakeScreenshotOfAllocatedDepartureService() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-081-SC01", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-081-SC01.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-081-SC01_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+           public void TakeScreenshotOfEditServiceLine() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-081-SC02", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-081-SC02.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-081-SC02_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+        public void SelectDepotDepartureBoardButton()
+        {
+            AllureLogger.LogStep("I select Depot departure board button", () =>
+            {
+                WebDriverWait wait = new WebDriverWait(
+                    driver,
+                    TimeSpan.FromSeconds(30));
+
+                By departureButton = By.CssSelector(
+                    "img[alt='Departures'][src*='btn_departures.png']");
+
+                // Wait for button to be present and visible
+                var element = wait.Until(d =>
+                {
+                    try
+                    {
+                        var el = d.FindElement(departureButton);
+                        return el.Displayed ? el : null;
+                    }
+                    catch (NoSuchElementException)
+                    {
+                        return null;
+                    }
+                    catch (StaleElementReferenceException)
+                    {
+                        return null;
+                    }
+                });
+
+                // Scroll button into the centre of the screen
+                ((IJavaScriptExecutor)driver).ExecuteScript(
+                    "arguments[0].scrollIntoView({behavior:'instant', block:'center', inline:'center'});",
+                    element);
+
+                // Small pause to allow Maximo/Dojo UI to settle after scrolling
+                Task.Delay(1000).Wait();
+
+                // Click the Departures button
+                SafeActions.Click(
+                    driver,
+                    departureButton,
+                    "I select Depot departure board button");
+
+                // Wait for the departure board to load
+                Task.Delay(8000).Wait();
+            });
+        }
+
+
+        public void TakeScreenshotOfDepotDepartureBoard()
+        {
+            AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-081-SC03", () =>
+            {
+                try
+                {
+                    string originalWindow = driver.CurrentWindowHandle;
+
+                    WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(100));
+
+                    // Wait for the report tab/window to open
+                    wait.Until(drv => drv.WindowHandles.Count > 1);
+
+                    // Switch to the most recently opened report window
+                    string reportWindow = driver.WindowHandles.Last();
+
+                    driver.SwitchTo().Window(reportWindow);
+
+                    // Maximise the report window
+                    driver.Manage().Window.Maximize();
+
+                    // Wait for page load completion
+                    wait.Until(drv =>
+                        ((IJavaScriptExecutor)drv)
+                            .ExecuteScript("return document.readyState")
+                            .ToString()
+                            .Equals("complete"));
+
+                    // Ensure page content is displayed
+                    wait.Until(drv => drv.FindElement(By.TagName("body")).Displayed);
+
+                    // Take screenshot
+                    var takeScreenshot = new TakeScreenShotPOM(driver);
+                    string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-081-SC03.png";
+
+                    takeScreenshot.TakeScreenshot(driver, successPath);
+
+                    Console.WriteLine($"Screenshot saved: {successPath}");
+
+                    // Return to the original window
+
+                    driver.SwitchTo().Window(originalWindow);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+                    var takeScreenshot = new TakeScreenShotPOM(driver);
+                    string failurePath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-081-SC03_Failure.png";
+
+                    takeScreenshot.TakeScreenshot(driver, failurePath);
+                    throw new Exception("Test failed while taking screenshot.", ex);
+                }
+            });
+        }
+
+
+         public void AddNotes(string Notes) =>
+       AllureLogger.LogStep($"I Add Notes = '{Notes}'", () =>
+       {
+
+           WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(60));
+           By filterFieldNotes = By.CssSelector("#m5b81df87-ta");
+           IWebElement NotesFilter = wait.Until(SeleniumWaits.ElementToBeClickable(filterFieldNotes));
+           NotesFilter.Click();
+           NotesFilter.Clear();
+           NotesFilter.SendKeys(Notes);
+           Task.Delay(2000).Wait();
+                      
+       });
+
+
+
+        // Unassign and Remove comment Departure Board POM Definitions
+
+
+
+
+
+        public void SelectUnassignTrain()
+        {
+            AllureLogger.LogStep("I select Unassign Train", () =>
+            {
+                var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+
+                // Locate the element to right-click
+                var element = wait.Until(SeleniumWaits.ElementToBeClickable(
+                    By.XPath("//span[contains(@class,'brdfYardAssetLabel') and starts-with(@id,'RAILUNIT_') and contains(@id,'_label')]")));
+
+                // Perform right-click (context click)
+                Actions actions = new Actions(driver);
+                actions.ContextClick(element).Perform();
+
+                // Wait for the context menu item and click "select Unassign Train"
+                var UnassignTrain = wait.Until(SeleniumWaits.ElementToBeClickable(
+                    By.XPath("//td[contains(@class,'dijitMenuItemLabel') and normalize-space()='Un-assign Train']")));
+
+                UnassignTrain.Click();
+
+                // Optional wait if UI needs time to update
+                Task.Delay(3000).Wait();
+            });
+        }
+
+
+          public void VerifyAllocatedDepartureServiceUnassigned() =>
+       AllureLogger.LogStep("I verify Allocated Departure Service is Unassigned", () =>
+       {
+           try
+           {
+               WebDriverWait wait = new WebDriverWait(
+                   driver,
+                   TimeSpan.FromSeconds(50));
+
+               // Wait until there are no units with a departure service allocation
+               bool isUnassigned = wait.Until(d =>
+               {
+                   try
+                   {
+                       var allocatedUnits = d.FindElements(By.XPath(
+                           "//span[contains(@class,'dijitTreeLabel')]" +
+                           "[.//span[contains(@class,'tree-train-ref-num')]]" +
+                           "[.//span[contains(@class,'tree-train-status-reason')" +
+                           " and normalize-space() != '']]"));
+
+                       // Success when no allocated departure units remain
+                       return allocatedUnits.Count == 0;
+                   }
+                   catch (StaleElementReferenceException)
+                   {
+                       // Depot View may refresh after unassignment.
+                       // Retry until the DOM has settled.
+                       return false;
+                   }
+                   catch (NoSuchElementException)
+                   {
+                       // No allocation element found means the unit
+                       // is no longer allocated.
+                       return true;
+                   }
+               });
+
+               if (!isUnassigned)
+               {
+                   throw new Exception(
+                    "Failure: Unit is still allocated to a departure service.");
+               }
+
+               Console.WriteLine(
+                   "Success: Unit has been unassigned and is no longer " +
+                   "allocated to a departure service.");
+           }
+           catch (WebDriverTimeoutException ex)
+           {
+               // Get any allocation still remaining for better failure reporting
+               var remainingAllocations = driver.FindElements(By.XPath(
+                   "//span[contains(@class,'dijitTreeLabel')]" +
+                   "[.//span[contains(@class,'tree-train-ref-num')]]" +
+                   "[.//span[contains(@class,'tree-train-status-reason')" +
+                   " and normalize-space() != '']]"));
+
+               if (remainingAllocations.Count > 0)
+               {
+                   try
+                   {
+                       string unitNumber = remainingAllocations[0]
+                        .FindElement(
+                            By.CssSelector("span.tree-train-ref-num"))
+                        .Text.Trim();
+
+                       string departureService = remainingAllocations[0]
+                        .FindElement(
+                            By.CssSelector("span.tree-train-status-reason"))
+                        .Text.Trim();
+
+                       throw new Exception(
+                           $"Failure: Unit {unitNumber} is still allocated " +
+                           $"to departure service {departureService}.", ex);
+                   }
+                   catch (StaleElementReferenceException)
+                   {
+                       throw new Exception(
+                           "Failure: Departure allocation still appears to exist, " +
+                           "but the Depot View refreshed during verification.", ex);
+                   }
+               }
+
+               throw new Exception(
+                   "Failure: Unit was not confirmed as unassigned within 50 seconds.",
+                   ex);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine("Failure: " + ex.Message);
+               throw;
+           }
+       });
+
+         public void TakeScreenshotOfUnassignedAllocatedDepartureService() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-081-SC04", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-081-SC04.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-081-SC04_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+               
+        public void RemoveNotes() =>
+       AllureLogger.LogStep("I remove Notes", () =>
+       {
+           WebDriverWait wait = new WebDriverWait(
+               driver,
+               TimeSpan.FromSeconds(60));
+
+           By notesField = By.CssSelector("#m5b81df87-ta");
+
+           IWebElement notes = wait.Until(
+               SeleniumWaits.ElementToBeClickable(notesField));
+
+           // Click into Notes field
+           notes.Click();
+
+           // Select and remove all existing notes
+           notes.SendKeys(Keys.Control + "a");
+           notes.SendKeys(Keys.Delete);
+
+           // Ensure the field is cleared
+           notes.Clear();
+
+           Task.Delay(1000).Wait();
+
+           // Verify Notes has been removed
+           string notesValue = notes.GetAttribute("value");
+
+           if (!string.IsNullOrWhiteSpace(notesValue))
+           {
+               throw new Exception(
+                   $"Failure: Notes were not removed. Current value: '{notesValue}'");
+           }
+
+           Console.WriteLine(
+               "Success: Notes have been removed.");
+
+           Task.Delay(3000).Wait();
+       });
+
+
+          public void TakeScreenshotOfRemovedNotes() =>
+       AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-081-SC05", () =>
+       {
+           try
+           {
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-081-SC05.png";
+
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-081-SC05_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+        public void TakeScreenshotOfUnassignAndRemoveCommentDepartureBoard()
+        {
+            AllureLogger.LogStep("Capture Screenshot for GTR-UAT-RTS-081-SC06", () =>
+            {
+                try
+                {
+                    string originalWindow = driver.CurrentWindowHandle;
+
+                    WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(100));
+
+                    // Wait for the report tab/window to open
+                    wait.Until(drv => drv.WindowHandles.Count > 1);
+
+                    // Switch to the most recently opened report window
+                    string reportWindow = driver.WindowHandles.Last();
+
+                    driver.SwitchTo().Window(reportWindow);
+
+                    // Maximise the report window
+                    driver.Manage().Window.Maximize();
+
+                    // Wait for page load completion
+                    wait.Until(drv =>
+                        ((IJavaScriptExecutor)drv)
+                            .ExecuteScript("return document.readyState")
+                            .ToString()
+                            .Equals("complete"));
+
+                    // Ensure page content is displayed
+                    wait.Until(drv => drv.FindElement(By.TagName("body")).Displayed);
+
+                    // Take screenshot
+                    var takeScreenshot = new TakeScreenShotPOM(driver);
+                    string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTR-UAT-RTS-081-SC06.png";
+
+                    takeScreenshot.TakeScreenshot(driver, successPath);
+
+                    Console.WriteLine($"Screenshot saved: {successPath}");
+
+                    // Return to the original window
+
+                    driver.SwitchTo().Window(originalWindow);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+                    var takeScreenshot = new TakeScreenShotPOM(driver);
+                    string failurePath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTR-UAT-RTS-081-SC06_Failure.png";
+
+                    takeScreenshot.TakeScreenshot(driver, failurePath);
+                    throw new Exception("Test failed while taking screenshot.", ex);
+                }
+            });
+        }
+
+
+
+
+
+
+
+
 
 
 

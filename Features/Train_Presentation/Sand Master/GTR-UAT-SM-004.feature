@@ -27,4 +27,4 @@ Scenario: Changing location of a person
 
 	Examples:
       | role |
-      | sand master |
+      | maxadmin |

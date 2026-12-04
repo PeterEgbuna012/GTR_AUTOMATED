@@ -14,7 +14,7 @@ Scenario: New WO vs Close WO over time
 	  And I open application Work Order Tracking (BRDA)
 	  And I select action Run Reports
 	  And I filter Report table:
-		| Report | 
+		| Reports | 
 		| New WO vs Close WO over time |
 	  And I select no. 1 record from Reports table records
 	  And I set report Start and End Date:

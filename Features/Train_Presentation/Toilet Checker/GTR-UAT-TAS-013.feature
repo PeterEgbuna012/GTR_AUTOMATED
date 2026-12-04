@@ -14,7 +14,7 @@ Scenario: 01) Toilet Checker - 'Needs Checking' Flag
 	And I open application Toilet Checker (MXR)
 	And I filter table Toilet Checker:
       | Toilet Checker |
-      | 377119 |
+      | 377142 |
     And I select View Details arrow
 	And I take screenshot of Toilet Checker Asset Details
 	And I set (Radio) field to needs Checking to true
@@ -55,7 +55,7 @@ Scenario: 01) Toilet Checker - 'Needs Checking' Flag
 	And I open application Toilet Checker (MXR)
 	And I filter table Toilet Checker:
       | Toilet Checker |
-      | 377119 |
+      | 377142 |
 	And I select View Details arrow
 	And I select button to change toilet asset status
 	And I Click on the status dropdown

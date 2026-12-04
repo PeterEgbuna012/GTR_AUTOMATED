@@ -155,12 +155,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 13
  await testRunner.AndAsync("I open application Depot Management (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table835 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table873 = new global::Reqnroll.Table(new string[] {
                             "Yard Asset"});
-                table835.AddRow(new string[] {
+                table873.AddRow(new string[] {
                             "THREE-BRIDGES-YARD"});
 #line 14
- await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table835, "And ");
+ await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table873, "And ");
 #line hidden
 #line 17
  await testRunner.AndAsync("I select no.1 record Yard Asset table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -169,28 +169,28 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
  await testRunner.AndAsync("I go to At Location Tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 19
- await testRunner.AndAsync("I select Create Move Request from the action menu options", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I click select action menu Create Move Request", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 21
+#line 22
  await testRunner.AndAsync("I select value lookup of Road field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table836 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table874 = new global::Reqnroll.Table(new string[] {
                             "Road"});
-                table836.AddRow(new string[] {
+                table874.AddRow(new string[] {
                             "TB-DN-03"});
-#line 22
- await testRunner.AndAsync("I filter Road:", ((string)(null)), table836, "And ");
-#line hidden
-#line 25
- await testRunner.AndAsync("I select no.1 record from Road table", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line 23
+ await testRunner.AndAsync("I filter Road:", ((string)(null)), table874, "And ");
 #line hidden
 #line 26
- await testRunner.AndAsync("I modify Move By Date", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I select no.1 record from Road table", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 27
- await testRunner.AndAsync("I click ok dailog button of Move Request Details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I modify Move By Date", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 28
+ await testRunner.AndAsync("I click ok dailog button of Move Request Details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 29
  await testRunner.AndAsync("I take screenshot of Move Request Test Scenario", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }

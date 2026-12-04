@@ -10,7 +10,7 @@ The user needs to remove a Labour actuals from a previously completed work order
 @allure.label.owner:Peter
 @allure.label.suite:GTRDWM-REG-0.0.4
 Scenario: Clean Master - Remove Labour Actuals from Clean Master Work Order
-	 Given I sign as maxadmin
+	 Given I sign as <role>
      And I open application Clean Master Application (MXR)
       And I filter Work Type field:
 		| Work Type| 
@@ -23,4 +23,4 @@ Scenario: Clean Master - Remove Labour Actuals from Clean Master Work Order
 
    Examples:
       | role |
-      | maxadmin |
+      | fault person |

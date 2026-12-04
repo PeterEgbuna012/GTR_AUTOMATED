@@ -10,12 +10,12 @@ As a FAM user, I want to see the units in in yard. Including their position, sta
 @allure.label.suite:GTR-UAT-RTS-008
 @allure.label.suite.scenario01.AddUnittotheDepot
 Scenario: 01) Add Unit to the Depot
-	Given I sign as Panel Operations Manager
+	Given I sign as <role>
 	And I open application Road (BRDF)
 	And I filter table Roads:
        | Road | 
-       | BATTERSEA-STWRT-YARD |
-	And I select no.3 record Roads table records
+       | WELWYN-GC-YARD |
+	And I select no.2 record Roads table records
 	And I click button Select Existing Rail Unit
 	And I click Filter Table option
 	And I filter table Existing Rail Unit:
@@ -29,8 +29,7 @@ Scenario: 01) Add Unit to the Depot
 
 	Examples:
       | role |
-      | Panel Operations Manager |
-
+      | fam user |
 
 
 
@@ -42,11 +41,11 @@ Scenario: 01) Add Unit to the Depot
 @allure.label.suite:GTR-UAT-RTS-008
 @allure.label.suite.scenario02.ViewUnitsintheYard
 Scenario: 02) View Units in the Yard
-	Given I sign as Fleet Control
+	Given I sign as <role>
 	And I open application Depot Management (BRDF)
 	And I filter table Yard Asset:
        | Yard Asset | 
-       | BATTERSEA-STWRT-YARD |
+       | WELWYN-GC-YARD |
 	And I select no.1 record Yard Asset table records
 	And I select Unit on Roads
 	And I select View Details
@@ -54,6 +53,8 @@ Scenario: 02) View Units in the Yard
 	And I take screenshot of Vehicle Tab
 	And I go to Service Line Tab
 	And I take screenshot of Service Line Tab
+	And I go to Service Requests Tab
+	And I take screenshot of Service Requests Tab
 	And I go to Sanding Tab
 	And I take screenshot of Sanding Tab
 	And I go to Toilet Availability Tab
@@ -67,7 +68,7 @@ Scenario: 02) View Units in the Yard
 	And I press dialog Ok button
 	And I filter Unit:
 	   | Unit | 
-	   | 377613 |
+	   | 377475 |
 	And I take screenshot of filtered Unit
 
 

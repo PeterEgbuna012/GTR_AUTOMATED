@@ -119,7 +119,7 @@ namespace GTR_AUTOMATED.Features.Administration.CMSScripts
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTRDWM-REG-0.0.09")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite.scenario01.CreationofaQualification")]
-        [global::NUnit.Framework.TestCaseAttribute("training manager", "0", null)]
+        [global::NUnit.Framework.TestCaseAttribute("maxadmin", "0", null)]
         public async global::System.Threading.Tasks.Task _01CreationOfAQualification(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -267,7 +267,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTRDWM-REG-0.0.09")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite.scenario02.CreatingnewTrainingCourseJobPlans")]
-        [global::NUnit.Framework.TestCaseAttribute("cms admin team leader", "1", null)]
+        [global::NUnit.Framework.TestCaseAttribute("training manager", "1", null)]
         public async global::System.Threading.Tasks.Task _02CreatingNewTrainingCourseJobPlans(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -611,7 +611,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
  await testRunner.AndAsync("I filter table CMS Course Work Order (MXR):", ((string)(null)), table108, "And ");
 #line hidden
 #line 187
- await testRunner.AndAsync("I select no. 1 from CMS Course Work Order table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I select no. 2 from CMS Course Work Order table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 188
  await testRunner.AndAsync("I select route work flow button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -689,9 +689,6 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
 #line 213
  await testRunner.AndAsync("I select no. 2 from CMS Course Work Order table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 214
- await testRunner.AndAsync("I select no. 1 from CMS Course Work Order table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 215
  await testRunner.AndAsync("I complete Child Tasks", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

@@ -19,7 +19,7 @@ Scenario: Work Order Details Report
       #And I wait for Report page to load
 	  And I select action Run Reports
 	  And I filter Report table:
-		| Report | 
+		| Reports | 
 		| Work Order Details Report |
 	  And I select no. 1 record from Reports table records
 	  And I set (Radio) field to "Immediate"

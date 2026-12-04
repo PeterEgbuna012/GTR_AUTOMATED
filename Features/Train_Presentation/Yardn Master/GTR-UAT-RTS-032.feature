@@ -16,7 +16,8 @@ Scenario: At Location Tab - Create Move Requests
        | THREE-BRIDGES-YARD |
 	And I select no.1 record Yard Asset table records
 	And I go to At Location Tab
-	And I select Create Move Request from the action menu options
+	And I click select action menu Create Move Request
+	#And I select Create Move Request from the action menu options
 	#And I select action Manage Move Request
 	And I select value lookup of Road field
 	And I filter Road:

@@ -118,7 +118,7 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.CleanMaster_ViewCleanMasterW
         [global::NUnit.Framework.CategoryAttribute("allure.label.layer:e2e")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTRDWM-REG-0.0.2")]
-        [global::NUnit.Framework.TestCaseAttribute("clean master", "0", null)]
+        [global::NUnit.Framework.TestCaseAttribute("fault person", "0", null)]
         public async global::System.Threading.Tasks.Task CleanMaster_CompleteACleanMasterWorkOrder(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -151,19 +151,19 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             {
                 await this.ScenarioStartAsync();
 #line 13
-   await testRunner.GivenAsync("I sign as clean master", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+  await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 14
   await testRunner.AndAsync("I open application Clean Master Application (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table598 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table638 = new global::Reqnroll.Table(new string[] {
                             "Clean Master",
                             "Description"});
-                table598.AddRow(new string[] {
+                table638.AddRow(new string[] {
                             "171201",
                             ""});
 #line 15
-  await testRunner.AndAsync("I filter table clean master:", ((string)(null)), table598, "And ");
+  await testRunner.AndAsync("I filter table clean master:", ((string)(null)), table638, "And ");
 #line hidden
 #line 18
   await testRunner.AndAsync("I complete clean master task", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

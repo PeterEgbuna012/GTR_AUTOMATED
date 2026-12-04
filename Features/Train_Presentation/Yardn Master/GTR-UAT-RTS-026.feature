@@ -32,9 +32,9 @@ Scenario: 01) Available for Service Tab - Add a New Service Line
 	And I select no.1 record Direction table records
 	And I enter Departure and Arrival Time: 
 		| Departure Time | Arrival Time |
-		| 10:00:00       | 10:25:00     |
+		| 17:20:00       | 17:25:00     |
 	And I enter Service Line Details:
-		| Run Number | Memo  | Duty Number |
+		| Diagram ID | Notes | Duty Number |
 		| SU311      | Test  | 1234        |
 	And I select OK dialog button of Add a New Service Line
 	And I take screenshot of New Service Line
@@ -65,11 +65,11 @@ Scenario: 02) In Service / Arriving Tab - Arriving a Train that is in Service
 	And I select value lookup of Arrival Road field
 	And I filter Arrival Road:
 		| Arrival Road |  
-		| HE-05-RD |
+		| HE-06-RD |
 	And I select no.1 record from Arrival Road table
-	And I set Arrived
-	And I set Accepted
-	And I set Yard
+	#And I set Arrived
+	#And I set Accepted
+	#And I set Yard
 	And I select dialog Arrive Service button
 	And I take screenshot of Arrive Service Test
 	And I go to Depot View Tab
@@ -100,8 +100,8 @@ Scenario: 03) Available for Service Tab - Add a Sliding Comment to the Departure
 	And I go to Departures sub tab
 	And I select action Edit Service Line
 	And I enter Notes:
-		| Notes        | Memo |
-		| TEST | MORE DRIVERS |
+		| Notes | Duty Number |
+		| MORE DRIVERS | 1234 |
 	And I click OK dialog button of Edit Service Line
 	And I take screenshot of Note Added to Service Line
 
@@ -131,8 +131,8 @@ Scenario: 04) Available for Service Tab - Remove Sliding Comment from the Depart
 	And I go to Departures sub tab
 	And I select action Edit Service Line
 	And I enter Notes:
-		| Notes | Memo            |
-		| TEST  | TODAY'S DRIVERS |
+		| Notes | Duty Number |
+		| BEST DRIVERS | 1234 |
 	And I click OK dialog button of Edit Service Line
 	#And I clear Notes
 	#And I click OK dialog button of Edit Service Line

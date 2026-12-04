@@ -121,7 +121,7 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.YardnMaster
         [global::NUnit.Framework.CategoryAttribute("allure.label.layer:e2e")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTR-UAT-RTS-036")]
-        [global::NUnit.Framework.TestCaseAttribute("Panel Operations Manager", "0", null)]
+        [global::NUnit.Framework.TestCaseAttribute("fleet control", "0", null)]
         public async global::System.Threading.Tasks.Task AvailableForServiceTab_ViewTheUnitsThatAreAvailableForService(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -159,12 +159,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 13
  await testRunner.AndAsync("I open application Depot Management (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table842 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table884 = new global::Reqnroll.Table(new string[] {
                             "Yard Asset"});
-                table842.AddRow(new string[] {
+                table884.AddRow(new string[] {
                             "BRIGHTON-YARD"});
 #line 14
- await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table842, "And ");
+ await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table884, "And ");
 #line hidden
 #line 17
  await testRunner.AndAsync("I select no.1 record Service Management table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

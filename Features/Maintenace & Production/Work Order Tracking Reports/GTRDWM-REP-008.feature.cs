@@ -159,31 +159,31 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table362 = new global::Reqnroll.Table(new string[] {
-                            "Report"});
-                table362.AddRow(new string[] {
+                global::Reqnroll.Table table402 = new global::Reqnroll.Table(new string[] {
+                            "Reports"});
+                table402.AddRow(new string[] {
                             "Incompetent Labour Report"});
 #line 16
-   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table362, "And ");
+   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table402, "And ");
 #line hidden
 #line 19
    await testRunner.AndAsync("I select no. 1 record from Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table363 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table403 = new global::Reqnroll.Table(new string[] {
                             "Work Type"});
-                table363.AddRow(new string[] {
+                table403.AddRow(new string[] {
                             "=PM"});
 #line 20
-   await testRunner.AndAsync("I enter Work Type Category:", ((string)(null)), table363, "And ");
+   await testRunner.AndAsync("I enter Work Type Category:", ((string)(null)), table403, "And ");
 #line hidden
-                global::Reqnroll.Table table364 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table404 = new global::Reqnroll.Table(new string[] {
                             "Start Date",
                             "End Date"});
-                table364.AddRow(new string[] {
+                table404.AddRow(new string[] {
                             "01/01/2026",
                             "01/08/2026"});
 #line 23
-   await testRunner.AndAsync("I enter Start and End Date:", ((string)(null)), table364, "And ");
+   await testRunner.AndAsync("I enter Start and End Date:", ((string)(null)), table404, "And ");
 #line hidden
 #line 26
    await testRunner.AndAsync("I submit incompetent labour report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

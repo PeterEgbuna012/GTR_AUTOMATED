@@ -18,16 +18,16 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.YardnMaster
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Reqnroll", "3.0.0.0")]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     [global::NUnit.Framework.TestFixtureAttribute()]
-    [global::NUnit.Framework.DescriptionAttribute("GTR-UAT-RTS-017 In Service / Arriving Tab - Mark a Unit as No Show or Delayed")]
+    [global::NUnit.Framework.DescriptionAttribute("GTR-UAT-RTS-017 In Service / Arriving Tab - Mark a Unit as No Show")]
     [global::NUnit.Framework.FixtureLifeCycleAttribute(global::NUnit.Framework.LifeCycle.InstancePerTestCase)]
-    public partial class GTR_UAT_RTS_017InServiceArrivingTab_MarkAUnitAsNoShowOrDelayedFeature
+    public partial class GTR_UAT_RTS_017InServiceArrivingTab_MarkAUnitAsNoShowFeature
     {
         
         private global::Reqnroll.ITestRunner testRunner;
         
         private static string[] featureTags = ((string[])(null));
         
-        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "Features/Train_Presentation/Yardn Master", "GTR-UAT-RTS-017 In Service / Arriving Tab - Mark a Unit as No Show or Delayed", "As a Panel Operations Manager, I want to mark a train as No Show.", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
+        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "Features/Train_Presentation/Yardn Master", "GTR-UAT-RTS-017 In Service / Arriving Tab - Mark a Unit as No Show", "As a Panel Operations Manager, I want to mark a train as No Show.", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
 #line 1 "GTR-UAT-RTS-017.feature"
 #line hidden
@@ -109,21 +109,21 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.YardnMaster
         }
         
         [global::NUnit.Framework.TestAttribute()]
-        [global::NUnit.Framework.DescriptionAttribute("In Service / Arriving Tab - Mark a Unit as No Show or Delayed")]
+        [global::NUnit.Framework.DescriptionAttribute("In Service / Arriving Tab - Mark a Unit as No Show")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.epic:YardMaster")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.feature:InService/ArrivingTab")]
-        [global::NUnit.Framework.CategoryAttribute("allure.label.story:MarkaUnitasNoShoworDelayed")]
+        [global::NUnit.Framework.CategoryAttribute("allure.label.story:MarkaUnitasNoShow")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.severity:critical")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.layer:e2e")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTR-UAT-RTS-017")]
         [global::NUnit.Framework.TestCaseAttribute("Panel Operations Manager", "0", null)]
-        public async global::System.Threading.Tasks.Task InServiceArrivingTab_MarkAUnitAsNoShowOrDelayed(string role, string @__pickleIndex, string[] exampleTags)
+        public async global::System.Threading.Tasks.Task InServiceArrivingTab_MarkAUnitAsNoShow(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
                     "allure.label.epic:YardMaster",
                     "allure.label.feature:InService/ArrivingTab",
-                    "allure.label.story:MarkaUnitasNoShoworDelayed",
+                    "allure.label.story:MarkaUnitasNoShow",
                     "allure.label.severity:critical",
                     "allure.label.layer:e2e",
                     "allure.label.owner:Peter",
@@ -136,7 +136,7 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.YardnMaster
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             argumentsOfScenario.Add("role", role);
             string pickleIndex = @__pickleIndex;
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("In Service / Arriving Tab - Mark a Unit as No Show or Delayed", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("In Service / Arriving Tab - Mark a Unit as No Show", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
 #line 11
@@ -155,12 +155,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 13
  await testRunner.AndAsync("I open application Depot Management (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table729 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table770 = new global::Reqnroll.Table(new string[] {
                             "Yard Asset"});
-                table729.AddRow(new string[] {
+                table770.AddRow(new string[] {
                             "BATTERSEA-STWRT-YARD"});
 #line 14
- await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table729, "And ");
+ await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table770, "And ");
 #line hidden
 #line 17
  await testRunner.AndAsync("I select no.1 record Yard Asset table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -171,21 +171,43 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 19
  await testRunner.AndAsync("I select action Manage Non-Arrival", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table730 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table771 = new global::Reqnroll.Table(new string[] {
                             "Comment"});
-                table730.AddRow(new string[] {
+                table771.AddRow(new string[] {
                             "Non-Arrival Test"});
 #line 20
- await testRunner.AndAsync("I Add Memo:", ((string)(null)), table730, "And ");
+ await testRunner.AndAsync("I Add Memo:", ((string)(null)), table771, "And ");
 #line hidden
 #line 23
  await testRunner.AndAsync("I select Confirm Non-Arrival button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 24
- await testRunner.AndAsync("I select No Show sub Tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I select Non Arrival sub Tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 25
- await testRunner.AndAsync("I take screenshot of No Show", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I take screenshot of Non Arrival sub Tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 26
+ await testRunner.AndAsync("I select action Manage Non Arrival", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+                global::Reqnroll.Table table772 = new global::Reqnroll.Table(new string[] {
+                            "Comment"});
+                table772.AddRow(new string[] {
+                            "Comment Test"});
+#line 27
+ await testRunner.AndAsync("I Add Memo:", ((string)(null)), table772, "And ");
+#line hidden
+#line 30
+ await testRunner.AndAsync("I select Service is now arriving button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 31
+ await testRunner.AndAsync("I take screenshot of Non Arrival", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 32
+ await testRunner.AndAsync("I go to In Service / Arriving Tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 33
+ await testRunner.AndAsync("I take screenshot of In Service / Arriving Tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

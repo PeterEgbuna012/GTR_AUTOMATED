@@ -13,7 +13,7 @@ After a set amount of time has passed the Clean Master work order will auto-clos
 @allure.label.owner:Peter
 @allure.label.suite:GTRDWM-REG-0.0.3
 Scenario: Clean Master - Automatically Close a Clean Master Work Order
-  Given I sign as clean master
+  Given I sign as <role>
   And I filter Application Search field:
       | Application |
       | Escalations |
@@ -43,6 +43,6 @@ Scenario: Clean Master - Automatically Close a Clean Master Work Order
 
   Examples:
       | role |
-      | clean master |
+      | fault person |
 
 	

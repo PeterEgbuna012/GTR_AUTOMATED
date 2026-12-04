@@ -1,3 +1,4 @@
+using DocumentFormat.OpenXml.Office2010.Excel;
 using GTR_AUTOMATED.Pages;
 using GTR_AUTOMATED.Utilities;
 using GTR_Automated_Tests.Pages;
@@ -496,7 +497,14 @@ namespace GTR_AUTOMATED.StepDefinitions
              pom.ClickOKDialogButtonOfModifyCommentDialog);
         }
 
-        
+        [Given("I take screenshot of Modified Comment")]
+        public void GivenITakeScreenshotOfModifiedComment()
+        {
+            AllureLogger.LogStep("I take screenshot of Modified Comment",
+            pom.TakeScreenshotOfModifiedComment);
+        }
+
+
         [Given("I take screenshot of Deleted Comment")]
         public void GivenITakeScreenshotOfDeletedComment()
         {
@@ -663,6 +671,13 @@ namespace GTR_AUTOMATED.StepDefinitions
              pom.ClickDialogOKButtonOfChangeUnitStatus);
         }
 
+        [Given("I verify unit stop")]
+        public void GivenIVerifyUnitStop()
+        {
+            AllureLogger.LogStep("I verify unit stop",
+               pom.VerifyUnitStop);
+        }
+
 
         [Given("I take screenshot of Stopped Unit in Depot")]
         public void GivenITakeScreenshotOfStoppedUnitInDepot()
@@ -678,6 +693,14 @@ namespace GTR_AUTOMATED.StepDefinitions
             AllureLogger.LogStep("I select Available for Service",
              pom.SelectAvailableForService);
         }
+
+        [Given("I verify unit status AFS")]
+        public void GivenIVerifyUnitStatusAFS()
+        {
+            AllureLogger.LogStep("I verify unit status AFS",
+               pom.IVerifyUnitStatusAFS);
+        }
+
 
         [Given("I take screenshot of Depot to Active")]
         public void GivenITakeScreenshotOfDepotToActive()
@@ -725,6 +748,20 @@ namespace GTR_AUTOMATED.StepDefinitions
         {
             AllureLogger.LogStep("I take screenshot of Service Line Tab",
               pom.TakeScreenshotOfServiceLineTab);
+        }
+
+        [Given("I go to Service Requests Tab")]
+        public void GivenIGoToServiceRequestsTab()
+        {
+            AllureLogger.LogStep("I go to Service Requests Tab",
+             pom.GoToServiceRequestsTab);
+        }
+
+        [Given("I take screenshot of Service Requests Tab")]
+        public void GivenITakeScreenshotOfServiceRequestsTab()
+        {
+            AllureLogger.LogStep("I take screenshot of Service Requests Tab",
+              pom.TakeScreenshotOfServiceRequestsTab);
         }
 
         [Given("I go to Sanding Tab")]
@@ -867,6 +904,14 @@ namespace GTR_AUTOMATED.StepDefinitions
             AllureLogger.LogStep("I click ok dailog button of Create Move Request",
             pom.ClickOkDailogButtonOfCreateMoveRequest);
         }
+
+        [Given("I veryfy Move Request created")]
+        public void GivenIVeryfyMoveRequestCreated()
+        {
+            AllureLogger.LogStep("I veryfy Move Request created",
+            pom.VeryfyMoveRequestCreated);
+        }
+
 
         [Given("I take screenshot of Create Move Request")]
         public void GivenITakeScreenshotOfCreateMoveRequest()
@@ -1309,20 +1354,28 @@ namespace GTR_AUTOMATED.StepDefinitions
               pom.TakeScreenshotOfRecentlyArriveSubTab);
         }
 
-        [Given("I select No Show sub Tab")]
-        public void GivenISelectNoShowSubTab()
+        [Given("I select Non Arrival sub Tab")]
+        public void GivenISelectNonArrivalSubTab()
         {
-            AllureLogger.LogStep("I select No Show sub tab",
-              pom.SelectNoShowSubTab);
+            AllureLogger.LogStep("I select Non Arrival sub tab",
+              pom.SelectNonArrivalSubTab);
+        }
+                        
+
+        [Given("I take screenshot of Non Arrival sub Tab")]
+        public void GivenITakeScreenshotOfNonArrivalSubTab()
+        {
+            AllureLogger.LogStep("I take screenshot of Non Arrival sub Tab",
+              pom.TakeScreenshotOfNonArrivalSubTab);
         }
 
-        [Given("I take screenshot of No Show sub Tab")]
-        public void GivenITakeScreenshotOfNoShowSubTab()
-        {
-            AllureLogger.LogStep("I take screenshot of No Show sub Tab",
-              pom.TakeScreenshotOfNoShowSubTab);
-        }
 
+        [Given("I select action Manage Non Arrival")]
+        public void GivenISelectActionManageNonArrival()
+        {
+            AllureLogger.LogStep("I select action Manage Non Arrival",
+             pom.SelectActionManageNonArrivals);
+        }
 
 
 
@@ -1764,6 +1817,26 @@ namespace GTR_AUTOMATED.StepDefinitions
             pom.TakeScreenshotOfNoShow);
         }
 
+        [Given("I select Service is now arriving button")]
+        public void GivenISelectServiceIsNowArrivingButton()
+        {
+            AllureLogger.LogStep("I select Service is now arriving button",
+            pom.SelectServiceIsNowArrivingButton);
+        }
+
+        [Given("I take screenshot of Non Arrival")]
+        public void GivenITakeScreenshotOfNonArrival()
+        {
+            AllureLogger.LogStep("I take screenshot of Non Arrival",
+            pom.TakeScreenshotOfNonArrival);
+        }
+
+        [Given("I take screenshot of In Service \\/ Arriving Tab")]
+        public void GivenITakeScreenshotOfInServiceArrivingTab()
+        {
+            AllureLogger.LogStep("I take screenshot of In Service / Arriving Tab",
+            pom.TakeScreenshotOfInServiceArrivingTab);
+        }
 
 
 
@@ -2128,6 +2201,15 @@ namespace GTR_AUTOMATED.StepDefinitions
                 pom.FilterReturnPosition(ReturnPosition));
         }
 
+        [Given("I add Comment:")]
+        public void GivenIAddComment(Table table)
+        {
+            string Comment = table.Rows[0]["Comment"];
+            AllureLogger.LogStep($"I add Comment: {Comment}", () =>
+                pom.AddComment(Comment));
+        }
+
+
         [Given("I click OK dialog button of Revoke Departure")]
         public void GivenIClickOKDialogButtonOfRevokeDeparture()
         {
@@ -2213,10 +2295,10 @@ namespace GTR_AUTOMATED.StepDefinitions
         [Given("I enter Service Line Details:")]
         public void GivenIEnterServiceLineDetails(Table table)
         {
-            string RunNumber = table.Rows[0]["Run Number"];
-            string Memo = table.Rows[0]["Memo"];
+            string DiagramID = table.Rows[0]["Diagram ID"];
+            string Notes = table.Rows[0]["Notes"];
             string DutyNumber = table.Rows[0]["Duty Number"];
-            pom.EnterServiceLineDetails(RunNumber, Memo, DutyNumber);
+            pom.EnterServiceLineDetails(DiagramID, Notes, DutyNumber);
         }
 
                
@@ -2288,10 +2370,9 @@ namespace GTR_AUTOMATED.StepDefinitions
         [Given("I Edit Service Line Details:")]
         public void GivenIEditServiceLineDetails(Table table)
         {
-            string Memo = table.Rows[0]["Memo"];
             string Notes = table.Rows[0]["Notes"];
             string DutyNumber = table.Rows[0]["Duty Number"];
-            pom.EditServiceLineDetails(Memo, Notes, DutyNumber);
+            pom.EditServiceLineDetails( Notes, DutyNumber);
         }
 
         [Given("I click OK dialog button of Edit Service Line")]
@@ -2319,14 +2400,14 @@ namespace GTR_AUTOMATED.StepDefinitions
 
 
         // Available for Service Tab - Add a Sliding Comment to the Departure Service Line Step Definitions
-
+        
 
         [Given("I enter Notes:")]
         public void GivenIEnterNotes(Table table)
         {
             string Notes = table.Rows[0]["Notes"];
-            string Memo = table.Rows[0]["Memo"];
-            pom.EnterNotes(Memo, Notes);
+            string DutyNumber = table.Rows[0]["Duty Number"];
+            pom.EnterNotes(Notes, DutyNumber);
             
         }
 
@@ -2491,13 +2572,13 @@ namespace GTR_AUTOMATED.StepDefinitions
 
         // Verifying a Unit After its Arrival at the Yard Step Definitions
 
-
-        [Given("I Add Unit Attributes")]
-        public void GivenIAddUnitAttributes()
+        [Given("I click Verify by Engineer")]
+        public void GivenIClickVerifyByEngineer()
         {
-            AllureLogger.LogStep("I Add Unit Attributes",
-             pom.IAddUnitAttributes);
+            AllureLogger.LogStep("I click Verify by Engineer",
+             pom.ClickVerifyByEngineer);
         }
+                       
 
         [Given("I select Unit Attributes")]
         public void GivenISelectUnitAttributes()
@@ -2512,6 +2593,15 @@ namespace GTR_AUTOMATED.StepDefinitions
             AllureLogger.LogStep("I select dialog button Continue",
             pom.SelectDialogButtonContinue);
         }
+
+
+        [Given("I verify the unit")]
+        public void GivenIVerifyTheUnit()
+        {
+            AllureLogger.LogStep("I Verify the unit",
+               pom.VerifyTheUnit);
+        }
+
 
         [Given("I take screenshot of verified unit")]
         public void GivenITakeScreenshotOfVerifiedUnit()
@@ -2531,6 +2621,15 @@ namespace GTR_AUTOMATED.StepDefinitions
              pom.AddABlockToAUnit);
         }
 
+
+        [Given("I verify the unit is blocked")]
+        public void GivenIVerifyTheUnitIsBlocked()
+        {
+            AllureLogger.LogStep("I verify the unit is blocked",
+               pom.VerifyTheUnitIsBlocked);
+        }
+
+
         [Given("I take screenshot of blocked unit")]
         public void GivenITakeScreenshotOfBlockedUnit()
         {
@@ -2544,6 +2643,14 @@ namespace GTR_AUTOMATED.StepDefinitions
             AllureLogger.LogStep("I remove block from a unit",
              pom.RemoveBlockFromAUnit);
         }
+
+        [Given("I verify the unit is unblocked")]
+        public void GivenIVerifytheUnitIsunblocked()
+        {
+            AllureLogger.LogStep("I verify the unit is unblocked",
+               pom.VerifyTheUnitIsUnblocked);
+        }
+             
 
         [Given("I take screenshot of unblocked unit")]
         public void GivenITakeScreenshotOfUnblockedUnit()
@@ -2683,6 +2790,14 @@ namespace GTR_AUTOMATED.StepDefinitions
         // Depot View - Managing Placeholders Step Definitions
 
 
+        [Given("I select Manage Consists")]
+        public void GivenISelectManageConsists()
+        {
+            AllureLogger.LogStep("I select Manage Consists",
+            pom.SelectManageConsists);
+        }
+
+
 
         [Given("I take screenshot of Managing Placeholders")]
         public void GivenITakeScreenshotOfManagingPlaceholders()
@@ -2805,7 +2920,7 @@ namespace GTR_AUTOMATED.StepDefinitions
         [Given("I select start date")]
         public void GivenISelectStartDate()
         {
-            AllureLogger.LogStep("I select start date",
+           AllureLogger.LogStep("I select start date",
            pom.SelectStartDate);
         }
 
@@ -2880,6 +2995,233 @@ namespace GTR_AUTOMATED.StepDefinitions
             AllureLogger.LogStep("I take screenshot of Stopped Vehicles Report",
             pom.TakeScreenshotOfStoppedVehiclesReport);
         }
+
+
+
+
+        // Depot View - Notes Step Definition
+
+
+
+        [Given("I go to Notes tab")]
+        public void GivenIGoToNotesTab()
+        {
+            AllureLogger.LogStep("I go to Notes tab",
+              pom.GoToNotesTab);
+        }
+
+        [Given("I select Add Note button")]
+        public void GivenISelectAddNoteButton()
+        {
+            AllureLogger.LogStep("I select Add Note button",
+              pom.SelectAddNoteButton);
+        }
+
+        [Given("I open select value lookup of Note Type field")]
+        public void GivenIOpenSelectValueLookupOfNoteTypeField()
+        {
+            AllureLogger.LogStep("I open select value lookup of Note Type field",
+              pom.OpenSelectValueLookupOfNoteTypeField);
+        }
+
+        [Given("I select no.{int} record from Note Type table records")]
+        public void GivenISelectNo_RecordFromNoteTypeTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep("I select no. {0} record from Note Type table records", () =>
+                pom.SelectNoRecordFromNoteTypeTableRecords(recordNumber));
+        }
+
+        [Given("I enter the following details:")]
+        public void GivenIEnterTheFollowingDetails(Table table)
+        {
+            string Subject = table.Rows[0]["Subject"];
+            string Note = table.Rows[0]["Note"];
+            pom.EnterTheFollowingDetails(Subject, Note);
+        }
+                     
+
+        [Given("I save the note")]
+        public void GivenISaveTheNote()
+        {
+            AllureLogger.LogStep("I save the note",
+              pom.SaveTheNote);
+        }
+
+        [Given("I take screenshot of the saved note")]
+        public void GivenITakeScreenshotOfTheSavedNote()
+        {
+            AllureLogger.LogStep("I take screenshot of the saved note",
+              pom.TakeScreenshotOfTheSavedNote);
+        }
+
+        [Given("I expand the Notes tab")]
+        public void GivenIExpandTheNotesTab()
+        {
+            AllureLogger.LogStep("I expand the Notes tab",
+              pom.ExpandTheNotesTab);
+        }
+
+        [Given("I update the following details:")]
+        public void GivenIUpdateTheFollowingDetails(Table table)
+        {
+            string Note = table.Rows[0]["Note"];
+            pom.UpdateTheFollowingDetails(Note);
+        }
+
+
+
+        [Given("I take screenshot of Updated note")]
+        public void GivenITakeScreenshotOfUpdatedNote()
+        {
+            AllureLogger.LogStep("I take screenshot of Updated note",
+              pom.TakeScreenshotOfUpdatedNote);
+        }
+
+        [Given("I select Delete note")]
+        public void GivenISelectDeleteNote()
+        {
+            AllureLogger.LogStep("I select Delete note",
+              pom.SelectDeleteNote);
+        }
+
+        [Given("I take screenshot of Deleted note")]
+        public void GivenITakeScreenshotOfDeletedNote()
+        {
+            AllureLogger.LogStep("I take screenshot of Deleted note",
+              pom.TakeScreenshotOfDeletedNote);
+        }
+
+
+
+
+        // Enable Shunt Mode Step Definitions
+
+
+        [Given("I take screenshot of Shunt Mode Attribute")]
+        public void GivenITakeScreenshotOfShuntModeAttribute()
+        {
+            AllureLogger.LogStep("I take screenshot of Shunt Mode Attribute",
+              pom.TakeScreenshotOfShuntModeAttribute);
+        }
+
+        [Given("I take screenshot of Deleted Shunt Mode Attribute")]
+        public void GivenITakeScreenshotOfDeletedShuntModeAttribute()
+        {
+            AllureLogger.LogStep("I take screenshot of Deleted Shunt Mode Attribute",
+              pom.TakeScreenshotOfDeletedShuntModeAttribute);
+        }
+
+
+
+
+        // Departure Board Step Definitions
+
+
+
+        [Given("I select Allocate Departure Timetable")]
+        public void GivenISelectAllocateDepartureTimetable()
+        {
+            AllureLogger.LogStep("I select Allocate Departure Timetable",
+            pom.SelectAllocateDepartureTimetable);
+        }
+
+        [Given("I verify Allocated Departure Service in Depot View Tab")]
+        public void GivenIVerifyAllocatedDepartureServiceInDepotViewTab()
+        {
+            AllureLogger.LogStep("I verify Allocated Departure Service in Depot View Tab",
+               pom.VerifyAllocatedDepartureServiceInDepotViewTab);
+        }
+
+        [Given("I take screenshot of Allocated Departure Service")]
+        public void GivenITakeScreenshotOfAllocatedDepartureService()
+        {
+            AllureLogger.LogStep("I take screenshot of Allocated Departure Service",
+              pom.TakeScreenshotOfAllocatedDepartureService);
+        }
+
+        [Given("I Add Notes:")]
+        public void GivenIAddNotes(Table table)
+        {
+            string Notes = table.Rows[0]["Notes"];
+            pom.AddNotes(Notes);
+        }
+
+
+        [Given("I take screenshot of Edit Service Line")]
+        public void GivenITakeScreenshotOfEditServiceLine()
+        {
+            AllureLogger.LogStep("I take screenshot of Edit Service Line",
+              pom.TakeScreenshotOfEditServiceLine);
+        }
+
+        [Given("I select Depot departure board button")]
+        public void GivenISelectDepotDepartureBoardButton()
+        {
+            AllureLogger.LogStep("I select Depot departure board button",
+              pom.SelectDepotDepartureBoardButton);
+        }
+
+        [Given("I take screenshot of Depot Departure Board")]
+        public void GivenITakeScreenshotOfDepotDepartureBoard()
+        {
+            AllureLogger.LogStep("I take screenshot of Depot Departure Board",
+              pom.TakeScreenshotOfDepotDepartureBoard);
+        }
+
+
+
+
+
+        // Unassign and Remove comment Departure Board Step Definitions
+
+        [Given("I select Unassign Train")]
+        public void GivenISelectUnassignTrain()
+        {
+            AllureLogger.LogStep("I select Unassign Train",
+            pom.SelectUnassignTrain);
+        }
+
+        [Given("I verify Allocated Departure Service Unassigned")]
+        public void GivenIVerifyAllocatedDepartureServiceUnassigned()
+        {
+            AllureLogger.LogStep("I verify Allocated Departure Service Unassigned",
+               pom.VerifyAllocatedDepartureServiceUnassigned);
+        }
+
+        [Given("I take screenshot of Unassigned Allocated Departure Service")]
+        public void GivenITakeScreenshotOfUnassignedAllocatedDepartureService()
+        {
+            AllureLogger.LogStep("I take screenshot of Unassigned Allocated Departure Service",
+               pom.TakeScreenshotOfUnassignedAllocatedDepartureService);
+        }
+
+        [Given("I remove Notes")]
+        public void GivenIRemoveNotes()
+        {
+            AllureLogger.LogStep("I remove Notes",
+             pom.RemoveNotes);
+        }
+
+        [Given("I take screenshot of removed Notes")]
+        public void GivenITakeScreenshotOfRemovedNotes()
+        {
+            AllureLogger.LogStep("I take screenshot of removed Notes",
+               pom.TakeScreenshotOfRemovedNotes);
+        }
+
+        [Given("I take screenshot of Unassign and Remove comment Departure Board")]
+        public void GivenITakeScreenshotOfUnassignAndRemoveCommentDepartureBoard()
+        {
+            AllureLogger.LogStep("I take screenshot of Unassign and Remove comment Departure Board",
+               pom.TakeScreenshotOfUnassignAndRemoveCommentDepartureBoard);
+        }
+
+
+
+
+
+
+
 
 
 

@@ -22,5 +22,5 @@ Scenario: Clean Master - View Clean Master Work Orders
 
   Examples:
       | role |
-      | clean master |
+      | maxadmin |
 

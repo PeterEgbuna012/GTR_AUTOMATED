@@ -496,6 +496,17 @@ namespace GTR_AUTOMATED.StepDefinitions
 
         //Returning assets on a Despatch record Step Definitions
 
+        [Given("I open application Despatches \\(MXR)")]
+        public void GivenIOpenApplicationDespatchesMXR()
+        {
+            AllureLogger.LogStep("Open Go To Menu",
+                pom.OpenGoToMenu);
+            AllureLogger.LogStep("Open Purchasing Menu",
+                pom.OpenPurchasingMenu);
+            AllureLogger.LogStep("I open application Despatches (MXR) ",
+                pom.OpenApplicationDespatchesMXR);
+        }
+
 
         [Given("I open application Despatches \\(MXR) from Fav Menu")]
         public void GivenIOpenApplicationDespatchesMXRFromFavMenu()

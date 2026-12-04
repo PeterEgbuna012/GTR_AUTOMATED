@@ -13,7 +13,7 @@ Scenario: Prepping Tab - Prepping and Unprepping a Unit
 	And I open application Depot Management (BRDF)
 	And I filter table Yard Asset:
        | Yard Asset | 
-       | SELHURST-YARD |
+       | BRIGHTON-YARD |
 	And I select no.1 record Yard Asset table records
 	#And I select Unit on Roads
 	#And I Select Create Move Request

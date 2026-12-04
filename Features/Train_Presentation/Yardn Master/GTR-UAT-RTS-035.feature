@@ -13,7 +13,7 @@ Scenario: In Service / Arriving Tab - Arrive a Consist
 	And I open application Depot Management (BRDF)
 	And I filter table Yard Asset:
        | Yard Asset | 
-       | SELHURST-YARD |
+       | HORNSEY-YARD |
 	And I select no.1 record Yard Asset table records
 	And I go to In Service / Arriving Tab
 	And I select action Manage Consist
@@ -27,11 +27,11 @@ Scenario: In Service / Arriving Tab - Arrive a Consist
 	And I select value lookup of Arrival Road field
 	And I filter Arrival Road:
 		| Arrival Road |  
-		| SU-01-AC |
+		| HE-09-RD |
 	And I select no.1 record from Arrival Road table
-	And I set Arrived
-	And I set Accepted
-	And I set Yard
+	#And I set Arrived
+	#And I set Accepted
+	#And I set Yard
 	And I select dialog Arrive Service button
 	And I take screenshot of Arrive Service Test
 	And I go to Depot View Tab

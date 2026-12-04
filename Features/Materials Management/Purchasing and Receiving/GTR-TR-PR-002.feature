@@ -34,6 +34,7 @@ Scenario: Receiving New Consumable Material
       | Goods Receipt Label Report |
     And I select no. 1 from Reports table records
 	And I set (Radio) field to "Immediate"
+	And I submit Report
 	And I wait for page to load
 	And I take screenshot of Receiving New Consumable Material test
 

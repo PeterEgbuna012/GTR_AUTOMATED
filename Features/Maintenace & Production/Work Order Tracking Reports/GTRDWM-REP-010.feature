@@ -14,7 +14,7 @@ Scenario: Fleet Meter Based PM overview
 	  And I open application Work Order Tracking (BRDA)
 	  And I select action Run Reports
 	  And I filter Report table:
-		| Report | 
+		| Reports | 
 		| Frequency Based Maintenance Plan |
 	  And I select no. 1 record from Reports table records
 	  And I enter class:

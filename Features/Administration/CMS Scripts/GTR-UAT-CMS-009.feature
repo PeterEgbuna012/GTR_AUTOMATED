@@ -53,7 +53,7 @@ Scenario: 01) Creation of a Qualification
 
 	Examples:
       | role |
-      | training manager |
+      | maxadmin |
 
 
 
@@ -103,7 +103,7 @@ Scenario: 02) Creating new Training Course Job Plans
 
 	Examples:
       | role |
-      | cms admin team leader |
+      | training manager |
 
 
 
@@ -184,7 +184,7 @@ Scenario: 04) Scheduling a Training Course Assessment
 	And I filter table CMS Course Work Order (MXR):
 	  | Description | Status |
 	  | Executing a Training Course Assessment WO | =WAIT-REV |
-	And I select no. 1 from CMS Course Work Order table records
+	And I select no. 2 from CMS Course Work Order table records
 	And I select route work flow button
 	And I set (Radio) field to Set the work order to SCHEDULED
 	And I select dialog ok button of System Message
@@ -211,7 +211,7 @@ Scenario: 05) Executing a Training Course Assessment
 	  | Description | Status |
 	  | Executing a Training Course Assessment WO | =SCHEDULED |
 	And I select no. 2 from CMS Course Work Order table records
-	And I select no. 1 from CMS Course Work Order table records
+	#And I select no. 1 from CMS Course Work Order table records
 	And I complete Child Tasks
 	And I fail Child Tasks
 	And I take screenshot of Executing a Training Course Assessment

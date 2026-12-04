@@ -118,7 +118,7 @@ namespace GTR_AUTOMATED.Features.MaintenaceProduction.SandingAndToiletAvailabili
         [global::NUnit.Framework.CategoryAttribute("allure.label.layer:e2e")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.owner:Peter")]
         [global::NUnit.Framework.CategoryAttribute("allure.label.suite:GTR-UAT-RTS-0.0.2")]
-        [global::NUnit.Framework.TestCaseAttribute("maxadmin", "0", null)]
+        [global::NUnit.Framework.TestCaseAttribute("fam user", "0", null)]
         public async global::System.Threading.Tasks.Task ToiletAvailabilityReport(string role, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -159,22 +159,22 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
  await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table345 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table385 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table345.AddRow(new string[] {
+                table385.AddRow(new string[] {
                             "Train Toilet Availability Report"});
 #line 16
- await testRunner.AndAsync("I filter Reports:", ((string)(null)), table345, "And ");
+ await testRunner.AndAsync("I filter Reports:", ((string)(null)), table385, "And ");
 #line hidden
 #line 19
  await testRunner.AndAsync("I select no. 1 record from Train Toilet Availability Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table346 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table386 = new global::Reqnroll.Table(new string[] {
                             "Area"});
-                table346.AddRow(new string[] {
+                table386.AddRow(new string[] {
                             "=SOUTHERN"});
 #line 20
- await testRunner.AndAsync("I enter Area:", ((string)(null)), table346, "And ");
+ await testRunner.AndAsync("I enter Area:", ((string)(null)), table386, "And ");
 #line hidden
 #line 23
     await testRunner.AndAsync("I set (Radio) field to \"Immediate\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

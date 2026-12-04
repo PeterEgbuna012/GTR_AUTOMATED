@@ -156,8 +156,6 @@ namespace GTR_AUTOMATED.StepDefinitions
         {
             string Summary = table.Rows[0]["Summary"];
             string Details = table.Rows[0]["Details"];
-
-
             pom.EnterFollowingData(Summary, Details);
         }
 
@@ -167,8 +165,6 @@ namespace GTR_AUTOMATED.StepDefinitions
         {
             string Summary = table.Rows[0]["Summary"];
             string Details = table.Rows[0]["Details"];
-
-
             pom.EnterFollowing(Summary, Details);
         }
                

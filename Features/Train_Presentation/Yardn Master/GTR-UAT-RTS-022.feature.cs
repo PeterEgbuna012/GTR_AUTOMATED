@@ -155,12 +155,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 13
  await testRunner.AndAsync("I open application Depot Management (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table748 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table790 = new global::Reqnroll.Table(new string[] {
                             "Yard Asset"});
-                table748.AddRow(new string[] {
-                            "SELHURST-YARD"});
+                table790.AddRow(new string[] {
+                            "BRIGHTON-YARD"});
 #line 14
- await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table748, "And ");
+ await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table790, "And ");
 #line hidden
 #line 17
  await testRunner.AndAsync("I select no.1 record Service Management table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -176,9 +176,6 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
 #line 21
  await testRunner.AndAsync("I select OK dialog button of Cancel Service Line", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 22
- await testRunner.AndAsync("I select Ok dialog system message of Cancel Service Line", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 23
  await testRunner.AndAsync("I take screenshot of canceled service in Available for Service Tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

@@ -196,6 +196,14 @@ namespace GTR_AUTOMATED.StepDefinitions
             pom.PressButtonLockUnlockAToiletAsset);
         }
 
+        [Given("I select dialog Yes button")]
+        public void GivenISelectDialogYesButton()
+        {
+            AllureLogger.LogStep("I select dialog Yes button",
+                pom.SelectDialogYesButton);
+        }
+
+
         [Given("I enter following Toilet Checker data:")]
         public void GivenIEnterFollowingToiletCheckerData(Table table)
         {
@@ -547,6 +555,14 @@ namespace GTR_AUTOMATED.StepDefinitions
             AllureLogger.LogStep($"I filter table Reports: {Reports}", () =>
                 pom.FilterTableToiletCheckerReports(Reports));
         }
+
+        [Given("I select no. {int} record from Toilet Checker Reports table records")]
+        public void GivenISelectNo_RecordFromToiletCheckerReportsTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Toilet Checker Reports table records",
+              () => pom.SelectNoRecordFromToiletCheckerReportsTableRecord(recordNumber));
+        }
+
 
         [Given("I select no. {int} record from Toilet Checker Reports table record")]
         public void GivenISelectNo_RecordFromToiletCheckerReportsTableRecord(int recordNumber)

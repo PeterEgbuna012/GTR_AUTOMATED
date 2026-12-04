@@ -133,7 +133,23 @@ namespace GTR_AUTOMATED.Pages
                SafeActions.Click(driver, By.Id("titlebar-tb_gotoButton"),
                                  "Go To button"));
 
-         public void WarranityMenu() =>
+        public void OpenPurchasingMenu() =>
+            AllureLogger.LogStep("Open [Purchasing] menu", () =>
+                SafeActions.Click(driver, By.Id("menu0_PURCHASE_MODULE_a_tnode"),
+                                  "Purchasing menu node"));
+
+          public void OpenApplicationDespatchesMXR() =>
+          AllureLogger.LogStep("I open application Despatches (MXR)", () =>
+          {
+              SafeActions.Click(
+                  driver,
+                  By.Id("menu0_PURCHASE_MODULE_sub_changeapp_MXRDESPATCH_a_tnode"),
+                  "I open application Despatches (MXR)");
+                   Task.Delay(3000).Wait();
+          });
+
+
+        public void WarranityMenu() =>
             AllureLogger.LogStep("Open Warranity menu", () =>
                 SafeActions.Click(driver, By.Id("menu0_PLUSTWARR_MODULE_a_tnode"),
                                   "Open Warranity menu"));

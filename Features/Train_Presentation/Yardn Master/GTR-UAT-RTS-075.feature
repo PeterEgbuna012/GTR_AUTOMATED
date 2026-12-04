@@ -27,7 +27,7 @@ Scenario: Departure history
 	And I select value lookup of changed By field
 	And I filter Person table records:
        | Person |
-       | POM-UAT1 |
+       | PEGBUNA |
 	And I select no.1 record Person table records
 	And I click the OK button
 	And I set (Radio) field to "Immediate"
