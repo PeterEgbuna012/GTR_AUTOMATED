@@ -155,12 +155,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 14
  await testRunner.AndAsync("I open application Depot Management (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table894 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table910 = new global::Reqnroll.Table(new string[] {
                             "Yard Asset"});
-                table894.AddRow(new string[] {
+                table910.AddRow(new string[] {
                             "LITTLEHAMPTON-YARD"});
 #line 15
- await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table894, "And ");
+ await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table910, "And ");
 #line hidden
 #line 18
  await testRunner.AndAsync("I select no.1 record Yard Asset table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -171,12 +171,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 20
  await testRunner.AndAsync("I select Depot Menu Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table895 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table911 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table895.AddRow(new string[] {
+                table911.AddRow(new string[] {
                             "Depot History"});
 #line 21
- await testRunner.AndAsync("I filter Reports table records:", ((string)(null)), table895, "And ");
+ await testRunner.AndAsync("I filter Reports table records:", ((string)(null)), table911, "And ");
 #line hidden
 #line 24
  await testRunner.AndAsync("I select no.1 record Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -190,12 +190,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 27
  await testRunner.AndAsync("I select value lookup of changed By field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table896 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table912 = new global::Reqnroll.Table(new string[] {
                             "Person"});
-                table896.AddRow(new string[] {
+                table912.AddRow(new string[] {
                             "PEGBUNA"});
 #line 28
- await testRunner.AndAsync("I filter Person table records:", ((string)(null)), table896, "And ");
+ await testRunner.AndAsync("I filter Person table records:", ((string)(null)), table912, "And ");
 #line hidden
 #line 31
  await testRunner.AndAsync("I select no.1 record Person table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

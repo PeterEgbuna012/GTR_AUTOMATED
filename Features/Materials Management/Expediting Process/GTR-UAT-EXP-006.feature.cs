@@ -160,12 +160,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 18
   await testRunner.AndAsync("I select New Purchase Requisition", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table480 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table496 = new global::Reqnroll.Table(new string[] {
                             "Purchase Requisition"});
-                table480.AddRow(new string[] {
+                table496.AddRow(new string[] {
                             "Approving a PR Non stocked Item Test"});
 #line 19
-   await testRunner.AndAsync("I enter following Purchase Requisition:", ((string)(null)), table480, "And ");
+   await testRunner.AndAsync("I enter following Purchase Requisition:", ((string)(null)), table496, "And ");
 #line hidden
 #line 22
   await testRunner.AndAsync("I enter Required Date", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -173,12 +173,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 23
   await testRunner.AndAsync("I choose Select Value from Detail Menu of Company Field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table481 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table497 = new global::Reqnroll.Table(new string[] {
                             "Description"});
-                table481.AddRow(new string[] {
+                table497.AddRow(new string[] {
                             "BUCK & HICKMAN (WEST THURROCK)"});
 #line 24
-  await testRunner.AndAsync("I filter table Company Field:", ((string)(null)), table481, "And ");
+  await testRunner.AndAsync("I filter table Company Field:", ((string)(null)), table497, "And ");
 #line hidden
 #line 27
   await testRunner.AndAsync("I select no. 1 record from Company table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -198,14 +198,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 32
   await testRunner.AndAsync("I select Material from Line Type dropdown options", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table482 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table498 = new global::Reqnroll.Table(new string[] {
                             "Material Description",
                             "Line Cost"});
-                table482.AddRow(new string[] {
+                table498.AddRow(new string[] {
                             "NON-STOCKED TEST",
                             "100"});
 #line 33
-  await testRunner.AndAsync("I enter following Material Details:", ((string)(null)), table482, "And ");
+  await testRunner.AndAsync("I enter following Material Details:", ((string)(null)), table498, "And ");
 #line hidden
 #line 36
   await testRunner.AndAsync("I open Select Value lookup for Order Unit field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -217,14 +217,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
   await testRunner.AndAsync("I choose Go To Work Order tacking (BRDA) from Detail Menu of Work Order tacking f" +
                         "ield", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table483 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table499 = new global::Reqnroll.Table(new string[] {
                             "Description",
                             "Status"});
-                table483.AddRow(new string[] {
+                table499.AddRow(new string[] {
                             "Completing a CM Work Order for Review",
                             "=COMP-WREV"});
 #line 39
-  await testRunner.AndAsync("I filter table CM Work Order:", ((string)(null)), table483, "And ");
+  await testRunner.AndAsync("I filter table CM Work Order:", ((string)(null)), table499, "And ");
 #line hidden
 #line 42
   await testRunner.AndAsync("I select no. 1 record from CM Work Order table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -238,12 +238,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 45
   await testRunner.AndAsync("I open Select Value lookup for Ship To field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table484 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table500 = new global::Reqnroll.Table(new string[] {
                             "Ship To"});
-                table484.AddRow(new string[] {
+                table500.AddRow(new string[] {
                             "GTR-HE"});
 #line 46
-  await testRunner.AndAsync("I filter table Ship To:", ((string)(null)), table484, "And ");
+  await testRunner.AndAsync("I filter table Ship To:", ((string)(null)), table500, "And ");
 #line hidden
 #line 49
   await testRunner.AndAsync("I select no. 1 record from Ship To table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -334,12 +334,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 81
  await testRunner.GivenAsync(string.Format("I sign as {0}", role), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-                global::Reqnroll.Table table485 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table501 = new global::Reqnroll.Table(new string[] {
                             "Purchase Requisition"});
-                table485.AddRow(new string[] {
+                table501.AddRow(new string[] {
                             "Approving a PR Non stocked Item Test"});
 #line 82
-  await testRunner.AndAsync("I filter Portlet table Purchase Requisition:", ((string)(null)), table485, "And ");
+  await testRunner.AndAsync("I filter Portlet table Purchase Requisition:", ((string)(null)), table501, "And ");
 #line hidden
 #line 85
      await testRunner.AndAsync("I select no. 1 record from Purchase Requisition Portlet table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -350,12 +350,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 87
  await testRunner.AndAsync("I select view PR details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table486 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table502 = new global::Reqnroll.Table(new string[] {
                             "Quantity"});
-                table486.AddRow(new string[] {
+                table502.AddRow(new string[] {
                             "10"});
 #line 88
- await testRunner.AndAsync("I enter quantity:", ((string)(null)), table486, "And ");
+ await testRunner.AndAsync("I enter quantity:", ((string)(null)), table502, "And ");
 #line hidden
 #line 91
  await testRunner.AndAsync("I save record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -366,14 +366,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 94
  await testRunner.AndAsync("I select New Row button under Work Log", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table487 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table503 = new global::Reqnroll.Table(new string[] {
                             "Summary",
                             "Details"});
-                table487.AddRow(new string[] {
+                table503.AddRow(new string[] {
                             "Non stocked Auto Test",
                             "Approving a PR - Stocked Item Auto Test"});
 #line 95
- await testRunner.AndAsync("I enter following Item data:", ((string)(null)), table487, "And ");
+ await testRunner.AndAsync("I enter following Item data:", ((string)(null)), table503, "And ");
 #line hidden
 #line 98
  await testRunner.AndAsync("I save record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -393,14 +393,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 103
  await testRunner.AndAsync("I open application Purchase Orders (Tr)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table488 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table504 = new global::Reqnroll.Table(new string[] {
                             "Purchase Orders",
                             "Status"});
-                table488.AddRow(new string[] {
+                table504.AddRow(new string[] {
                             "Approving a PR - Stocked Item Test",
                             "=APPR"});
 #line 104
- await testRunner.AndAsync("I filter table Purchase Orders (Tr):", ((string)(null)), table488, "And ");
+ await testRunner.AndAsync("I filter table Purchase Orders (Tr):", ((string)(null)), table504, "And ");
 #line hidden
 #line 107
  await testRunner.AndAsync("I select no. 1 record from Purchase Orders table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -429,14 +429,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 115
  await testRunner.AndAsync("I add new row under Work Log tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table489 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table505 = new global::Reqnroll.Table(new string[] {
                             "Summary",
                             "Details"});
-                table489.AddRow(new string[] {
+                table505.AddRow(new string[] {
                             "Non stocked Auto Test",
                             "Approving a PR Non stocked Item Test"});
 #line 116
- await testRunner.AndAsync("I enter following PO Work Log data:", ((string)(null)), table489, "And ");
+ await testRunner.AndAsync("I enter following PO Work Log data:", ((string)(null)), table505, "And ");
 #line hidden
 #line 119
  await testRunner.AndAsync("I save record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

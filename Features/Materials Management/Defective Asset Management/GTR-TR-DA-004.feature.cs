@@ -157,14 +157,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
   await testRunner.AndAsync("I open application Despatches (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table446 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table462 = new global::Reqnroll.Table(new string[] {
                             "Despatches",
                             "Status"});
-                table446.AddRow(new string[] {
+                table462.AddRow(new string[] {
                             "MAT-HE-DIRTY",
                             "=DESPATCHED"});
 #line 16
-  await testRunner.AndAsync("I filter table Despatches:", ((string)(null)), table446, "And ");
+  await testRunner.AndAsync("I filter table Despatches:", ((string)(null)), table462, "And ");
 #line hidden
 #line 19
      await testRunner.AndAsync("I select no. 3 record from Despatches table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

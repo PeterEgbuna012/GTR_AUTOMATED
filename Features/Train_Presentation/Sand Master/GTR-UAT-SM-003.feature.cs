@@ -161,12 +161,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 17
     await testRunner.AndAsync("I select value option Unit ID field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table646 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table662 = new global::Reqnroll.Table(new string[] {
                             "ID"});
-                table646.AddRow(new string[] {
+                table662.AddRow(new string[] {
                             "171"});
 #line 18
-     await testRunner.AndAsync("I filter table Unit ID:", ((string)(null)), table646, "And ");
+     await testRunner.AndAsync("I filter table Unit ID:", ((string)(null)), table662, "And ");
 #line hidden
 #line 21
     await testRunner.AndAsync("I select no. 1 record from Unit ID table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

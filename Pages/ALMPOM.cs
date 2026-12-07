@@ -4,6 +4,8 @@ using OpenQA.Selenium;
 using OpenQA.Selenium.Interactions;
 using OpenQA.Selenium.Support.UI;
 using Reqnroll;
+using System.Diagnostics.Metrics;
+using System.Reflection;
 
 namespace GTR_AUTOMATED.Pages
 {
@@ -396,7 +398,7 @@ namespace GTR_AUTOMATED.Pages
        AllureLogger.LogStep("I select dialog button Yes", () =>
 
           SafeActions.Click(driver,
-              By.CssSelector("#me1720906-pb"),
+              By.XPath("//button[@ctype='pushbutton' and normalize-space()='Yes']"),
               "I select dialog button Yes"));
 
         public void VerifyAssetTableHasNoRecords()
@@ -2389,6 +2391,870 @@ namespace GTR_AUTOMATED.Pages
                throw new Exception("Test failed while taking screenshot.", ex);
            }
        });
+
+
+
+
+
+
+        // Create a Characteristic Meter POM Step Definitions
+
+
+
+          public void MetersApplication() =>
+        AllureLogger.LogStep("Launch Meters Application", () =>
+           SafeActions.Click(driver, By.XPath("//span[normalize-space()='Meters']"),
+                      "Launch Meters Application"));
+
+
+         public void EnterFollowingMeterDetails(string Meter, string Description) =>
+       AllureLogger.LogStep(
+            $"I enter following Meter details = Meter '{Meter}', Description = '{Description}'",
+            () =>
+            {
+                 WebDriverWait wait = new WebDriverWait(
+                    driver,
+                    TimeSpan.FromSeconds(50));
+
+                 // Location ID - required field with maximum length of 20
+                 By MeterFilterLocator = By.CssSelector(
+                "input[aria-required='true'][maxlength='10']");
+
+                 // Description - stable accessible label
+                 By DescriptionFilterLocator = By.CssSelector(
+                "input[aria-label='Meter description']");
+
+                IWebElement MeterFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(MeterFilterLocator));
+
+                MeterFilter.Click();
+                MeterFilter.SendKeys(Keys.Control + "a");
+                MeterFilter.SendKeys(Keys.Delete);
+                MeterFilter.SendKeys(Meter);
+                IWebElement DescriptionFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(DescriptionFilterLocator));
+                DescriptionFilter.Click();
+                DescriptionFilter.SendKeys(Keys.Control + "a");
+                DescriptionFilter.SendKeys(Keys.Delete);
+                DescriptionFilter.SendKeys(Description);
+                Task.Delay(5000).Wait();
+            });
+
+
+         public void OpenSelectValueLookupOfMeterTypeField() =>
+       AllureLogger.LogStep("I open Select Value lookup of Meter Type field", () =>
+       {
+           SafeActions.Click(
+               driver,
+               By.CssSelector("img[ev='metertypelist'][title='Select Value']"),
+               "I open Select Value lookup of Meter Type field");
+               Task.Delay(3000).Wait();
+       });
+
+
+         public void FilterTableMeterType(string MeterType) =>
+       AllureLogger.LogStep($"filter table Meter Type = '{MeterType}'", () =>
+       {
+           WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+           By MeterTypeFilterLocator = By.CssSelector("input.tablefilterfield[id*='[C:0]'][id$='_txt-tb']");
+           IWebElement MeterTypeFilter = wait.Until(SeleniumWaits.ElementToBeClickable(MeterTypeFilterLocator));
+           MeterTypeFilter.Click();
+           MeterTypeFilter.Clear();
+           MeterTypeFilter.SendKeys(MeterType);
+           MeterTypeFilter.SendKeys(Keys.Enter);
+           Task.Delay(5000).Wait();
+       });
+
+        public void SelectNoRecordFromMeterTypeTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Meter Type Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"lookup_page1_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Meter Type Table Records");
+                Task.Delay(3000).Wait();
+            });
+        }
+
+         public void OpenSelectValueLookupOfDomainField() =>
+       AllureLogger.LogStep("I open Select Value lookup of Domain field", () =>
+       {
+           SafeActions.Click(
+               driver,
+               By.CssSelector("img[title='Select Value'][ev='domain']"),
+               "I open Select Value lookup of Domain field");
+               Task.Delay(3000).Wait();
+       });
+
+
+         public void FilterTableDomain(string Domain) =>
+       AllureLogger.LogStep($"filter table Domain = Domain '{Domain}'", () =>
+       {
+           WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+           By DomainFilterLocator = By.CssSelector("input[id*='_tfrow_[C:0]_txt-tb']");
+           IWebElement DomainFilter = wait.Until(SeleniumWaits.ElementToBeClickable(DomainFilterLocator));
+           DomainFilter.Click();
+           DomainFilter.Clear();
+           DomainFilter.SendKeys(Domain);
+           DomainFilter.SendKeys(Keys.Enter);
+           Task.Delay(5000).Wait();
+       });
+
+
+         public void SelectNoRecordFromDomainTableRecords(int recordNumber)
+         {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Domain Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"lookup_page1_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Domain Table Records");
+                Task.Delay(3000).Wait();
+            });
+         }
+
+         public void TakeScreenshotOfCreateACharacteristicMeterTestScenario() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP12SC01", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP12SC01.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP12SC01_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+
+
+
+        // Delete Characteristic Meter POM Step Definitions
+
+
+
+          public void FilterMeters(string Meter, string Description) =>
+       AllureLogger.LogStep(
+            $"I filter Meters = Meters '{Meter}', Description = '{Description}'",
+            () =>
+            {
+                 WebDriverWait wait = new WebDriverWait(
+                    driver,
+                    TimeSpan.FromSeconds(50));
+
+                 // Location ID - required field with maximum length of 20
+                 By MeterFilterLocator = By.CssSelector(
+                "input.tablefilterfield.queryField[id*='[C:1]']");
+
+                 // Description - stable accessible label
+                 By DescriptionFilterLocator = By.CssSelector(
+                "input.tablefilterfield.queryField[id*='[C:2]']");
+
+                IWebElement MeterFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(MeterFilterLocator));
+
+                MeterFilter.Click();
+                MeterFilter.SendKeys(Keys.Control + "a");
+                MeterFilter.SendKeys(Keys.Delete);
+                MeterFilter.SendKeys(Meter);
+                IWebElement DescriptionFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(DescriptionFilterLocator));
+                DescriptionFilter.Click();
+                DescriptionFilter.SendKeys(Keys.Control + "a");
+                DescriptionFilter.SendKeys(Keys.Delete);
+                DescriptionFilter.SendKeys(Description);
+                DescriptionFilter.SendKeys(Keys.Enter);
+                Task.Delay(5000).Wait();
+            });
+
+
+         public void SelectNoRecordFromMetersTableRecords(int recordNumber)
+         {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Meters Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"m6a7dfd2f_tdrow_[C:1]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Meters Table Records");
+                Task.Delay(3000).Wait();
+            });
+         }
+
+        public void DeleteMeters() =>
+        AllureLogger.LogStep("I select Delete Meters", () =>
+             SafeActions.Click(
+                  driver,
+                  By.XPath("//a[@role='menuitem' and .//span[normalize-space()='Delete Meter']]"),
+                 "I select Delete Meters"));
+
+
+        public void VerifyMetersTableHasNoRecords()
+        {
+
+            AllureLogger.LogStep("I verify Meters table has no records", () =>
+            {
+                // Click the refresh button
+                var refreshButton = By.CssSelector("#m6a7dfd2f-img5");
+                SafeActions.Click(driver, refreshButton, "Clicking refresh button on table");
+
+                // Wait for the table to reload – use a reliable condition
+                WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+                wait.Until(d =>
+                {
+                    var rows = d.FindElements(By.CssSelector("#m6a7dfd2f_tbod_tempty_tcell_statictext-lb"));
+                    return rows.Count == 0 || rows.All(row => row.Text.Contains("There are no rows to display") || string.IsNullOrWhiteSpace(row.Text));
+                });
+
+                // Verify that no records exist in the table
+                var tableRows = driver.FindElements(By.CssSelector("#m6a7dfd2f_tbod_tempty_tcell_statictext-lb"));
+                int rowCount = tableRows.Count;
+
+                // If table shows a "no records" placeholder row, consider it as empty
+                if (rowCount > 0 && tableRows.Any(row => !row.Text.Contains("There are no rows to display.") && !string.IsNullOrWhiteSpace(row.Text)))
+                {
+                    throw new Exception($"Expected 0 records in the table, but found {rowCount}.");
+                }
+            });
+
+        }
+
+         public void TakeScreenshotOfDeleteCharacteristicMeterTestScenario() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP12SC02", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP12SC02.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP12SC02_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+
+
+
+
+        // Create a Continuous Meter POM Step Definitions
+
+
+
+
+         public void OpenSelectValueLookupOfReadingTypeField() =>
+       AllureLogger.LogStep("I open Select Value lookup of Reading Type field", () =>
+       {
+           SafeActions.Click(
+               driver,
+               By.CssSelector("img[ev='readingtypelist'][title='Select Value']"),
+               "I open Select Value lookup of Reading Type field");
+               Task.Delay(3000).Wait();
+       });
+
+
+        public void FilterTableReadingType(string ReadingType) =>
+       AllureLogger.LogStep($"filter table Reading Type = '{ReadingType}'", () =>
+       {
+           WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+           By ReadingTypeFilterLocator = By.CssSelector("input.tablefilterfield[id*='[C:0]'][id$='_txt-tb']");
+           IWebElement ReadingTypeFilter = wait.Until(SeleniumWaits.ElementToBeClickable(ReadingTypeFilterLocator));
+           ReadingTypeFilter.Click();
+           ReadingTypeFilter.Clear();
+           ReadingTypeFilter.SendKeys(ReadingType);
+           ReadingTypeFilter.SendKeys(Keys.Enter);
+           Task.Delay(5000).Wait();
+       });
+
+
+        public void SelectNoRecordFromReadingTypeTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Reading Type Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"lookup_page1_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Reading Type Table Records");
+                Task.Delay(3000).Wait();
+            });
+        }
+
+         public void OpenSelectValueLookupOfUnitOfMeasureField() =>
+       AllureLogger.LogStep("I open Select Value lookup of Unit of Measure field", () =>
+       {
+           SafeActions.Click(
+               driver,
+               By.CssSelector("img[ev='measureunit'][title='Select Value']"),
+               "I open Select Value lookup of Unit of Measure field");
+               Task.Delay(3000).Wait();
+       });
+
+
+         public void FilterTableUnitOfMeasure(string UnitofMeasure) =>
+       AllureLogger.LogStep($"filter table Unit Of Measure = '{UnitofMeasure}'", () =>
+       {
+           WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+           By UnitofMeasureFilterLocator = By.CssSelector("input.tablefilterfield[id*='[C:0]'][id$='_txt-tb']");
+           IWebElement UnitofMeasureFilter = wait.Until(SeleniumWaits.ElementToBeClickable(UnitofMeasureFilterLocator));
+           UnitofMeasureFilter.Click();
+           UnitofMeasureFilter.Clear();
+           UnitofMeasureFilter.SendKeys(UnitofMeasure);
+           UnitofMeasureFilter.SendKeys(Keys.Enter);
+           Task.Delay(5000).Wait();
+       });
+
+        public void SelectNoRecordFromUnitOfMeasureTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Unit of Measure Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"lookup_page1_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Unit of Measure Table Records");
+                Task.Delay(3000).Wait();
+            });
+        }
+
+
+         public void TakeScreenshotOfCreateAContinuousMeterTestScenario() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP13SC01", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP13SC01.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP13SC01_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+         public void TakeScreenshotOfDeleteContinuousMeterTestScenario() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP13SC02", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP13SC02.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP13SC02_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+
+
+
+
+        // Create a Gauge Meter POM Step Definitions
+
+
+         public void TakeScreenshotOfCreateAGaugeMeterTestScenario() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP14SC01", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP14SC01.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP14SC01_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+         public void TakeScreenshotOfDeleteGaugeMeterTestScenario() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP14SC02", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP14SC02.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP14SC02_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+
+
+
+        // Create a Gauge CMP POM Step Definitions
+
+
+
+         public void ConditionMonitoringApplication() =>
+        AllureLogger.LogStep("Launch Condition Monitoring Application", () =>
+           SafeActions.Click(driver, By.XPath("//span[normalize-space()='Condition Monitoring']"),
+                      "Launch Condition Monitoring Application"));
+
+
+         public void EnterFollowingConditionMonitoringDetails(string Description) =>
+       AllureLogger.LogStep($"enter following Condition Monitoring details = Description '{Description}'", () =>
+       {
+           WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+           By DescriptionFilterLocator = By.CssSelector("input[aria-label='Point description']");
+           IWebElement DescriptionFilter = wait.Until(SeleniumWaits.ElementToBeClickable(DescriptionFilterLocator));
+           DescriptionFilter.Click();
+           DescriptionFilter.Clear();
+           DescriptionFilter.SendKeys(Description);
+           Task.Delay(5000).Wait();
+       });
+
+
+         public void DetailMenuOfConditionMonitoringAssetField() =>
+          AllureLogger.LogStep("Detail Menu Of Condition Monitoring Asset Field", () =>
+              SafeActions.Click(driver, By.CssSelector("img[id='m7b0033b9-img'][lc='m7b0033b9-tb']"),
+                             "Detail Menu Of Condition Monitoring Asset Field"));
+
+             public void SelectValueOptionConditionMonitoringAsset() =>
+          AllureLogger.LogStep("Select Value Option Condition Monitoring Asset", () =>
+               SafeActions.Click(driver, By.XPath("//a[@role='menuitem' and contains(@id,'ASSETMAIN_') and .//span[normalize-space()='Select Value']]"),
+                                 "Select Value Option Condition Monitoring Asset"));
+
+        public void FilterTableConditionMonitoringAsset(string Asset) =>
+       AllureLogger.LogStep($"filter table Condition Monitoring Asset = Asset '{Asset}'", () =>
+       {
+           WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+           By AssetFilterLocator = By.CssSelector("input[id*='_tfrow_[C:0]_txt-tb'][class~='tablefilterfield'][role='textbox']");
+           IWebElement AssetFilter = wait.Until(SeleniumWaits.ElementToBeClickable(AssetFilterLocator));
+           AssetFilter.Click();
+           AssetFilter.Clear();
+           AssetFilter.SendKeys(Asset);
+           AssetFilter.SendKeys(Keys.Enter);
+           Task.Delay(5000).Wait();
+       });
+
+
+        public void SelectNoRecordFromConditionMonitoringAssetTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Asset Location Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"lookup_page1_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Asset Location Table Records");
+                Task.Delay(3000).Wait();
+            });
+
+        }
+
+         public void DetailMenuOfConditionMonitoringMeterField() =>
+          AllureLogger.LogStep("Detail Menu Of Condition Monitoring Meter Field", () =>
+              SafeActions.Click(driver, By.CssSelector("img[id='m950e5295-img'][title='Detail Menu']"),
+                             "Detail Menu Of Condition Monitoring Meter Field"));
+
+             public void SelectValueOptionConditionMonitoringMeter() =>
+          AllureLogger.LogStep("Select Value Option Condition Monitoring Meter", () =>
+               SafeActions.Click(driver, By.XPath("//span[starts-with(@id,'NORMAL_') and normalize-space()='Select Value']"),
+                                 "Select Value Option Condition Monitoring Meter"));
+
+
+        public void FilterTableConditionMonitoringMeterType(string MeterType) =>
+       AllureLogger.LogStep($"filter table Condition Monitoring Meter Type = Meter Type '{MeterType}'", () =>
+       {
+           WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+           By MeterTypeFilterLocator = By.CssSelector("input[id*='_tfrow_[C:2]_txt-tb'][class~='tablefilterfield'][role='textbox']");
+           IWebElement MeterTypeFilter = wait.Until(SeleniumWaits.ElementToBeClickable(MeterTypeFilterLocator));
+           MeterTypeFilter.Click();
+           MeterTypeFilter.Clear();
+           MeterTypeFilter.SendKeys(MeterType);
+           MeterTypeFilter.SendKeys(Keys.Enter);
+           Task.Delay(5000).Wait();
+       });
+
+
+        public void SelectNoRecordFromConditionMonitoringMeterTypeTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Condition Monitoring Meter Type Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"lookup_page1_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Condition Monitoring Meter Type Table Records");
+                Task.Delay(3000).Wait();
+            });
+        }
+
+
+         public void EnterFollowingConditionMonitoringData(string UpperWarningLimit, string UpperActionLimit, string LowerWarningLimit, string LowerActionLimit) =>
+       AllureLogger.LogStep(
+            $"I filter Meters = Upper Warning Limit '{UpperWarningLimit}', '{UpperActionLimit}', '{LowerWarningLimit}', Upper Action Limit = '{LowerActionLimit}'",
+            () =>
+            {
+                 WebDriverWait wait = new WebDriverWait(
+                    driver,
+                    TimeSpan.FromSeconds(50));
+
+                 // Location ID - required field with maximum length of 20
+                 By UpperWarningLimitLocator = By.CssSelector(
+                "input[id='m96eeea3e-tb'][datatype='9']");
+
+                // Location ID - required field with maximum length of 20
+                By UpperActionLimitLocator = By.CssSelector(
+               "input[id='me1e9daa8-tb'][datatype='9'][ctype='textbox']");
+
+                // Location ID - required field with maximum length of 20
+                By LowerWarningLimitLocator = By.CssSelector(
+               "input[id='m88a7f9d-tb'][datatype='9'][ctype='textbox']");
+
+                // Description - stable accessible label
+                By LowerActionLimitLocator = By.CssSelector(
+                "input[id='m91832e27-tb'][datatype='9'][ctype='textbox']");
+
+                IWebElement UpperWarningLimitFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(UpperWarningLimitLocator));
+                UpperWarningLimitFilter.Click();
+                UpperWarningLimitFilter.SendKeys(Keys.Control + "a");
+                UpperWarningLimitFilter.SendKeys(Keys.Delete);
+                UpperWarningLimitFilter.SendKeys(UpperWarningLimit);
+
+                IWebElement UpperActionLimitLocatorFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(UpperActionLimitLocator));
+                UpperActionLimitLocatorFilter.Click();
+                UpperActionLimitLocatorFilter.SendKeys(Keys.Control + "a");
+                UpperActionLimitLocatorFilter.SendKeys(Keys.Delete);
+                UpperActionLimitLocatorFilter.SendKeys(UpperActionLimit);
+
+                IWebElement LowerWarningLimitFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(LowerWarningLimitLocator));
+                LowerWarningLimitFilter.Click();
+                LowerWarningLimitFilter.SendKeys(Keys.Control + "a");
+                LowerWarningLimitFilter.SendKeys(Keys.Delete);
+                LowerWarningLimitFilter.SendKeys(LowerWarningLimit);
+
+
+                IWebElement LowerActionLimitFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(LowerActionLimitLocator));
+                LowerActionLimitFilter.Click();
+                LowerActionLimitFilter.SendKeys(Keys.Control + "a");
+                LowerActionLimitFilter.SendKeys(Keys.Delete);
+                LowerActionLimitFilter.SendKeys(LowerActionLimit);
+                Task.Delay(5000).Wait();
+            });
+
+
+         public void DetailMenuOfUpperLimitPMField() =>
+          AllureLogger.LogStep("Detail Menu Of Upper Limit PM Field Field", () =>
+              SafeActions.Click(driver, By.CssSelector("img[id='me6841eb1-img'][lc='me6841eb1-tb']"),
+                             "Detail Menu Of Upper Limit PM Field Field"));
+
+             public void SelectValueOptionUpperLimitPM() =>
+          AllureLogger.LogStep("Select Value Option Upper Limit PM Field", () =>
+               SafeActions.Click(driver, By.XPath("//span[starts-with(@id,'NORMAL_') and normalize-space()='Select Value']"),
+                                 "Select Value Option Upper Limit PM Field"));
+
+
+         public void SelectNoRecordFromUpperLimitPMTableRecords(int recordNumber)
+         {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Upper Limit PM Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"lookup_page1_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Upper Limit PM Table Records");
+                Task.Delay(3000).Wait();
+            });
+         }
+
+
+         public void DetailMenuOfLowerLimitPMField() =>
+          AllureLogger.LogStep("Detail Menu Of Upper Limit PM Field Field", () =>
+              SafeActions.Click(driver, By.CssSelector("img[id='m763b0320-img'][lc='m763b0320-tb']"),
+                             "Detail Menu Of Upper Limit PM Field Field"));
+
+             public void SelectValueOptionLowerLimitPM() =>
+          AllureLogger.LogStep("Select Value Option Upper Limit PM Field", () =>
+               SafeActions.Click(driver, By.XPath("//span[starts-with(@id,'NORMAL_') and normalize-space()='Select Value']"),
+                                 "Select Value Option Upper Limit PM Field"));
+
+
+         public void SelectNoRecordFromLowerLimitPMTableRecords(int recordNumber)
+         {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Lower Limit PM Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"lookup_page1_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Lower Limit PM Table Records");
+                Task.Delay(3000).Wait();
+            });
+         }
+
+              public void VerifyMeasurePointValues() =>
+        AllureLogger.LogStep("I verify Measure Point values", () =>
+        {
+             try
+             {
+                 // Wait 15 seconds for the page or element to load
+                 Task.Delay(15000).Wait();
+
+                 // Find the Measure Point field
+                 var measurePointField = driver.FindElement(
+                      By.CssSelector("input[id='mb6ac736-tb'][role='textbox']")
+                 );
+
+                 // Get the actual Measure Point value
+                 string measurePointValue = measurePointField.GetAttribute("value");
+
+                 // Print the retrieved Measure Point value
+                 Console.WriteLine($"Measure Point Value: {measurePointValue}");
+
+                 // Verify the value is not empty or null
+                 if (string.IsNullOrWhiteSpace(measurePointValue))
+                 {
+                     throw new Exception("Measure Point field is empty or null.");
+                 }
+
+                 // Print success message
+                 Console.WriteLine(
+                      $"Success: Measure Point value retrieved successfully: {measurePointValue}"
+                 );
+                 }
+                 catch (NoSuchElementException ex)
+                 {
+                      Console.WriteLine("Error: Measure Point field not found - " + ex.Message);
+                      throw;
+                 }
+                 catch (Exception ex)
+                 {
+                     Console.WriteLine("Error: " + ex.Message);
+                     throw;
+                 }
+        });
+
+
+
+        public void TakeScreenshotOfCreateAGaugeCMPTestScenario() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP15SC01", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP15SC01.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP15SC01_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+
+
+
+        // Delete Gauge CMP POM Step Definitions
+
+
+        public void FilterConditionMonitoring(string Description) =>
+       AllureLogger.LogStep($"I filter Condition Monitoring = Description '{Description}'", () =>
+       {
+           WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+           By DescriptionLocator = By.CssSelector("input[id*='_tfrow_[C:2]_txt-tb'][datatype='0'][class~='tablefilterfield']");
+           IWebElement DescriptionFilter = wait.Until(SeleniumWaits.ElementToBeClickable(DescriptionLocator));
+           DescriptionFilter.Click();
+           DescriptionFilter.Clear();
+           DescriptionFilter.SendKeys(Description);
+           DescriptionFilter.SendKeys(Keys.Enter);
+           Task.Delay(5000).Wait();
+       });
+
+
+        public void SelectNoRecordFromConditionMonitoringTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Condition Monitoring Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"m6a7dfd2f_tdrow_[C:1]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Condition Monitoring Table Records");
+                Task.Delay(3000).Wait();
+            });
+        }
+
+
+          public void DeleteMeasurePoint() =>
+        AllureLogger.LogStep("I select Delete Measure Point", () =>
+             SafeActions.Click(
+                  driver,
+                  By.XPath("//a[@role='menuitem' and .//span[normalize-space()='Delete Measure Point']]"),
+                 "I select Delete Measure Point"));
+
+
+        public void VerifyMeasurePointTableHasNoRecords()
+        {
+
+            AllureLogger.LogStep("I verify Measure Point table has no records", () =>
+            {
+                // Click the refresh button
+                var refreshButton = By.CssSelector("#m6a7dfd2f-img5");
+                SafeActions.Click(driver, refreshButton, "Clicking refresh button on table");
+
+                // Wait for the table to reload – use a reliable condition
+                WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(50));
+                wait.Until(d =>
+                {
+                    var rows = d.FindElements(By.CssSelector("#m6a7dfd2f_tbod_tempty_tcell_statictext-lb"));
+                    return rows.Count == 0 || rows.All(row => row.Text.Contains("There are no rows to display") || string.IsNullOrWhiteSpace(row.Text));
+                });
+
+                // Verify that no records exist in the table
+                var tableRows = driver.FindElements(By.CssSelector("#m6a7dfd2f_tbod_tempty_tcell_statictext-lb"));
+                int rowCount = tableRows.Count;
+
+                // If table shows a "no records" placeholder row, consider it as empty
+                if (rowCount > 0 && tableRows.Any(row => !row.Text.Contains("There are no rows to display.") && !string.IsNullOrWhiteSpace(row.Text)))
+                {
+                    throw new Exception($"Expected 0 records in the table, but found {rowCount}.");
+                }
+            });
+
+        }
+
+        public void TakeScreenshotOfDeleteGaugeCMPMeterTestScenario() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP15SC02", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP15SC02.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP15SC02_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
 
 
 

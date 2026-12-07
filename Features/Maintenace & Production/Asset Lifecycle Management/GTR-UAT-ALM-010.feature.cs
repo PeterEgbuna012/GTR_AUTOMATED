@@ -164,24 +164,24 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 17
  await testRunner.AndAsync("I choose Select Value from Detail Menu of Asset Location field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table1 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table161 = new global::Reqnroll.Table(new string[] {
                             "Location"});
-                table1.AddRow(new string[] {
+                table161.AddRow(new string[] {
                             "BSL"});
 #line 18
- await testRunner.AndAsync("I filter table Asset Location:", ((string)(null)), table1, "And ");
+ await testRunner.AndAsync("I filter table Asset Location:", ((string)(null)), table161, "And ");
 #line hidden
 #line 21
  await testRunner.AndAsync("I select no. 1 record from Asset Location table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table2 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table162 = new global::Reqnroll.Table(new string[] {
                             "Description",
                             "Serial Number"});
-                table2.AddRow(new string[] {
+                table162.AddRow(new string[] {
                             "ALM 1.0 TEST",
                             "12345"});
 #line 22
- await testRunner.AndAsync("I enter following Asset details:", ((string)(null)), table2, "And ");
+ await testRunner.AndAsync("I enter following Asset details:", ((string)(null)), table162, "And ");
 #line hidden
 #line 25
  await testRunner.AndAsync("I save record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -257,12 +257,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 52
    await testRunner.AndAsync("I open application Assets", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table3 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table163 = new global::Reqnroll.Table(new string[] {
                             "Description"});
-                table3.AddRow(new string[] {
+                table163.AddRow(new string[] {
                             "ALM 1.0 TEST"});
 #line 53
-   await testRunner.AndAsync("I filter Assets:", ((string)(null)), table3, "And ");
+   await testRunner.AndAsync("I filter Assets:", ((string)(null)), table163, "And ");
 #line hidden
 #line 56
    await testRunner.AndAsync("I select no. 1 record from Assets table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -338,12 +338,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 84
    await testRunner.AndAsync("I open application Assets", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table4 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table164 = new global::Reqnroll.Table(new string[] {
                             "Description"});
-                table4.AddRow(new string[] {
+                table164.AddRow(new string[] {
                             "ALM 1.0 TEST"});
 #line 85
-   await testRunner.AndAsync("I filter Assets:", ((string)(null)), table4, "And ");
+   await testRunner.AndAsync("I filter Assets:", ((string)(null)), table164, "And ");
 #line hidden
 #line 88
    await testRunner.AndAsync("I select no. 1 record from Assets table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

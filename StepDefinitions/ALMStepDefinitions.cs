@@ -5,6 +5,7 @@ using GTR_AUTOMATED.Utilities;
 using GTR_Automated_Tests.Pages;
 using OpenQA.Selenium;
 using Reqnroll;
+using System.Diagnostics.Metrics;
 using System.Numerics;
 using GivenAttribute = Reqnroll.GivenAttribute;
 using Table = Reqnroll.Table;
@@ -953,6 +954,7 @@ namespace GTR_AUTOMATED.StepDefinitions
 
 
 
+
         [Given("I verify Asset status has DECOMMISSIONED")]
         public void GivenIVerifyAssetStatusHasDECOMMISSIONED()
         {
@@ -982,6 +984,392 @@ namespace GTR_AUTOMATED.StepDefinitions
             AllureLogger.LogStep("I take screenshot of Delete Asset Decommission Test Scenario",
                  pom.TakeScreenshotOfDeleteAssetDecommissionTestScenario);
         }
+
+
+
+
+        // Create a Characteristic Meter Step Definitions
+
+
+
+        [Given("I open application Meters")]
+        public void GivenIOpenApplicationMeters()
+        {
+            AllureLogger.LogStep("Open [Go To] menu",
+                pom.OpenGoToMenu);
+            AllureLogger.LogStep("Open Assets Menu",
+                pom.AssetMenuButton);
+            AllureLogger.LogStep("Launch Meters Application",
+                pom.MetersApplication);
+        }
+
+        [Given("I enter following Meter details:")]
+        public void GivenIEnterFollowingMeterDetails(Table table)
+        {
+            string Meter = table.Rows[0]["Meter"];
+            string Description = table.Rows[0]["Description"];
+            pom.EnterFollowingMeterDetails(Meter, Description);
+        }
+
+        [Given("I open Select Value lookup of Meter Type field")]
+        public void GivenIOpenSelectValueLookupOfMeterTypeField()
+        {
+            AllureLogger.LogStep("I open Select Value lookup of Meter Type field",
+               pom.OpenSelectValueLookupOfMeterTypeField);
+        }
+
+        [Given("I filter table Meter Type:")]
+        public void GivenIFilterTableMeterType(Table table)
+        {
+            string MeterType = table.Rows[0]["Meter Type"];
+            pom.FilterTableMeterType(MeterType);
+        }
+
+        [Given("I select no. {int} record from Meter Type table records")]
+        public void GivenISelectNo_RecordFromMeterTypeTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Meter Type table records",
+              () => pom.SelectNoRecordFromMeterTypeTableRecords(recordNumber));
+        }
+
+        [Given("I open Select Value lookup of Domain field")]
+        public void GivenIOpenSelectValueLookupOfDomainField()
+        {
+            AllureLogger.LogStep("I open Select Value lookup of Domain field",
+               pom.OpenSelectValueLookupOfDomainField);
+        }
+
+        [Given("I filter table Domain:")]
+        public void GivenIFilterTableDomain(Table table)
+        {
+            string Domain = table.Rows[0]["Domain"];
+            pom.FilterTableDomain(Domain);
+        }
+
+        [Given("I select no. {int} record from Domain table records")]
+        public void GivenISelectNo_RecordFromDomainTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Domain table records",
+              () => pom.SelectNoRecordFromDomainTableRecords(recordNumber));
+        }
+
+        [Given("I take screenshot of Create a Characteristic Meter test Scenario")]
+        public void GivenITakeScreenshotOfCreateACharacteristicMeterTestScenario()
+        {
+            AllureLogger.LogStep("I take screenshot of Create a Characteristic Meter test Scenario",
+                 pom.TakeScreenshotOfCreateACharacteristicMeterTestScenario);
+        }
+
+
+
+
+        // Delete Characteristic Meter Step Definitions
+
+
+
+        [Given("I filter Meters:")]
+        public void GivenIFilterMeters(Table table)
+        {
+            string Meter = table.Rows[0]["Meter"];
+            string Description = table.Rows[0]["Description"];
+            pom.FilterMeters(Meter, Description);
+        }
+
+        [Given("I select no. {int} record from Meters table records")]
+        public void GivenISelectNo_RecordFromMetersTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Meters table records",
+            () => pom.SelectNoRecordFromMetersTableRecords(recordNumber));
+        }
+
+        [Given("I select action Delete Meters")]
+        public void GivenISelectActionDeleteMeters()
+        {
+            AllureLogger.LogStep("I select action",
+                pom.SelectAction);
+            AllureLogger.LogStep("I select Delete Meters",
+              pom.DeleteMeters);
+        }
+
+        [Given("I verify Meters table has no records")]
+        public void GivenIVerifyMetersTableHasNoRecords()
+        {
+            AllureLogger.LogStep("I verify Meters table has no records",
+               pom.VerifyMetersTableHasNoRecords);
+        }
+
+        [Given("I take screenshot of Delete Characteristic Meter Test Scenario")]
+        public void GivenITakeScreenshotOfDeleteCharacteristicMeterTestScenario()
+        {
+            AllureLogger.LogStep("I take screenshot of Delete Characteristic Meter Test Scenario",
+                pom.TakeScreenshotOfDeleteCharacteristicMeterTestScenario);
+        }
+
+
+
+
+        // Create a Continuous Meter Step Definitions
+
+
+        [Given("I open Select Value lookup of Reading Type field")]
+        public void GivenIOpenSelectValueLookupOfReadingTypeField()
+        {
+            AllureLogger.LogStep("I open Select Value lookup of Reading Type field",
+                pom.OpenSelectValueLookupOfReadingTypeField);
+        }
+
+        [Given("I filter table Reading Type:")]
+        public void GivenIFilterTableReadingType(Table table)
+        {
+            string ReadingType = table.Rows[0]["Reading Type"];
+            pom.FilterTableReadingType(ReadingType);
+        }
+
+        [Given("I select no. {int} record from Reading Type table records")]
+        public void GivenISelectNo_RecordFromReadingTypeTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Reading Type table records",
+              () => pom.SelectNoRecordFromReadingTypeTableRecords(recordNumber));
+        }
+
+        [Given("I open Select Value lookup of Unit of Measure field")]
+        public void GivenIOpenSelectValueLookupOfUnitOfMeasureField()
+        {
+            AllureLogger.LogStep("I open Select Value lookup of Unit of Measure field",
+                pom.OpenSelectValueLookupOfUnitOfMeasureField);
+        }
+
+        [Given("I filter table Unit of Measure:")]
+        public void GivenIFilterTableUnitOfMeasure(Table table)
+        {
+            string UnitofMeasure = table.Rows[0]["Unit of Measure"];
+            pom.FilterTableUnitOfMeasure(UnitofMeasure);
+        }
+
+
+        [Given("I select no. {int} record from Unit of Measure table records")]
+        public void GivenISelectNo_RecordFromUnitOfMeasureTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Unit of Measure table records",
+              () => pom.SelectNoRecordFromUnitOfMeasureTableRecords(recordNumber));
+        }
+
+
+        [Given("I take screenshot of Create a Continuous Meter test Scenario")]
+        public void GivenITakeScreenshotOfCreateAContinuousMeterTestScenario()
+        {
+            AllureLogger.LogStep("I take screenshot of Delete Continuous Meter Test Scenario",
+                pom.TakeScreenshotOfCreateAContinuousMeterTestScenario);
+        }
+
+
+        [Given("I take screenshot of Delete Continuous Meter Test Scenario")]
+        public void GivenITakeScreenshotOfDeleteContinuousMeterTestScenario()
+        {
+            AllureLogger.LogStep("I take screenshot of Delete Continuous Meter Test Scenario",
+                pom.TakeScreenshotOfDeleteContinuousMeterTestScenario);
+        }
+
+
+
+        // Create a Gauge Meter Step Definitions
+
+
+        [Given("I take screenshot of Create a Gauge Meter test Scenario")]
+        public void GivenITakeScreenshotOfCreateAGaugeMeterTestScenario()
+        {
+            AllureLogger.LogStep("I take screenshot of Create a Gauge Meter test Scenario",
+                pom.TakeScreenshotOfCreateAGaugeMeterTestScenario);
+        }
+
+        [Given("I take screenshot of Delete Gauge Meter Test Scenario")]
+        public void GivenITakeScreenshotOfDeleteGaugeMeterTestScenario()
+        {
+            AllureLogger.LogStep("I take screenshot of Delete Gauge Meter Test Scenario",
+                pom.TakeScreenshotOfDeleteGaugeMeterTestScenario);
+        }
+
+
+
+
+
+        // Create a Gauge CMP Step Definitions
+
+
+        [Given("I open application Condition Monitoring")]
+        public void GivenIOpenApplicationConditionMonitoring()
+        {
+            AllureLogger.LogStep("Open [Go To] menu",
+                pom.OpenGoToMenu);
+            AllureLogger.LogStep("Open Assets Menu",
+                pom.AssetMenuButton);
+            AllureLogger.LogStep("Launch Condition Monitoring Application",
+                pom.ConditionMonitoringApplication);
+        }
+
+        [Given("I enter following Condition Monitoring details:")]
+        public void GivenIEnterFollowingConditionMonitoringDetails(Table table)
+        {
+            string Description = table.Rows[0]["Description"];
+            pom.EnterFollowingConditionMonitoringDetails(Description);
+        }
+
+        [Given("I choose Select Value from Detail Menu of Condition Monitoring Asset field")]
+        public void GivenIChooseSelectValueFromDetailMenuOfConditionMonitoringAssetField()
+        {
+            AllureLogger.LogStep("Detail Menu Of Condition Monitoring Asset Field",
+               pom.DetailMenuOfConditionMonitoringAssetField);
+            AllureLogger.LogStep("Select Value Option Condition Monitoring Asset",
+                pom.SelectValueOptionConditionMonitoringAsset);
+        }
+
+        [Given("I filter table Condition Monitoring Asset:")]
+        public void GivenIFilterTableConditionMonitoringAsset(Table table)
+        {
+            string Asset = table.Rows[0]["Asset"];
+            pom.FilterTableConditionMonitoringAsset(Asset);
+        }
+
+        [Given("I select no. {int} record from Condition Monitoring Asset table records")]
+        public void GivenISelectNo_RecordFromConditionMonitoringAssetTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Condition Monitoring Asset table records",
+             () => pom.SelectNoRecordFromConditionMonitoringAssetTableRecords(recordNumber));
+        }
+
+        [Given("I choose Select Value from Detail Menu of Condition Monitoring Meter field")]
+        public void GivenIChooseSelectValueFromDetailMenuOfConditionMonitoringMeterField()
+        {
+            AllureLogger.LogStep("Detail Menu Of Condition Monitoring Meter Field",
+               pom.DetailMenuOfConditionMonitoringMeterField);
+            AllureLogger.LogStep("Select Value Option Condition Monitoring Meter",
+                pom.SelectValueOptionConditionMonitoringMeter);
+        }
+
+        [Given("I filter table Condition Monitoring Meter Type:")]
+        public void GivenIFilterTableConditionMonitoringMeterType(Table table)
+        {
+            string MeterType = table.Rows[0]["Meter Type"];
+            pom.FilterTableConditionMonitoringMeterType(MeterType);
+                       
+        }
+
+        [Given("I select no. {int} record from Condition Monitoring Meter Type table records")]
+        public void GivenISelectNo_RecordFromConditionMonitoringMeterTypeTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Condition Monitoring Meter Type table records",
+            () => pom.SelectNoRecordFromConditionMonitoringMeterTypeTableRecords(recordNumber));
+        }
+
+        [Given("I enter following Condition Monitoring data:")]
+        public void GivenIEnterFollowingConditionMonitoringData(Table table)
+        {
+            string UpperWarningLimit = table.Rows[0]["Upper Warning Limit"];
+            string UpperActionLimit = table.Rows[0]["Upper Action Limit"];
+            string LowerWarningLimit = table.Rows[0]["Lower Warning Limit"];
+            string LowerActionLimit = table.Rows[0]["Lower Action Limit"];
+            pom.EnterFollowingConditionMonitoringData(UpperWarningLimit, UpperActionLimit, LowerWarningLimit, LowerActionLimit);
+        }
+
+        [Given("I choose Select Value from Detail Menu of Upper Limit PM field")]
+        public void GivenIChooseSelectValueFromDetailMenuOfUpperLimitPMField()
+        {
+            AllureLogger.LogStep("Detail Menu Of Upper Limit PM Field",
+               pom.DetailMenuOfUpperLimitPMField);
+            AllureLogger.LogStep("Select Value Option Upper Limit PM",
+                pom.SelectValueOptionUpperLimitPM);
+        }
+
+        [Given("I select no. {int} record from Upper Limit PM table records")]
+        public void GivenISelectNo_RecordFromUpperLimitPMTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Upper Limit PM table records",
+            () => pom.SelectNoRecordFromUpperLimitPMTableRecords(recordNumber));
+        }
+
+        [Given("I choose Select Value from Detail Menu of Lower Limit PM field")]
+        public void GivenIChooseSelectValueFromDetailMenuOfLowerLimitPMField()
+        {
+            AllureLogger.LogStep("Detail Menu Of Lower Limit PM Field",
+               pom.DetailMenuOfLowerLimitPMField);
+            AllureLogger.LogStep("Select Value Option Lower Limit PM",
+                pom.SelectValueOptionLowerLimitPM);
+        }
+
+        [Given("I select no. {int} record from Lower Limit PM table records")]
+        public void GivenISelectNo_RecordFromLowerLimitPMTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Lower Limit PM table records",
+            () => pom.SelectNoRecordFromLowerLimitPMTableRecords(recordNumber));
+        }
+
+        [Given("I verify Measure Point values")]
+        public void GivenIVerifyMeasurePointValues()
+        {
+            AllureLogger.LogStep("I verify Measure Point values",
+              pom.VerifyMeasurePointValues);
+        }
+
+
+        [Given("I take screenshot of Create a Gauge CMP test Scenario")]
+        public void GivenITakeScreenshotOfCreateAGaugeCMPTestScenario()
+        {
+            AllureLogger.LogStep("I take screenshot of Create a Gauge CMP test Scenario",
+                pom.TakeScreenshotOfCreateAGaugeCMPTestScenario);
+        }
+
+
+
+
+        // Delete Gauge CMP Step Definitions
+
+
+
+        [Given("I filter Condition Monitoring:")]
+        public void GivenIFilterConditionMonitoring(Table table)
+        {
+            string Description = table.Rows[0]["Description"];
+            pom.FilterConditionMonitoring(Description);
+        }
+
+        [Given("I select no. {int} record from Condition Monitoring table records")]
+        public void GivenISelectNo_RecordFromConditionMonitoringTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Condition Monitoring table records",
+            () => pom.SelectNoRecordFromConditionMonitoringTableRecords(recordNumber));
+        }
+
+        [Given("I select action Delete Measure Point")]
+        public void GivenISelectActionDeleteMeasurePoint()
+        {
+            AllureLogger.LogStep("I select action",
+                 pom.SelectAction);
+            AllureLogger.LogStep("I select Delete Measure Point",
+              pom.DeleteMeasurePoint);
+        }
+
+        [Given("I verify Measure Point table has no records")]
+        public void GivenIVerifyMeasurePointTableHasNoRecords()
+        {
+            AllureLogger.LogStep("I verify Measure Point table has no records",
+              pom.VerifyMeasurePointTableHasNoRecords);
+        }
+
+        [Given("I take screenshot of Delete Gauge CMP Meter Test Scenario")]
+        public void GivenITakeScreenshotOfDeleteGaugeCMPMeterTestScenario()
+        {
+            AllureLogger.LogStep("I take screenshot of Delete Gauge CMP Meter Test Scenario",
+                pom.TakeScreenshotOfDeleteGaugeCMPMeterTestScenario);
+        }
+
+
+
+
+
+
+
+
+
 
 
 

@@ -155,12 +155,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 14
  await testRunner.AndAsync("I open application Item Master from Fav Menu", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table491 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table507 = new global::Reqnroll.Table(new string[] {
                             "Item Master"});
-                table491.AddRow(new string[] {
+                table507.AddRow(new string[] {
                             "387/"});
 #line 15
- await testRunner.AndAsync("I filter table Item Master:", ((string)(null)), table491, "And ");
+ await testRunner.AndAsync("I filter table Item Master:", ((string)(null)), table507, "And ");
 #line hidden
 #line 18
     await testRunner.AndAsync("I open Select Value lookup for Repairable item field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -183,12 +183,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 24
  await testRunner.AndAsync("I open Select Value lookup for Attribute field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table492 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table508 = new global::Reqnroll.Table(new string[] {
                             "Attribute"});
-                table492.AddRow(new string[] {
+                table508.AddRow(new string[] {
                             "387/1"});
 #line 25
- await testRunner.AndAsync("I filter table Attribute:", ((string)(null)), table492, "And ");
+ await testRunner.AndAsync("I filter table Attribute:", ((string)(null)), table508, "And ");
 #line hidden
 #line 28
     await testRunner.AndAsync("I select no. 1 record from Attribute table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -202,12 +202,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 31
  await testRunner.AndAsync("I open application Inventory Fav Menu", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table493 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table509 = new global::Reqnroll.Table(new string[] {
                             "storeroom"});
-                table493.AddRow(new string[] {
+                table509.AddRow(new string[] {
                             "HE-Z-VALUE"});
 #line 32
- await testRunner.AndAsync("I filter Inventory table:", ((string)(null)), table493, "And ");
+ await testRunner.AndAsync("I filter Inventory table:", ((string)(null)), table509, "And ");
 #line hidden
 #line 35
     await testRunner.AndAsync("I select no. 1 record from Inventory table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
