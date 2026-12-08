@@ -158,22 +158,22 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table551 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table569 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table551.AddRow(new string[] {
+                table569.AddRow(new string[] {
                             "FOS Report"});
 #line 16
-   await testRunner.AndAsync("I filter table Reports:", ((string)(null)), table551, "And ");
+   await testRunner.AndAsync("I filter table Reports:", ((string)(null)), table569, "And ");
 #line hidden
 #line 19
    await testRunner.AndAsync("I select no. 1 record from Reports table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table552 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table570 = new global::Reqnroll.Table(new string[] {
                             "Item Number"});
-                table552.AddRow(new string[] {
+                table570.AddRow(new string[] {
                             "=007/042021"});
 #line 20
-   await testRunner.AndAsync("I enter Item number:", ((string)(null)), table552, "And ");
+   await testRunner.AndAsync("I enter Item number:", ((string)(null)), table570, "And ");
 #line hidden
 #line 23
    await testRunner.AndAsync("I submit FOS Report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

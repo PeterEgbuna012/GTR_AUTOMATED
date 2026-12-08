@@ -156,24 +156,24 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
    await testRunner.AndAsync("I open application Work Order Tracking (BRDA)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table403 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table421 = new global::Reqnroll.Table(new string[] {
                             "Description",
                             "Status"});
-                table403.AddRow(new string[] {
+                table421.AddRow(new string[] {
                             "CM WO AUTO TEST",
                             "=WAIT-REV"});
 #line 16
-   await testRunner.AndAsync("I filter table CM Work Order:", ((string)(null)), table403, "And ");
+   await testRunner.AndAsync("I filter table CM Work Order:", ((string)(null)), table421, "And ");
 #line hidden
 #line 20
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table404 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table422 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table404.AddRow(new string[] {
+                table422.AddRow(new string[] {
                             "Work Order Details Report"});
 #line 21
-   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table404, "And ");
+   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table422, "And ");
 #line hidden
 #line 24
    await testRunner.AndAsync("I select no. 1 record from Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

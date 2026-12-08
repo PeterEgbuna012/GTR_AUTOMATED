@@ -159,12 +159,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table412 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table430 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table412.AddRow(new string[] {
+                table430.AddRow(new string[] {
                             "Fleet Status Report"});
 #line 16
-   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table412, "And ");
+   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table430, "And ");
 #line hidden
 #line 19
    await testRunner.AndAsync("I select no. 1 record from Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -172,12 +172,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 20
    await testRunner.AndAsync("I open Select Value lookup for Depot field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table413 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table431 = new global::Reqnroll.Table(new string[] {
                             "Depot"});
-                table413.AddRow(new string[] {
+                table431.AddRow(new string[] {
                             "HORNSEY"});
 #line 21
-   await testRunner.AndAsync("I filter Depot table:", ((string)(null)), table413, "And ");
+   await testRunner.AndAsync("I filter Depot table:", ((string)(null)), table431, "And ");
 #line hidden
 #line 24
    await testRunner.AndAsync("I select no. 1 record from Depot table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

@@ -765,6 +765,49 @@ namespace GTR_AUTOMATED.Pages
          });
 
 
+         public void VerifyAssetID() =>
+        AllureLogger.LogStep("I verify asset ID", () =>
+        {
+              try
+              {
+                    // Wait 15 seconds for the page or element to load
+                    Task.Delay(15000).Wait();
+
+                // Find the asset field using its CSS selector
+                var assetField = driver.FindElement(
+                        By.CssSelector("input[ctype='textbox'][datatype='1'][aria-readonly='true'][readonly='readonly'][maxlength='20'][id$='-tb']")
+                   );
+
+                // Get the actual asset field value dynamically
+                string assetValue = assetField.GetAttribute("value");
+
+                // Print the retrieved asset value
+                Console.WriteLine($"Actual asset Value: {assetValue}");
+
+                  // Verify the Point field is not empty or null
+                  if (string.IsNullOrWhiteSpace(assetValue))
+                  {
+                       throw new Exception("asset field is empty or null.");
+                  }
+
+                   // Print success message with actual value
+                  Console.WriteLine(
+                       $"Success: asset field value verified successfully. Value: {assetValue}"
+                  );
+                  }
+                  catch (NoSuchElementException ex)
+                  {
+                       Console.WriteLine("Error: asset field not found - " + ex.Message);
+                       throw;
+                  }
+                  catch (Exception ex)
+                  {
+                       Console.WriteLine("Error: " + ex.Message);
+                       throw;
+                  }
+        });
+
+
         public void VerifyAssetHasStatusACTIVE() =>
         AllureLogger.LogStep("I verify asset has status ACTIVE", () =>
         {
@@ -3254,6 +3297,848 @@ namespace GTR_AUTOMATED.Pages
            }
        });
 
+
+
+
+
+
+        // Create a Characteristic CMP POM Step Definitions
+
+
+
+         public void EnterFollowingMeasurePointDetails(string Point, string Description) =>
+       AllureLogger.LogStep(
+            $"I filter Points = Points '{Point}', Description = '{Description}'",
+            () =>
+            {
+                 WebDriverWait wait = new WebDriverWait(
+                    driver,
+                    TimeSpan.FromSeconds(50));
+
+                 // Location ID - required field with maximum length of 20
+                 By PointFilterLocator = By.CssSelector(
+                "input[datatype='1'][aria-required='true'][maxlength='8'][role='textbox']");
+
+                 // Description - stable accessible label
+                 By DescriptionFilterLocator = By.CssSelector(
+                "input[aria-label='Point description']");
+
+                IWebElement PointFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(PointFilterLocator));
+
+                PointFilter.Click();
+                PointFilter.SendKeys(Keys.Control + "a");
+                PointFilter.SendKeys(Keys.Delete);
+                PointFilter.SendKeys(Point);
+                IWebElement DescriptionFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(DescriptionFilterLocator));
+                DescriptionFilter.Click();
+                DescriptionFilter.SendKeys(Keys.Control + "a");
+                DescriptionFilter.SendKeys(Keys.Delete);
+                DescriptionFilter.SendKeys(Description);
+                Task.Delay(5000).Wait();
+            });
+
+          public void SelectNewRowUnderCharacteristicActionValuesSection() =>
+        AllureLogger.LogStep("I select New Row under Characteristic Action Values section", () =>
+
+          SafeActions.Click(driver,
+              By.XPath("(//button[@ctype='pushbutton' and @control='true' and contains(@id,'_bg_button_addrow-pb') and normalize-space()='New Row'])[1]"),
+              "I select New Row under Characteristic Action Values section"));
+
+
+         public void OpenSelectValueLookupOfValueField() =>
+       AllureLogger.LogStep("I open Select Value lookup of Value field", () =>
+       {
+           SafeActions.Click(
+               driver,
+               By.CssSelector("img[ev='valuelist'][title='Select Value']"),
+               "I open Select Value lookup of Value field");
+               Task.Delay(3000).Wait();
+       });
+
+        public void SelectNoRecordFromValueTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Value Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"lookup_page1_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Value Table Records");
+                Task.Delay(3000).Wait();
+            });
+        }
+
+         public void DetailMenuOfJobPlanField() =>
+          AllureLogger.LogStep("Detail Menu Of Job Plan Field", () =>
+              SafeActions.Click(driver, By.CssSelector("img[id='mc42f1053-img'][title='Detail Menu']"),
+                             "Detail Menu Of Job Plan Field"));
+
+             public void SelectValueOptionJobPlan() =>
+          AllureLogger.LogStep("Select Value Option Job Plan", () =>
+               SafeActions.Click(driver, By.XPath("//span[starts-with(@id,'NORMAL_') and normalize-space()='Select Value']"),
+                                 "Select Value Option Job Plan"));
+
+        public void SelectNoRecordFromCharacteristicActionValuesJobPlanTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Characteristic Action Values Job Plan Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"lookup_page1_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Characteristic Action Values Job Plan Table Records");
+                Task.Delay(3000).Wait();
+            });
+        }
+
+        public void OpenDetailsMenuLookupOfWorkOrderTemplateField() =>
+       AllureLogger.LogStep("I open Details Menu lookup of Work Order Template field", () =>
+       {
+           SafeActions.Click(
+               driver,
+               By.CssSelector("img[id='m7b302050-img'][title='Detail Menu'][source='img_menu']"),
+               "I open Details Menu lookup of Work Order Template field");
+               Task.Delay(3000).Wait();
+       });
+
+
+        public void SelectNoRecordFromCharacteristicActionValuesWorkOrderTemplateTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Characteristic Action Values Work Order Template Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"lookup_page1_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Characteristic Action Values Work Order Template Table Records");
+                Task.Delay(8000).Wait();
+            });
+        }
+
+
+              public void VerifyPointValues() =>
+        AllureLogger.LogStep("I verify Point values", () =>
+        {
+              try
+              {
+                    // Wait 15 seconds for the page or element to load
+                    Task.Delay(15000).Wait();
+
+                   // Find the Point field using its CSS selector
+                   var pointField = driver.FindElement(
+                        By.CssSelector("input[id='mb6ac736-tb'][role='textbox']")
+                   );
+
+                   // Get the actual Point field value dynamically
+                   string pointValue = pointField.GetAttribute("value");
+
+                   // Print the retrieved Point value
+                   Console.WriteLine($"Actual Point Value: {pointValue}");
+
+                  // Verify the Point field is not empty or null
+                  if (string.IsNullOrWhiteSpace(pointValue))
+                  {
+                       throw new Exception("Point field is empty or null.");
+                  }
+
+                   // Print success message with actual value
+                  Console.WriteLine(
+                       $"Success: Point field value verified successfully. Value: {pointValue}"
+                  );
+                  }
+                  catch (NoSuchElementException ex)
+                  {
+                       Console.WriteLine("Error: Point field not found - " + ex.Message);
+                       throw;
+                  }
+                  catch (Exception ex)
+                  {
+                       Console.WriteLine("Error: " + ex.Message);
+                       throw;
+                  }
+        });
+
+         public void VerifyMeterType() =>
+        AllureLogger.LogStep("I verify Meter Type", () =>
+        {
+              try
+              {
+                    // Wait 15 seconds for the page or element to load
+                    Task.Delay(15000).Wait();
+
+                   // Find the Meter Type field using its CSS selector
+                   var meterTypeField = driver.FindElement(
+                        By.CssSelector("input[datatype='1'][aria-readonly='true'][maxlength='25'][role='textbox']")
+                   );
+
+                   // Get the actual Meter Type field value dynamically
+                   string meterTypeValue = meterTypeField.GetAttribute("value");
+
+                   // Print the retrieved Meter Type value
+                   Console.WriteLine($"Actual Meter Type Value: {meterTypeValue}");
+
+                  // Verify the Meter Type field is not empty or null
+                  if (string.IsNullOrWhiteSpace(meterTypeValue))
+                  {
+                       throw new Exception("Meter Type field is empty or null.");
+                  }
+
+                   // Print success message with actual value
+                  Console.WriteLine(
+                       $"Success: Meter Type field value verified successfully. Value: {meterTypeValue}"
+                  );
+                  }
+                  catch (NoSuchElementException ex)
+                  {
+                       Console.WriteLine("Error: Meter Type field not found - " + ex.Message);
+                       throw;
+                  }
+                  catch (Exception ex)
+                  {
+                       Console.WriteLine("Error: " + ex.Message);
+                       throw;
+                  }
+        });
+
+         public void VerifyCharacteristicActionValues() =>
+        AllureLogger.LogStep("I verify Characteristic Action Values", () =>
+        {
+              try
+              {
+                    // Wait 15 seconds for the page or element to load
+                    Task.Delay(15000).Wait();
+
+                   // Find the Characteristic Action Values field using its CSS selector
+                   var characteristicActionValuesField = driver.FindElement(
+                        By.CssSelector("input[id$='_tdrow_[C:1]_txt-tb[R:0]'][role='textbox'][maxlength='254']")
+                   );
+
+                   // Get the actual Characteristic Action Values field value dynamically
+                   string pointValue = characteristicActionValuesField.GetAttribute("value");
+
+                   // Print the retrieved Point value
+                   Console.WriteLine($"Actual Characteristic Action Values Value: {pointValue}");
+
+                  // Verify the Point field is not empty or null
+                  if (string.IsNullOrWhiteSpace(pointValue))
+                  {
+                       throw new Exception("Characteristic Action Values field is empty or null.");
+                  }
+
+                   // Print success message with actual value
+                  Console.WriteLine(
+                       $"Success: Characteristic Action Values field value verified successfully. Value: {pointValue}"
+                  );
+                  }
+                  catch (NoSuchElementException ex)
+                  {
+                       Console.WriteLine("Error: Characteristic Action Values field not found - " + ex.Message);
+                       throw;
+                  }
+                  catch (Exception ex)
+                  {
+                       Console.WriteLine("Error: " + ex.Message);
+                       throw;
+                  }
+        });
+
+         public void TakeScreenshotOfCreateACharacteristicCMPTestScenario() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP16SC01", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP16SC01.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP16SC01_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+
+
+
+
+        // Delete Characteristic CMP POM Step Definitions
+
+
+
+         public void FilterMeasurePointDetails(string Point, string Description) =>
+       AllureLogger.LogStep(
+            $"I filter Points = Points '{Point}', Description = '{Description}'",
+            () =>
+            {
+                 WebDriverWait wait = new WebDriverWait(
+                    driver,
+                    TimeSpan.FromSeconds(50));
+
+                 // Location ID - required field with maximum length of 20
+                 By PointFilterLocator = By.CssSelector(
+                "input[id$='_tfrow_[C:1]_txt-tb'][datatype='1'][class~='tablefilterfield']");
+
+                 // Description - stable accessible label
+                 By DescriptionFilterLocator = By.CssSelector(
+                "input[id$='_tfrow_[C:2]_txt-tb'][datatype='0'][class~='tablefilterfield']");
+
+                IWebElement PointFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(PointFilterLocator));
+
+                PointFilter.Click();
+                PointFilter.SendKeys(Keys.Control + "a");
+                PointFilter.SendKeys(Keys.Delete);
+                PointFilter.SendKeys(Point);
+                IWebElement DescriptionFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(DescriptionFilterLocator));
+                DescriptionFilter.Click();
+                DescriptionFilter.SendKeys(Keys.Control + "a");
+                DescriptionFilter.SendKeys(Keys.Delete);
+                DescriptionFilter.SendKeys(Description);
+                DescriptionFilter.SendKeys(Keys.Enter);
+                Task.Delay(5000).Wait();
+            });
+
+        public void SelectNoRecordFromMeasurePointTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Measure Point Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"m6a7dfd2f_tdrow_[C:1]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Measure Point Table Records");
+                Task.Delay(3000).Wait();
+            });
+        }
+
+         public void TakeScreenshotOfDeleteCharacteristicCMPTestScenario() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP16SC02", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP16SC02.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP16SC02_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+
+
+
+
+
+
+        // Enter Readings directly to a CMP POM Step Definitions
+
+
+
+         public void TakeScreenshotOfCreateACharacteristicCMPTestScenarioOne() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP17SC01", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP17SC01.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP17SC01_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+
+         public void SelectNewRowUnderMeasurementsSection() =>
+        AllureLogger.LogStep("I select New Row under Measurements section", () =>
+        {
+            SafeActions.Click(
+                driver,
+                By.CssSelector("button[id='me58dffd4_bg_button_addrow-pb']"),
+                "I select New Row under Measurements section"
+            );
+        });
+
+
+          public void OpenSelectValueLookupOfObservationField() =>
+       AllureLogger.LogStep("I open Select Value lookup of Observation field", () =>
+       {
+           SafeActions.Click(
+               driver,
+               By.CssSelector("#md9e297c9-img"),
+               "I open Select Value lookup of Observation field");
+               Task.Delay(3000).Wait();
+       });
+
+        public void SelectNoRecordFromObservationTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I Select No {recordNumber} Record From Observation Table Records", () =>
+            {
+                // Assuming your selector needs to change row index [R:x] with recordNumber - 1 (zero-based)
+                int zeroBasedIndex = recordNumber - 1;
+
+                // Build dynamic Id selector by replacing the row index [R:x]
+                string selector = $"lookup_page1_tdrow_[C:0]_ttxt-lb[R:{zeroBasedIndex}]";
+
+                SafeActions.Click(driver, By.Id(selector),
+                    $"I Select No {recordNumber} Record From Observation Table Records");
+                Task.Delay(3000).Wait();
+            });
+        }
+
+
+          public void VerifyReadings() =>
+        AllureLogger.LogStep("I verify Readings", () =>
+        {
+              try
+              {
+                    // Wait 15 seconds for the page or element to load
+                    Task.Delay(15000).Wait();
+
+                // Find the Readings field using its CSS selector
+                var ReadingsField = driver.FindElement(
+                        By.CssSelector("input[id$='_tdrow_[C:3]_txt-tb[R:0]'][datatype='0'][aria-required='true'][maxlength='254']")
+                   );
+
+                // Get the actual Readings field value dynamically
+                string ReadingsValue = ReadingsField.GetAttribute("value");
+
+                // Print the retrieved Readings value
+                Console.WriteLine($"Actual Readings Value: {ReadingsValue}");
+
+                  // Verify the Point field is not empty or null
+                  if (string.IsNullOrWhiteSpace(ReadingsValue))
+                  {
+                       throw new Exception("Readings field is empty or null.");
+                  }
+
+                   // Print success message with actual value
+                  Console.WriteLine(
+                       $"Success: Readings field value verified successfully. Value: {ReadingsValue}"
+                  );
+                  }
+                  catch (NoSuchElementException ex)
+                  {
+                       Console.WriteLine("Error: Readings field not found - " + ex.Message);
+                       throw;
+                  }
+                  catch (Exception ex)
+                  {
+                       Console.WriteLine("Error: " + ex.Message);
+                       throw;
+                  }
+        });
+
+
+          public void VerifyMeasurementDate() =>
+        AllureLogger.LogStep("I verify Measurement Date", () =>
+        {
+              try
+              {
+                    // Wait 15 seconds for the page or element to load
+                    Task.Delay(15000).Wait();
+
+                   // Find the Measurement Date field using its CSS selector
+                   var MeasurementDateField = driver.FindElement(
+                        By.CssSelector("input[id$='_tdrow_[C:1]_txt-tb[R:0]'][datatype='4'][popuptype='ibm.tivoli.mbs.dijit.DateTimeCalendar']")
+                   );
+
+                   // Get the actual Measurement Date field value dynamically
+                   string MeasurementDateValue = MeasurementDateField.GetAttribute("value");
+
+                   // Print the retrieved Measurement Date value
+                   Console.WriteLine($"Actual Measurement Date Value: {MeasurementDateValue}");
+
+                  // Verify the Measurement Date field is not empty or null
+                  if (string.IsNullOrWhiteSpace(MeasurementDateValue))
+                  {
+                       throw new Exception("Measurement Date field is empty or null.");
+                  }
+
+                   // Print success message with actual value
+                  Console.WriteLine(
+                       $"Success: Measurement Date field value verified successfully. Value: {MeasurementDateValue}"
+                  );
+                  }
+                  catch (NoSuchElementException ex)
+                  {
+                       Console.WriteLine("Error: Measurement Date field not found - " + ex.Message);
+                       throw;
+                  }
+                  catch (Exception ex)
+                  {
+                       Console.WriteLine("Error: " + ex.Message);
+                       throw;
+                  }
+        });
+
+
+         public void TakeScreenshotOfEnterReadingsDirectlyToACMPTestScenarioTwo() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP17SC02", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP17SC02.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP17SC02_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+         public void TakeScreenshotOfEnterReadingsDirectlyToACMPTestScenarioThree() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP17SC03", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP17SC03.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP17SC03_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+
+
+
+
+        // View and Manage Downtime against an Asset POM Step Definitions
+
+
+
+         public void TakeScreenshotOfCreateAnAssetTestScenarioOne() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP18SC01", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP18SC01.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP18SC01_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+           public void ReportDowntime() =>
+        AllureLogger.LogStep("I select Report Downtime", () =>
+        {
+            SafeActions.Click(
+                driver,
+                By.XPath("//a[@role='menuitem' and .//span[normalize-space()='Report Downtime']]"),
+                "I select Report Downtime");
+                 Task.Delay(5000).GetAwaiter().GetResult();
+        });
+
+           public void PressOKDialogButtonOfReportDowntime() =>
+         AllureLogger.LogStep("I press OK dialog button of Report Downtime", () =>
+
+             SafeActions.Click(driver,
+                  By.XPath("//button[@ctype='pushbutton' and normalize-space()='OK']"),
+                  "I press OK dialog button of Report Downtime"));
+
+
+         public void ManageDowntimeHistory() =>
+        AllureLogger.LogStep("I select Manage Downtime History", () =>
+        {
+            SafeActions.Click(
+                driver,
+                By.XPath("//a[@role='menuitem' and .//span[normalize-space()='Manage Downtime History']]"),
+                "I select Manage Downtime History");
+                 Task.Delay(5000).GetAwaiter().GetResult();
+        });
+
+
+         public void SelectViewDetailsOfManageDowntimeHistory() =>
+       AllureLogger.LogStep("I select View Details of Manage Downtime History", () =>
+       {
+           SafeActions.Click(
+               driver,
+               By.CssSelector("img.ti[title='View Details'][alt='View Details'][source='img_row_unselect'][id*='_tgdet-ti']"),
+               "I select View Details of Manage Downtime History");
+               Task.Delay(3000).Wait();
+       });
+
+          public void SetStartDateToTomorrowsDate() =>
+        AllureLogger.LogStep("Set Start Date to tomorrow's date", () =>
+        {
+            // Date format expected by the input. Adjust if the control needs a different one.
+            string tomorrow = DateTime.Today.AddDays(1).ToString("dd/MM/yy HH:mm:ss");
+
+            var locator = By.CssSelector("input[ctype='textbox'][constraints*='Start Date'][popuptype='ibm.tivoli.mbs.dijit.DateTimeCalendar'][aria-required='true']");
+            var dateBox = driver.FindElement(locator);
+            dateBox.Clear();
+            dateBox.SendKeys(tomorrow);
+                     
+        });
+
+
+         public void TakeScreenshotOfManageDowntimeHistoryTestScenarioTwo() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP18SC02", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP18SC02.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP18SC02_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+        public void PressOKDialogButtonOfManageDowntimeHistory() =>
+        AllureLogger.LogStep("I press OK dialog button of Manage Downtime History", () =>
+
+            SafeActions.Click(driver,
+                 By.XPath("//button[@ctype='pushbutton' and normalize-space()='OK']"),
+                 "I press OK dialog button of Manage Downtime History"));
+
+         public void TakeScreenshotOfManageDowntimeHistoryTestScenarioThree() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP18SC03", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP18SC03.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP18SC03_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+
+
+
+        // Update a Location POM Step Definitions
+
+
+
+
+
+         public void TakeScreenshotOfUpdateALocationTestScenarioOne() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP19SC01", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP19SC01.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP19SC01_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+         public void VerifyLocationTypeHasBeenUpdatedSuccessfully() =>
+        AllureLogger.LogStep("I verify Location Type has been updated successfully", () =>
+        {
+              try
+              {
+                    // Wait 15 seconds for the page or element to load
+                    Task.Delay(15000).Wait();
+
+                // Find the Location Type field using its CSS selector
+                var locationTypeField = driver.FindElement(
+                        By.CssSelector("input[ctype='textbox'][datatype='1'][aria-required='true'][maxlength='16'][fldinfo*='valuelist'][id$='-tb']")
+                   );
+
+                // Get the actual Location Type field value dynamically
+                string locationTypeValue = locationTypeField.GetAttribute("value");
+
+                // Print the retrieved Location Type value
+                Console.WriteLine($"Actual Location Type Value: {locationTypeValue}");
+
+                  // Verify the Location Type field is not empty or null
+                  if (string.IsNullOrWhiteSpace(locationTypeValue))
+                  {
+                       throw new Exception("Location Type field is empty or null.");
+                  }
+
+                   // Print success message with actual value
+                  Console.WriteLine(
+                       $"Success: Location Type field value verified successfully. Value: {locationTypeValue}"
+                  );
+                  }
+                  catch (NoSuchElementException ex)
+                  {
+                       Console.WriteLine("Error: Location Type field not found - " + ex.Message);
+                       throw;
+                  }
+                  catch (Exception ex)
+                  {
+                       Console.WriteLine("Error: " + ex.Message);
+                       throw;
+                  }
+        });
+
+
+         public void TakeScreenshotOfUpdateALocationTestScenarioTwo() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP19SC02", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP19SC02.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP19SC02_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
+
+
+         public void TakeScreenshotOfUpdateALocationTestScenarioThree() =>
+       AllureLogger.LogStep("Capture Screenshot for GTRUAT-ALM-SP19SC03", () =>
+       {
+           try
+           {
+               Task.Delay(5000).Wait();
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               string successPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\GTRUAT-ALM-SP19SC03.png";
+               takescreenshot.TakeScreenshot(driver, successPath);
+           }
+           catch (Exception ex)
+           {
+               Console.WriteLine($"Screenshot failed: {ex.Message}");
+
+               // Attempt fallback screenshot on failure
+               var failureScreenshotPath = @"C:\Documents\GTR_AUTOMATED\Screenshots\Failures\GTRUAT-ALM-SP19SC03_Failure.png";
+               var takescreenshot = new TakeScreenShotPOM(driver);
+               takescreenshot.TakeScreenshot(driver, failureScreenshotPath);
+
+               // Optional: Rethrow if test should fail
+               throw new Exception("Test failed while taking screenshot.", ex);
+           }
+       });
 
 
 

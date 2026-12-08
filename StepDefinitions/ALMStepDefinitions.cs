@@ -348,6 +348,14 @@ namespace GTR_AUTOMATED.StepDefinitions
               pom.PressDialogButtonOKOfChangeStatusDialog);
         }
 
+        [Given("I verify asset ID")]
+        public void GivenIVerifyAssetID()
+        {
+            AllureLogger.LogStep("I verify asset ID",
+           pom.VerifyAssetID);
+        }
+
+
         [Given("I verify asset has status ACTIVE")]
         public void GivenIVerifyAssetHasStatusACTIVE()
         {
@@ -1365,10 +1373,305 @@ namespace GTR_AUTOMATED.StepDefinitions
 
 
 
+        // Create a Characteristic CMP Step Definitions
+
+
+
+        [Given("I enter following Measure Point details:")]
+        public void GivenIEnterFollowingMeasurePointDetails(Table table)
+        {
+            string Point = table.Rows[0]["Point"];
+            string Description = table.Rows[0]["Description"];
+            pom.EnterFollowingMeasurePointDetails(Point, Description);
+        }
+
+        [Given("I select New Row under Characteristic Action Values section")]
+        public void GivenISelectNewRowUnderCharacteristicActionValuesSection()
+        {
+            AllureLogger.LogStep("I select New Row under Characteristic Action Values section",
+              pom.SelectNewRowUnderCharacteristicActionValuesSection);
+        }
+
+        [Given("I open Select Value lookup of Value field")]
+        public void GivenIOpenSelectValueLookupOfValueField()
+        {
+            AllureLogger.LogStep("I open Select Value lookup of Value field",
+               pom.OpenSelectValueLookupOfValueField);
+        }
+
+        [Given("I select no. {int} record from Value table records")]
+        public void GivenISelectNo_RecordFromValueTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Value table records",
+           () => pom.SelectNoRecordFromValueTableRecords(recordNumber));
+        }
+
+        [Given("I choose Select Value from Detail Menu of Characteristic Action Values Job Plan field")]
+        public void GivenIChooseSelectValueFromDetailMenuOfCharacteristicActionValuesJobPlanField()
+        {
+            AllureLogger.LogStep("Detail Menu Of Job Plan Field",
+                pom.DetailMenuOfJobPlanField);
+            AllureLogger.LogStep("Select Value Option Job Plan",
+                pom.SelectValueOptionJobPlan);
+        }
+
+        [Given("I select no. {int} record from Characteristic Action Values Job Plan table records")]
+        public void GivenISelectNo_RecordFromCharacteristicActionValuesJobPlanTableRecords(int recordNumber)
+        {
+             AllureLogger.LogStep($"I select no.{recordNumber} record from Characteristic Action Values Job Plan table records",
+             () => pom.SelectNoRecordFromCharacteristicActionValuesJobPlanTableRecords(recordNumber));
+        }
+
+        [Given("I open Details Menu lookup of Work Order Template field")]
+        public void GivenIOpenDetailsMenuLookupOfWorkOrderTemplateField()
+        {
+             AllureLogger.LogStep("I open Details Menu lookup of Work Order Template field",
+             pom.OpenDetailsMenuLookupOfWorkOrderTemplateField);
+        }
+
+        [Given("I select no. {int} record from Characteristic Action Values Work Order Template table records")]
+        public void GivenISelectNo_RecordFromCharacteristicActionValuesWorkOrderTemplateTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Characteristic Action Values Work Order Template table records",
+             () => pom.SelectNoRecordFromCharacteristicActionValuesWorkOrderTemplateTableRecords(recordNumber));
+        }
+
+        [Given("I verify Point values")]
+        public void GivenIVerifyPointValues()
+        {
+            AllureLogger.LogStep("I verify Point values",
+            pom.VerifyPointValues);
+        }
+
+        [Given("I verify Meter Type")]
+        public void GivenIVerifyMeterType()
+        {
+            AllureLogger.LogStep("I verify Meter Type",
+           pom.VerifyMeterType);
+        }
+
+        [Given("I verify Characteristic Action Values")]
+        public void GivenIVerifyCharacteristicActionValues()
+        {
+            AllureLogger.LogStep("I verify Characteristic Action Values",
+            pom.VerifyCharacteristicActionValues);
+        }
+
+        [Given("I take screenshot of Create a Characteristic CMP test Scenario")]
+        public void GivenITakeScreenshotOfCreateACharacteristicCMPTestScenario()
+        {
+            AllureLogger.LogStep("I take screenshot of Create a Characteristic CMP test Scenario",
+            pom.TakeScreenshotOfCreateACharacteristicCMPTestScenario);
+        }
 
 
 
 
+
+
+        // Delete Characteristic CMP Step Definitions
+
+
+
+        [Given("I filter Measure Point details:")]
+        public void GivenIFilterMeasurePointDetails(Table table)
+        {
+            string Point = table.Rows[0]["Point"];
+            string Description = table.Rows[0]["Description"];
+            pom.FilterMeasurePointDetails(Point, Description);
+        }
+
+        [Given("I select no. {int} record from Measure Point table records")]
+        public void GivenISelectNo_RecordFromMeasurePointTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Measure Point table records",
+            () => pom.SelectNoRecordFromMeasurePointTableRecords(recordNumber));
+        }
+                       
+
+        [Given("I take screenshot of Delete Characteristic CMP Test Scenario")]
+        public void GivenITakeScreenshotOfDeleteCharacteristicCMPTestScenario()
+        {
+            AllureLogger.LogStep("I take screenshot of Delete Characteristic CMP Test Scenario",
+            pom.TakeScreenshotOfDeleteCharacteristicCMPTestScenario);
+        }
+
+
+
+
+        // Enter Readings directly to a CMP Step Definitions
+
+
+
+        [Given("I take screenshot of Create a Characteristic CMP test Scenario one")]
+        public void GivenITakeScreenshotOfCreateACharacteristicCMPTestScenarioOne()
+        {
+            AllureLogger.LogStep("I take screenshot of Create a Characteristic CMP test Scenario one",
+            pom.TakeScreenshotOfCreateACharacteristicCMPTestScenarioOne);
+        }
+
+        [Given("I select New Row under Measurements section")]
+        public void GivenISelectNewRowUnderMeasurementsSection()
+        {
+            AllureLogger.LogStep("I select New Row under Measurements section",
+              pom.SelectNewRowUnderMeasurementsSection);
+        }
+
+        [Given("I open Select Value lookup of Observation field")]
+        public void GivenIOpenSelectValueLookupOfObservationField()
+        {
+            AllureLogger.LogStep("I open Select Value lookup of Observation field",
+            pom.OpenSelectValueLookupOfObservationField);
+        }
+
+        [Given("I select no. {int} record from Observation table records")]
+        public void GivenISelectNo_RecordFromObservationTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Observation table records",
+            () => pom.SelectNoRecordFromObservationTableRecords(recordNumber));
+        }
+
+        [Given("I verify Readings")]
+        public void GivenIVerifyReadings()
+        {
+            AllureLogger.LogStep("I verify Readings",
+            pom.VerifyReadings);
+        }
+
+        [Given("I verify Measurement Date")]
+        public void GivenIVerifyMeasurementDate()
+        {
+            AllureLogger.LogStep("I verify Measurement Date",
+           pom.VerifyMeasurementDate);
+        }
+
+        [Given("I take screenshot of Enter Readings directly to a CMP test Scenario two")]
+        public void GivenITakeScreenshotOfEnterReadingsDirectlyToACMPTestScenarioTwo()
+        {
+            AllureLogger.LogStep("I take screenshot of Enter Readings directly to a CMP test Scenario two",
+            pom.TakeScreenshotOfEnterReadingsDirectlyToACMPTestScenarioTwo);
+        }
+
+        [Given("I take screenshot of Enter Readings directly to a CMP test Scenario three")]
+        public void GivenITakeScreenshotOfEnterReadingsDirectlyToACMPTestScenarioThree()
+        {
+            AllureLogger.LogStep("I take screenshot of Enter Readings directly to a CMP test Scenario three",
+            pom.TakeScreenshotOfEnterReadingsDirectlyToACMPTestScenarioThree);
+        }
+
+
+
+
+
+        // View and Manage Downtime against an Asset Step Definitions
+
+
+
+
+        [Given("I take screenshot of Create an Asset Test Scenario one")]
+        public void GivenITakeScreenshotOfCreateAnAssetTestScenarioOne()
+        {
+            AllureLogger.LogStep("I take screenshot of Create an Asset Test Scenario one",
+            pom.TakeScreenshotOfCreateAnAssetTestScenarioOne);
+        }
+
+        [Given("I select action Report Downtime")]
+        public void GivenISelectActionReportDowntime()
+        {
+            AllureLogger.LogStep("I select action",
+                 pom.SelectAction);
+            AllureLogger.LogStep("I select Report Downtime",
+              pom.ReportDowntime);
+        }
+
+        [Given("I press OK dialog button of Report Downtime")]
+        public void GivenIPressOKDialogButtonOfReportDowntime()
+        {
+            AllureLogger.LogStep("I press OK dialog button of Report Downtime",
+              pom.PressOKDialogButtonOfReportDowntime);
+        }
+
+        [Given("I select action Manage Downtime History")]
+        public void GivenISelectActionManageDowntimeHistory()
+        {
+            AllureLogger.LogStep("I select action",
+                 pom.SelectAction);
+            AllureLogger.LogStep("I select Manage Downtime History",
+              pom.ManageDowntimeHistory);
+        }
+
+        [Given("I select View Details of Manage Downtime History")]
+        public void GivenISelectViewDetailsOfManageDowntimeHistory()
+        {
+            AllureLogger.LogStep("I select View Details of Manage Downtime History",
+             pom.SelectViewDetailsOfManageDowntimeHistory);
+        }
+        
+        [Given("I set Start Date to tomorrow's date")]
+        public void GivenISetStartDateToTomorrowsDate()
+        {
+            AllureLogger.LogStep("I set Start Date to tomorrow's date",
+             pom.SetStartDateToTomorrowsDate);
+        }
+
+        [Given("I take screenshot of Manage Downtime History Test Scenario two")]
+        public void GivenITakeScreenshotOfManageDowntimeHistoryTestScenarioTwo()
+        {
+            AllureLogger.LogStep("I take screenshot of Manage Downtime History Test Scenario two",
+            pom.TakeScreenshotOfManageDowntimeHistoryTestScenarioTwo);
+        }
+               
+
+        [Given("I press OK dialog button of Manage Downtime History")]
+        public void GivenIPressOKDialogButtonOfManageDowntimeHistory()
+        {
+            AllureLogger.LogStep("I press OK dialog button of Manage Downtime History",
+              pom.PressOKDialogButtonOfManageDowntimeHistory);
+        }
+
+
+        [Given("I take screenshot of Manage Downtime History Test Scenario three")]
+        public void GivenITakeScreenshotOfManageDowntimeHistoryTestScenarioThree()
+        {
+            AllureLogger.LogStep("I take screenshot of Manage Downtime History Test Scenario three",
+            pom.TakeScreenshotOfManageDowntimeHistoryTestScenarioThree);
+        }
+
+
+
+
+        // Update a Location Step Definitions
+
+
+
+        [Given("I take screenshot of Update a Location Test Scenario One")]
+        public void GivenITakeScreenshotOfUpdateALocationTestScenarioOne()
+        {
+            AllureLogger.LogStep("I take screenshot of Update a Location Test Scenario One",
+            pom.TakeScreenshotOfUpdateALocationTestScenarioOne);
+        }
+
+        [Given("I verify Location Type has been updated successfully")]
+        public void GivenIVerifyLocationTypeHasBeenUpdatedSuccessfully()
+        {
+            AllureLogger.LogStep("I verify Location Type has been updated successfully",
+          pom.VerifyLocationTypeHasBeenUpdatedSuccessfully);
+        }
+
+
+        [Given("I take screenshot of Update a Location Test Scenario two")]
+        public void GivenITakeScreenshotOfUpdateALocationTestScenarioTwo()
+        {
+            AllureLogger.LogStep("I take screenshot of Update a Location Test Scenario Two",
+            pom.TakeScreenshotOfUpdateALocationTestScenarioTwo);
+        }
+
+        [Given("I take screenshot of Update a Location Test Scenario three")]
+        public void GivenITakeScreenshotOfUpdateALocationTestScenarioThree()
+        {
+            AllureLogger.LogStep("I take screenshot of Update a Location Test Scenario Three",
+            pom.TakeScreenshotOfUpdateALocationTestScenarioThree);
+        }
 
 
 

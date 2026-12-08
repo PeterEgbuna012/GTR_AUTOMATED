@@ -53,7 +53,7 @@ Scenario: 01) Create an Asset
 	  And I filter Assets:
         | Description |
         | ALM 1.0 TEST |
-	  And I select no. 1 record from Assets table records
+	  And I select no. 2 record from Assets table records
 	  And I select action Delete Asset
 	  And I select dialog button Yes
 	  And I verify Asset table has no records

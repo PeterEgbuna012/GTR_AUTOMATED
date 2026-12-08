@@ -155,12 +155,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 13
  await testRunner.AndAsync("I open application Depot Management (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table786 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table804 = new global::Reqnroll.Table(new string[] {
                             "Yard Asset"});
-                table786.AddRow(new string[] {
+                table804.AddRow(new string[] {
                             "BATTERSEA-STWRT-YARD"});
 #line 14
- await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table786, "And ");
+ await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table804, "And ");
 #line hidden
 #line 17
  await testRunner.AndAsync("I select no.1 record Yard Asset table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -171,12 +171,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 19
  await testRunner.AndAsync("I select action Manage Non-Arrival", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table787 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table805 = new global::Reqnroll.Table(new string[] {
                             "Comment"});
-                table787.AddRow(new string[] {
+                table805.AddRow(new string[] {
                             "Non-Arrival Test"});
 #line 20
- await testRunner.AndAsync("I Add Memo:", ((string)(null)), table787, "And ");
+ await testRunner.AndAsync("I Add Memo:", ((string)(null)), table805, "And ");
 #line hidden
 #line 23
  await testRunner.AndAsync("I select Confirm Non-Arrival button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -190,12 +190,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 26
  await testRunner.AndAsync("I select action Manage Non Arrival", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table788 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table806 = new global::Reqnroll.Table(new string[] {
                             "Comment"});
-                table788.AddRow(new string[] {
+                table806.AddRow(new string[] {
                             "Comment Test"});
 #line 27
- await testRunner.AndAsync("I Add Memo:", ((string)(null)), table788, "And ");
+ await testRunner.AndAsync("I Add Memo:", ((string)(null)), table806, "And ");
 #line hidden
 #line 30
  await testRunner.AndAsync("I select Service is now arriving button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

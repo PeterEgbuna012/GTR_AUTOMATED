@@ -162,24 +162,24 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 17
  await testRunner.AndAsync("I select create new record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table1 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table174 = new global::Reqnroll.Table(new string[] {
                             "Meter",
                             "Description"});
-                table1.AddRow(new string[] {
+                table174.AddRow(new string[] {
                             "ALM6.9",
                             "ALM METER TEST"});
 #line 18
- await testRunner.AndAsync("I enter following Meter details:", ((string)(null)), table1, "And ");
+ await testRunner.AndAsync("I enter following Meter details:", ((string)(null)), table174, "And ");
 #line hidden
 #line 21
  await testRunner.AndAsync("I open Select Value lookup of Meter Type field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table2 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table175 = new global::Reqnroll.Table(new string[] {
                             "Meter Type"});
-                table2.AddRow(new string[] {
+                table175.AddRow(new string[] {
                             "GAUGE"});
 #line 22
- await testRunner.AndAsync("I filter table Meter Type:", ((string)(null)), table2, "And ");
+ await testRunner.AndAsync("I filter table Meter Type:", ((string)(null)), table175, "And ");
 #line hidden
 #line 25
  await testRunner.AndAsync("I select no. 1 record from Meter Type table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -243,14 +243,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 49
    await testRunner.AndAsync("I open application Meters", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table3 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table176 = new global::Reqnroll.Table(new string[] {
                             "Meter",
                             "Description"});
-                table3.AddRow(new string[] {
+                table176.AddRow(new string[] {
                             "ALM6.9",
                             "ALM METER TEST"});
 #line 50
-   await testRunner.AndAsync("I filter Meters:", ((string)(null)), table3, "And ");
+   await testRunner.AndAsync("I filter Meters:", ((string)(null)), table176, "And ");
 #line hidden
 #line 53
    await testRunner.AndAsync("I select no. 1 record from Meters table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
