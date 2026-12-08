@@ -1365,7 +1365,128 @@ namespace GTR_AUTOMATED.StepDefinitions
 
 
 
+        // Create a Characteristic CMP Step Definitions
 
+
+
+        [Given("I enter following Measure Point details:")]
+        public void GivenIEnterFollowingMeasurePointDetails(Table table)
+        {
+            string Point = table.Rows[0]["Point"];
+            string Description = table.Rows[0]["Description"];
+            pom.EnterFollowingMeasurePointDetails(Point, Description);
+        }
+
+        [Given("I select New Row under Characteristic Action Values section")]
+        public void GivenISelectNewRowUnderCharacteristicActionValuesSection()
+        {
+            AllureLogger.LogStep("I select New Row under Characteristic Action Values section",
+              pom.SelectNewRowUnderCharacteristicActionValuesSection);
+        }
+
+        [Given("I open Select Value lookup of Value field")]
+        public void GivenIOpenSelectValueLookupOfValueField()
+        {
+            AllureLogger.LogStep("I open Select Value lookup of Value field",
+               pom.OpenSelectValueLookupOfValueField);
+        }
+
+        [Given("I select no. {int} record from Value table records")]
+        public void GivenISelectNo_RecordFromValueTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Value table records",
+           () => pom.SelectNoRecordFromValueTableRecords(recordNumber));
+        }
+
+        [Given("I choose Select Value from Detail Menu of Characteristic Action Values Job Plan field")]
+        public void GivenIChooseSelectValueFromDetailMenuOfCharacteristicActionValuesJobPlanField()
+        {
+            AllureLogger.LogStep("Detail Menu Of Job Plan Field",
+                pom.DetailMenuOfJobPlanField);
+            AllureLogger.LogStep("Select Value Option Job Plan",
+                pom.SelectValueOptionJobPlan);
+        }
+
+        [Given("I select no. {int} record from Characteristic Action Values Job Plan table records")]
+        public void GivenISelectNo_RecordFromCharacteristicActionValuesJobPlanTableRecords(int recordNumber)
+        {
+             AllureLogger.LogStep($"I select no.{recordNumber} record from Characteristic Action Values Job Plan table records",
+             () => pom.SelectNoRecordFromCharacteristicActionValuesJobPlanTableRecords(recordNumber));
+        }
+
+        [Given("I open Details Menu lookup of Work Order Template field")]
+        public void GivenIOpenDetailsMenuLookupOfWorkOrderTemplateField()
+        {
+             AllureLogger.LogStep("I open Details Menu lookup of Work Order Template field",
+             pom.OpenDetailsMenuLookupOfWorkOrderTemplateField);
+        }
+
+        [Given("I select no. {int} record from Characteristic Action Values Work Order Template table records")]
+        public void GivenISelectNo_RecordFromCharacteristicActionValuesWorkOrderTemplateTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Characteristic Action Values Work Order Template table records",
+             () => pom.SelectNoRecordFromCharacteristicActionValuesWorkOrderTemplateTableRecords(recordNumber));
+        }
+
+        [Given("I verify Point values")]
+        public void GivenIVerifyPointValues()
+        {
+            AllureLogger.LogStep("I verify Point values",
+            pom.VerifyPointValues);
+        }
+
+        [Given("I verify Meter Type")]
+        public void GivenIVerifyMeterType()
+        {
+            AllureLogger.LogStep("I verify Meter Type",
+           pom.VerifyMeterType);
+        }
+
+        [Given("I verify Characteristic Action Values")]
+        public void GivenIVerifyCharacteristicActionValues()
+        {
+            AllureLogger.LogStep("I verify Characteristic Action Values",
+            pom.VerifyCharacteristicActionValues);
+        }
+
+        [Given("I take screenshot of Create a Characteristic CMP test Scenario")]
+        public void GivenITakeScreenshotOfCreateACharacteristicCMPTestScenario()
+        {
+            AllureLogger.LogStep("I take screenshot of Create a Characteristic CMP test Scenario",
+            pom.TakeScreenshotOfCreateACharacteristicCMPTestScenario);
+        }
+
+
+
+
+
+
+        // Delete Characteristic CMP Step Definitions
+
+
+
+        [Given("I filter Measure Point details:")]
+        public void GivenIFilterMeasurePointDetails(Table table)
+        {
+            string Point = table.Rows[0]["Point"];
+            string Description = table.Rows[0]["Description"];
+            pom.FilterMeasurePointDetails(Point, Description);
+        }
+
+        [Given("I select no. {int} record from Measure Point table records")]
+        public void GivenISelectNo_RecordFromMeasurePointTableRecords(int recordNumber)
+        {
+            AllureLogger.LogStep($"I select no.{recordNumber} record from Measure Point table records",
+            () => pom.SelectNoRecordFromMeasurePointTableRecords(recordNumber));
+        }
+                       
+
+        [Given("I take screenshot of Delete Characteristic CMP Test Scenario")]
+        public void GivenITakeScreenshotOfDeleteCharacteristicCMPTestScenario()
+        {
+            AllureLogger.LogStep("I take screenshot of Delete Characteristic CMP Test Scenario",
+            pom.TakeScreenshotOfDeleteCharacteristicCMPTestScenario);
+        }
 
 
 
