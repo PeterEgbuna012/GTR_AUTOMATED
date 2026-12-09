@@ -156,12 +156,12 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.ToiletChecker
 #line 14
  await testRunner.AndAsync("I open application Toilet Checker (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table688 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table695 = new global::Reqnroll.Table(new string[] {
                             "Toilet Checker"});
-                table688.AddRow(new string[] {
+                table695.AddRow(new string[] {
                             "171804"});
 #line 15
- await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table688, "And ");
+ await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table695, "And ");
 #line hidden
 #line 18
  await testRunner.AndAsync("I select change toilet asset statuse button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -172,12 +172,12 @@ namespace GTR_AUTOMATED.Features.Train_Presentation.ToiletChecker
 #line 20
  await testRunner.AndAsync("I select unavailable", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table689 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table696 = new global::Reqnroll.Table(new string[] {
                             "Toilet Checker"});
-                table689.AddRow(new string[] {
+                table696.AddRow(new string[] {
                             "Water Tank Empty"});
 #line 21
- await testRunner.AndAsync("I filter table Toilet Unavailable Reason:", ((string)(null)), table689, "And ");
+ await testRunner.AndAsync("I filter table Toilet Unavailable Reason:", ((string)(null)), table696, "And ");
 #line hidden
 #line 24
  await testRunner.AndAsync("I press button ok", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

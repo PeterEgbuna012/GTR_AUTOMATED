@@ -159,12 +159,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 13
  await testRunner.AndAsync("I open application Depot Management (BRDF)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table918 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table925 = new global::Reqnroll.Table(new string[] {
                             "Yard Asset"});
-                table918.AddRow(new string[] {
+                table925.AddRow(new string[] {
                             "BRIGHTON-YARD"});
 #line 14
- await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table918, "And ");
+ await testRunner.AndAsync("I filter table Yard Asset:", ((string)(null)), table925, "And ");
 #line hidden
 #line 17
  await testRunner.AndAsync("I select no.1 record Service Management table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

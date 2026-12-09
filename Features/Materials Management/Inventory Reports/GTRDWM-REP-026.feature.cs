@@ -158,12 +158,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table571 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table578 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table571.AddRow(new string[] {
+                table578.AddRow(new string[] {
                             "Historic Stock Value Report"});
 #line 16
-    await testRunner.AndAsync("I filter table Reports:", ((string)(null)), table571, "And ");
+    await testRunner.AndAsync("I filter table Reports:", ((string)(null)), table578, "And ");
 #line hidden
 #line 19
    await testRunner.AndAsync("I select no. 1 record from Reports table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -171,12 +171,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 20
    await testRunner.AndAsync("I set start date and end date", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table572 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table579 = new global::Reqnroll.Table(new string[] {
                             "Storeroom"});
-                table572.AddRow(new string[] {
+                table579.AddRow(new string[] {
                             "=HE-VALUE"});
 #line 21
-   await testRunner.AndAsync("I filter table Historic Stock Report Storeroom:", ((string)(null)), table572, "And ");
+   await testRunner.AndAsync("I filter table Historic Stock Report Storeroom:", ((string)(null)), table579, "And ");
 #line hidden
 #line 25
    await testRunner.AndAsync("I submit Historic Stock Value Report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

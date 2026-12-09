@@ -160,22 +160,22 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 16
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table456 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table463 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table456.AddRow(new string[] {
+                table463.AddRow(new string[] {
                             "Unit Mileage & Last Service Date"});
 #line 17
-   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table456, "And ");
+   await testRunner.AndAsync("I filter Report table:", ((string)(null)), table463, "And ");
 #line hidden
 #line 20
    await testRunner.AndAsync("I select no. 1 record from Reports table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table457 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table464 = new global::Reqnroll.Table(new string[] {
                             "Class"});
-                table457.AddRow(new string[] {
+                table464.AddRow(new string[] {
                             "=171"});
 #line 21
-   await testRunner.AndAsync("I enter report class:", ((string)(null)), table457, "And ");
+   await testRunner.AndAsync("I enter report class:", ((string)(null)), table464, "And ");
 #line hidden
 #line 24
    await testRunner.AndAsync("I submit Unit Mileage & Last Service Date Report", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

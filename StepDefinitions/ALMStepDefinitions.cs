@@ -1496,11 +1496,17 @@ namespace GTR_AUTOMATED.StepDefinitions
             pom.TakeScreenshotOfDeleteCharacteristicCMPTestScenario);
         }
 
+              
 
 
 
-        // Enter Readings directly to a CMP Step Definitions
 
+
+        // Delete Characteristic CMP Step Definitions
+
+
+
+      
 
 
         [Given("I take screenshot of Create a Characteristic CMP test Scenario one")]

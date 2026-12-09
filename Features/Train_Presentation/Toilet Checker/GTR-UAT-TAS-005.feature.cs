@@ -156,12 +156,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 14
  await testRunner.AndAsync("I open application Toilet Checker (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table697 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table704 = new global::Reqnroll.Table(new string[] {
                             "Toilet Checker"});
-                table697.AddRow(new string[] {
+                table704.AddRow(new string[] {
                             "171728"});
 #line 15
- await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table697, "And ");
+ await testRunner.AndAsync("I filter table Toilet Checker:", ((string)(null)), table704, "And ");
 #line hidden
 #line 18
  await testRunner.AndAsync("I select change toilet asset statuse button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
