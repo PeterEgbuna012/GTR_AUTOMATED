@@ -162,24 +162,24 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 16
  await testRunner.AndAsync("I select create new record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table182 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table1 = new global::Reqnroll.Table(new string[] {
                             "Point",
                             "Description"});
-                table182.AddRow(new string[] {
+                table1.AddRow(new string[] {
                             "TAALM",
                             "ALM Characteristic CMP METER TEST"});
 #line 17
- await testRunner.AndAsync("I enter following Measure Point details:", ((string)(null)), table182, "And ");
+ await testRunner.AndAsync("I enter Measure Point details:", ((string)(null)), table1, "And ");
 #line hidden
 #line 20
     await testRunner.AndAsync("I choose Select Value from Detail Menu of Condition Monitoring Asset field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table183 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table2 = new global::Reqnroll.Table(new string[] {
                             "Asset"});
-                table183.AddRow(new string[] {
+                table2.AddRow(new string[] {
                             "1000000"});
 #line 21
- await testRunner.AndAsync("I filter table Condition Monitoring Asset:", ((string)(null)), table183, "And ");
+ await testRunner.AndAsync("I filter table Condition Monitoring Asset:", ((string)(null)), table2, "And ");
 #line hidden
 #line 24
  await testRunner.AndAsync("I select no. 1 record from Condition Monitoring Asset table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -187,18 +187,18 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 25
  await testRunner.AndAsync("I choose Select Value from Detail Menu of Condition Monitoring Meter field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table184 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table3 = new global::Reqnroll.Table(new string[] {
                             "Meter Type"});
-                table184.AddRow(new string[] {
+                table3.AddRow(new string[] {
                             "CHARACTERISTIC"});
 #line 26
- await testRunner.AndAsync("I filter table Condition Monitoring Meter Type:", ((string)(null)), table184, "And ");
+ await testRunner.AndAsync("I filter table Condition Monitoring Meter Type:", ((string)(null)), table3, "And ");
 #line hidden
 #line 29
  await testRunner.AndAsync("I select no. 1 record from Condition Monitoring Meter Type table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 30
- await testRunner.AndAsync("I select New Row under Characteristic Action Values section", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("I select New Row button under Characteristic Action Values section", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 31
  await testRunner.AndAsync("I open Select Value lookup of Value field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -288,14 +288,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 64
    await testRunner.AndAsync("I open application Condition Monitoring", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table185 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table4 = new global::Reqnroll.Table(new string[] {
                             "Point",
                             "Description"});
-                table185.AddRow(new string[] {
+                table4.AddRow(new string[] {
                             "TAALM",
                             "ALM Characteristic CMP METER TEST"});
 #line 65
-   await testRunner.AndAsync("I filter Measure Point details:", ((string)(null)), table185, "And ");
+   await testRunner.AndAsync("I filter Measure Point details:", ((string)(null)), table4, "And ");
 #line hidden
 #line 68
    await testRunner.AndAsync("I select no. 1 record from Measure Point table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

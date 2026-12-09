@@ -1376,20 +1376,20 @@ namespace GTR_AUTOMATED.StepDefinitions
         // Create a Characteristic CMP Step Definitions
 
 
-
-        [Given("I enter following Measure Point details:")]
-        public void GivenIEnterFollowingMeasurePointDetails(Table table)
+        [Given("I enter Measure Point details:")]
+        public void GivenIEnterMeasurePointDetails(Table table)
         {
             string Point = table.Rows[0]["Point"];
             string Description = table.Rows[0]["Description"];
             pom.EnterFollowingMeasurePointDetails(Point, Description);
         }
+                      
 
-        [Given("I select New Row under Characteristic Action Values section")]
-        public void GivenISelectNewRowUnderCharacteristicActionValuesSection()
+        [Given("I select New Row button under Characteristic Action Values section")]
+        public void GivenISelectNewRowButtonUnderCharacteristicActionValuesSection()
         {
-            AllureLogger.LogStep("I select New Row under Characteristic Action Values section",
-              pom.SelectNewRowUnderCharacteristicActionValuesSection);
+            AllureLogger.LogStep("I select New Row button under Characteristic Action Values section",
+              pom.SelectNewRowButtonUnderCharacteristicActionValuesSection);
         }
 
         [Given("I open Select Value lookup of Value field")]
@@ -1678,6 +1678,8 @@ namespace GTR_AUTOMATED.StepDefinitions
             AllureLogger.LogStep("I take screenshot of Update a Location Test Scenario Three",
             pom.TakeScreenshotOfUpdateALocationTestScenarioThree);
         }
+
+
 
 
 

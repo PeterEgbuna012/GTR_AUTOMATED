@@ -3339,8 +3339,8 @@ namespace GTR_AUTOMATED.Pages
                 Task.Delay(5000).Wait();
             });
 
-          public void SelectNewRowUnderCharacteristicActionValuesSection() =>
-        AllureLogger.LogStep("I select New Row under Characteristic Action Values section", () =>
+          public void SelectNewRowButtonUnderCharacteristicActionValuesSection() =>
+        AllureLogger.LogStep("I select New Row button under Characteristic Action Values section", () =>
 
           SafeActions.Click(driver,
               By.XPath("(//button[@ctype='pushbutton' and @control='true' and contains(@id,'_bg_button_addrow-pb') and normalize-space()='New Row'])[1]"),
@@ -4144,7 +4144,7 @@ namespace GTR_AUTOMATED.Pages
 
 
 
-        
+       
 
 
 
