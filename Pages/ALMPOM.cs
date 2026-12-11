@@ -4144,7 +4144,52 @@ namespace GTR_AUTOMATED.Pages
 
 
 
-       
+        // Create a Characteristic CMP POM Step Definitions
+
+
+
+         public void EnterFollowingMeasurePointDetails(string Point, string Description) =>
+       AllureLogger.LogStep(
+            $"I filter Points = Points '{Point}', Description = '{Description}'",
+            () =>
+            {
+                 WebDriverWait wait = new WebDriverWait(
+                    driver,
+                    TimeSpan.FromSeconds(50));
+
+                 // Location ID - required field with maximum length of 20
+                 By PointFilterLocator = By.CssSelector(
+                "input[datatype='1'][aria-required='true'][maxlength='8'][role='textbox']");
+
+                 // Description - stable accessible label
+                 By DescriptionFilterLocator = By.CssSelector(
+                "input[aria-label='Point description']");
+
+                IWebElement PointFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(PointFilterLocator));
+
+                PointFilter.Click();
+                PointFilter.SendKeys(Keys.Control + "a");
+                PointFilter.SendKeys(Keys.Delete);
+                PointFilter.SendKeys(Point);
+                IWebElement DescriptionFilter = wait.Until(
+                SeleniumWaits.ElementToBeClickable(DescriptionFilterLocator));
+                DescriptionFilter.Click();
+                DescriptionFilter.SendKeys(Keys.Control + "a");
+                DescriptionFilter.SendKeys(Keys.Delete);
+                DescriptionFilter.SendKeys(Description);
+                Task.Delay(5000).Wait();
+            });
+
+          public void SelectNewRowUnderCharacteristicActionValuesSection() =>
+        AllureLogger.LogStep("I select New Row under Characteristic Action Values section", () =>
+
+          SafeActions.Click(driver,
+              By.XPath("(//button[@ctype='pushbutton' and @control='true' and contains(@id,'_bg_button_addrow-pb') and normalize-space()='New Row'])[1]"),
+              "I select New Row under Characteristic Action Values section"));
+
+
+        
 
 
 
