@@ -16,7 +16,7 @@ Scenario: 01) Create a Characteristic CMP
 	And I select create new record
 	And I enter following Measure Point details:
 		| Point | Description |
-		| ALMT | ALM Characteristic CMP METER TEST | 
+		| TAALM | ALM Characteristic CMP METER TEST | 
     And I choose Select Value from Detail Menu of Condition Monitoring Asset field
 	And I filter table Condition Monitoring Asset:
 		| Asset  |
@@ -64,7 +64,7 @@ Scenario: 01) Create a Characteristic CMP
 	  And I open application Condition Monitoring
 	  And I filter Measure Point details:
 		| Point | Description |
-		| ALMT | ALM Characteristic CMP METER TEST | 
+		| TAALM | ALM Characteristic CMP METER TEST | 
 	  And I select no. 1 record from Measure Point table records
 	  And I select action Delete Measure Point
 	  And I select dialog button Yes

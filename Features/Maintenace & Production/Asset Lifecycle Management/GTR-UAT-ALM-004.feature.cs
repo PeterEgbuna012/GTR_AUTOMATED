@@ -265,7 +265,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
    await testRunner.AndAsync("I filter Assets:", ((string)(null)), table138, "And ");
 #line hidden
 #line 56
-   await testRunner.AndAsync("I select no. 1 record from Assets table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+   await testRunner.AndAsync("I select no. 2 record from Assets table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 57
    await testRunner.AndAsync("I select action Delete Asset", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

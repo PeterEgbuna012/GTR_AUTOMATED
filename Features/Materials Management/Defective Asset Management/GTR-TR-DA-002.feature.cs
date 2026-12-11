@@ -160,22 +160,22 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
   await testRunner.AndAsync("I select create new clams button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table449 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table474 = new global::Reqnroll.Table(new string[] {
                             "Clams Description"});
-                table449.AddRow(new string[] {
+                table474.AddRow(new string[] {
                             "Raising a Warranty Claim Test"});
 #line 16
-  await testRunner.AndAsync("I enter Clams Details:", ((string)(null)), table449, "And ");
+  await testRunner.AndAsync("I enter Clams Details:", ((string)(null)), table474, "And ");
 #line hidden
 #line 19
    await testRunner.AndAsync("I choose select value from detail menu of asset field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table450 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table475 = new global::Reqnroll.Table(new string[] {
                             "Asset"});
-                table450.AddRow(new string[] {
+                table475.AddRow(new string[] {
                             "1000000"});
 #line 20
-   await testRunner.AndAsync("I filter table Asset:", ((string)(null)), table450, "And ");
+   await testRunner.AndAsync("I filter table Asset:", ((string)(null)), table475, "And ");
 #line hidden
 #line 23
   await testRunner.AndAsync("I select no. 1 record from asset table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -201,14 +201,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 30
   await testRunner.AndAsync("I select the New Row button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table451 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table476 = new global::Reqnroll.Table(new string[] {
                             "Summary",
                             "Details"});
-                table451.AddRow(new string[] {
+                table476.AddRow(new string[] {
                             "Raising a Warranty Claim Test",
                             "Raising a Warranty Claim Auto Test"});
 #line 31
-  await testRunner.AndAsync("I enter following claim logs:", ((string)(null)), table451, "And ");
+  await testRunner.AndAsync("I enter following claim logs:", ((string)(null)), table476, "And ");
 #line hidden
 #line 34
   await testRunner.AndAsync("I save record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -216,24 +216,24 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 35
   await testRunner.AndAsync("I go to claim tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table452 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table477 = new global::Reqnroll.Table(new string[] {
                             "RMA Reference",
                             "Missed Peaks"});
-                table452.AddRow(new string[] {
+                table477.AddRow(new string[] {
                             "TAUTO",
                             "100"});
 #line 36
-  await testRunner.AndAsync("I enter following claim data:", ((string)(null)), table452, "And ");
+  await testRunner.AndAsync("I enter following claim data:", ((string)(null)), table477, "And ");
 #line hidden
 #line 39
   await testRunner.AndAsync("I choose select value from detail menu of contract field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table453 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table478 = new global::Reqnroll.Table(new string[] {
                             "Contract"});
-                table453.AddRow(new string[] {
+                table478.AddRow(new string[] {
                             "BOM"});
 #line 40
-  await testRunner.AndAsync("I filter table contract:", ((string)(null)), table453, "And ");
+  await testRunner.AndAsync("I filter table contract:", ((string)(null)), table478, "And ");
 #line hidden
 #line 43
   await testRunner.AndAsync("I select no. 1 record from contract table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -241,14 +241,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 44
   await testRunner.AndAsync("I save record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table454 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table479 = new global::Reqnroll.Table(new string[] {
                             "Cost",
                             "Claimed Amount"});
-                table454.AddRow(new string[] {
+                table479.AddRow(new string[] {
                             "100",
                             "100"});
 #line 45
-   await testRunner.AndAsync("I enter claim data:", ((string)(null)), table454, "And ");
+   await testRunner.AndAsync("I enter claim data:", ((string)(null)), table479, "And ");
 #line hidden
 #line 48
   await testRunner.AndAsync("I press route the workflow button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

@@ -158,12 +158,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 15
    await testRunner.AndAsync("I select action Run Reports", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table550 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table575 = new global::Reqnroll.Table(new string[] {
                             "Reports"});
-                table550.AddRow(new string[] {
+                table575.AddRow(new string[] {
                             "Firsttime Pickrate Report"});
 #line 16
-   await testRunner.AndAsync("I filter table Reports:", ((string)(null)), table550, "And ");
+   await testRunner.AndAsync("I filter table Reports:", ((string)(null)), table575, "And ");
 #line hidden
 #line 19
    await testRunner.AndAsync("I select no. 1 record from Reports table record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

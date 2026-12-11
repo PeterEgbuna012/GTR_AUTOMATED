@@ -156,14 +156,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 14
   await testRunner.AndAsync("I open application Clean Master Application (MXR)", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table654 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table679 = new global::Reqnroll.Table(new string[] {
                             "Clean Master",
                             "Description"});
-                table654.AddRow(new string[] {
+                table679.AddRow(new string[] {
                             "171201",
                             ""});
 #line 15
-  await testRunner.AndAsync("I filter table clean master:", ((string)(null)), table654, "And ");
+  await testRunner.AndAsync("I filter table clean master:", ((string)(null)), table679, "And ");
 #line hidden
 #line 18
   await testRunner.AndAsync("I complete clean master task", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

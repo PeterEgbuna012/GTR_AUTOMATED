@@ -162,12 +162,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 16
     await testRunner.AndAsync("I choose Select Value from Detail Menu of Location field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table331 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table356 = new global::Reqnroll.Table(new string[] {
                             "Location"});
-                table331.AddRow(new string[] {
+                table356.AddRow(new string[] {
                             "387113"});
 #line 17
-    await testRunner.AndAsync("I filter table location:", ((string)(null)), table331, "And ");
+    await testRunner.AndAsync("I filter table location:", ((string)(null)), table356, "And ");
 #line hidden
 #line 20
     await testRunner.AndAsync("I select no. 1 record from Location table records", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -190,14 +190,14 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 26
     await testRunner.AndAsync("I select no. 1 record from Problem Code table", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table332 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table357 = new global::Reqnroll.Table(new string[] {
                             "Summary",
                             "Details"});
-                table332.AddRow(new string[] {
+                table357.AddRow(new string[] {
                             "Raising a duplicate Fault",
                             "Raising a duplicate Fault Auto Test"});
 #line 27
-    await testRunner.AndAsync("I enter following data:", ((string)(null)), table332, "And ");
+    await testRunner.AndAsync("I enter following data:", ((string)(null)), table357, "And ");
 #line hidden
 #line 30
     await testRunner.AndAsync("I open Select Value lookup for Reported Priority", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -205,12 +205,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 31
     await testRunner.AndAsync("I select no. 1 record from Reported Priority table", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table333 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table358 = new global::Reqnroll.Table(new string[] {
                             "Headcode"});
-                table333.AddRow(new string[] {
+                table358.AddRow(new string[] {
                             "TAUTO"});
 #line 32
-    await testRunner.AndAsync("I enter following data to Headcode:", ((string)(null)), table333, "And ");
+    await testRunner.AndAsync("I enter following data to Headcode:", ((string)(null)), table358, "And ");
 #line hidden
 #line 35
     await testRunner.AndAsync("I open Select Value lookup for Repair Facility field", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

@@ -166,7 +166,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
                             "Point",
                             "Description"});
                 table182.AddRow(new string[] {
-                            "ALMT",
+                            "TAALM",
                             "ALM Characteristic CMP METER TEST"});
 #line 17
  await testRunner.AndAsync("I enter following Measure Point details:", ((string)(null)), table182, "And ");
@@ -292,7 +292,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
                             "Point",
                             "Description"});
                 table185.AddRow(new string[] {
-                            "ALMT",
+                            "TAALM",
                             "ALM Characteristic CMP METER TEST"});
 #line 65
    await testRunner.AndAsync("I filter Measure Point details:", ((string)(null)), table185, "And ");
