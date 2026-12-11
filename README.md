@@ -39,9 +39,10 @@ GTR_AUTOMATED
 │
 ├── Hooks
 │   └── Hooks.cs
-│
+│     
 ├── Pages
-│   ├── CleanMastPOM.cs
+│   ├── Asset Lifecycle Management.cs
+    ├── CleanMastPOM.cs
 │   ├── CMSSCRIPTSPOM.cs
 │   ├── CMWOPOM.cs
 │   ├── DEFECTIVEASSETMANAGEMENTPOM.cs
@@ -57,10 +58,11 @@ GTR_AUTOMATED
 │   ├── ScreenshotImageFormat.cs
 │   ├── TakeScreenShotPOM.cs
 │   ├── TCPOM.cs
-│   ├── WorkOrderTrackingReportsPOM.cs
+    ├── WorkOrderTrackingReportsPOM.cs
 │   └── YardMasterPOM.cs
 │
 ├── StepDefinitions
+    ├── Asset Lifecycle Management.cs
 │   ├── CleanMasterStepDefinitions.cs
 │   ├── CMSScriptsStepDefinitions.cs
 │   ├── CMWorkOrderStepDefinitions.cs
@@ -74,7 +76,7 @@ GTR_AUTOMATED
 │   ├── PRStepDefinitions.cs
 │   ├── SandMasterUnitsAndSandboxesStepDefinitions.cs
 │   ├── ToiletCheckerStepDefinitions.cs
-│   ├── WorkOrderTrackingReportsStepDefinitions.cs
+    ├── WorkOrderTrackingReportsStepDefinitions.cs
 │   └── YardMasterStepDefinitions.cs
 │
 ├── Utilities
@@ -130,7 +132,7 @@ The framework currently supports automation for:
 - Work Order Tracking
 - Mobile Work Execution (MWE)
 - Depot Operations
-- Asset Management
+- Asset Lifecycle Management
 - Road Management
 - Work Management
 - Maintenance And Production

@@ -14,7 +14,7 @@ Scenario: 01) Create a Characteristic CMP
 	Given I sign as <role>
 	And I open application Condition Monitoring
 	And I select create new record
-	And I enter following Measure Point details:
+	And I enter Measure Point details:
 		| Point | Description |
 		| TAALM | ALM Characteristic CMP METER TEST | 
     And I choose Select Value from Detail Menu of Condition Monitoring Asset field
@@ -27,7 +27,7 @@ Scenario: 01) Create a Characteristic CMP
 		| Meter Type  |
 		| CHARACTERISTIC |
 	And I select no. 1 record from Condition Monitoring Meter Type table records
-	And I select New Row under Characteristic Action Values section
+	And I select New Row button under Characteristic Action Values section
 	And I open Select Value lookup of Value field
 	And I select no. 2 record from Value table records
 	And I choose Select Value from Detail Menu of Characteristic Action Values Job Plan field
